@@ -40,7 +40,7 @@ To deploy the Application, please follow the steps below:
 4. Configure the database connection in the application settings.
 5. Run the database migrations to create the necessary tables:
     ```
-    flask --app AddressApp init-db
+    flask --app app init-db
     ```
 6. Start the application server:
     ```
