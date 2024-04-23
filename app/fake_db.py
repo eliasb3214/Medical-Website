@@ -1,17 +1,16 @@
-""" from .address import Address
-
-
 class FakeDB:
     def __init__(self):
-        self.addresses = [Address("Bob", "Woodtown", "Montreal", "Quebec")]
+        self.data = {}
 
-    def get_address(self, name):
-        return [address for address in self.addresses if address.name == name][0]
+    def insert(self, key, value):
+        self.data[key] = value
 
-    def get_addresses(self):
-        return self.addresses
+    def get(self, key):
+        return self.data.get(key)
 
-    def add_address(self, address):
-        if isinstance(address, Address) is False:
-            raise TypeError()
-        self.addresses.append(address) """
+    def delete(self, key):
+        if key in self.data:
+            del self.data[key]
+
+    def clear(self):
+        self.data = {}
