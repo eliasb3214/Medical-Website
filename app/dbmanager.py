@@ -1,4 +1,4 @@
-from flask import current_app
+'''from flask import current_app
 from flask import g
 import os
 from .db import Database
@@ -32,4 +32,4 @@ def init_db():
 @click.command('init-db')
 def init_db_command():
     init_db()
-    click.echo('Initializing the database')
+    click.echo('Initializing the database')'''
