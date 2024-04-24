@@ -1,10 +1,9 @@
 from .user import User
-
+from werkzeug.security import generate_password_hash
 
 class FakeDB:
     def __init__(self):
-        self.users = [User("example@email.com", "password",
-                           "firstname", "lastname")]
+        self.users = []
 
     def get_user_by_email(self, email):
         match = [user for user in self.users if user.email == email]
