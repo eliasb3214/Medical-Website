@@ -19,6 +19,7 @@ def signup():
                     form.first_name.data, form.last_name.data)
         db.add_user(user)
         redirect(url_for('auth.login'))
+    # TODO: Change to signup template
     return render_template('SIGNUP TEMPLATE', form=form)
 
 
@@ -30,11 +31,11 @@ def login():
         user = db.get_user_by_email(form.email.data)
         if check_password_hash(user.password, form.password.data):
             login_user(user, remember=False)
-            return redirect(url_for('home.index'))
+            return redirect(url_for('home.home'))
         else:
             flash('Incorrect Info')
-    # TODO: Change template to Login Page
-    return render_template('LOGIN PAGE', form=form)
+    # TODO: Change template to Login template
+    return render_template('LOGIN template', form=form)
 
 @bp.route('logout')
 @login_required
