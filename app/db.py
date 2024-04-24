@@ -24,6 +24,7 @@ class Database:
                                 print(e)
                         statement_parts = []
 
+
 """     def add_address(self, address):
         '''Add an address to the DB for the given Address object'''
         query = 'INSERT INTO flask_addresses (name, street, city, province) VALUES (:name, :street, :city, :province)'
@@ -61,11 +62,12 @@ class Database:
             print(f'Error: {e}')
         return addresses """
 
+
 def close(self):
-        '''Closes the connection'''
-        if self.__connection is not None:
-            self.__connection.close()
-            self.__connection = None
+    '''Closes the connection'''
+    if self.__connection is not None:
+        self.__connection.close()
+        self.__connection = None
 
 
 if __name__ == '__main__':
