@@ -14,6 +14,7 @@ Flask-Login==0.6.3
 Flask-SQLAlchemy==3.1.1
 Flask-WTF==1.2.1
 greenlet==3.0.3
+gunicorn==22.0.0
 html-tag-names==0.1.2
 html-void-elements==0.1.0
 idna==3.7
@@ -23,6 +24,7 @@ jsbeautifier==1.15.1
 json5==0.9.25
 MarkupSafe==2.1.5
 oracledb==2.1.2
+packaging==24.0
 pathspec==0.12.1
 pycodestyle==2.11.1
 pycparser==2.22
