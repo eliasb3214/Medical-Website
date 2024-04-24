@@ -31,3 +31,19 @@ class User(UserMixin):
 
     def get_id(self):
         return self.email
+
+
+class API_Token():
+    def __init__(self, user_id, token):
+        if not isinstance(int, user_id):
+            raise TypeError()
+        if not isinstance(str, token):
+            raise TypeError()
+        self.user_id = user_id
+        self.token = token
+
+    def __repr__(self):
+        return f'API_Token({self.user_id}, {self.token})'
+
+    def __str__(self):
+        return f'{self.token}'
