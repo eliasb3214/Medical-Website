@@ -5,7 +5,12 @@ Medical Website - Home
 {% endblock %}
 
 {% block content %}
-<h1>{{current_user}}</h1>
+<h1>Home</h1>
+<h2>Welcome {% if current_user.is_authenticated %}{{ current_user.first_name }}{% endif %}</h2>
+{% if current_user.is_authenticated %}
+<a href="{{ url_for('auth.logout') }}">Log out</a>
+{% else %}
 <a href="{{ url_for('auth.login') }}">Log in</a>
 <a href="{{ url_for('auth.signup') }}">Sign up</a>
+{% endif %}
 {% endblock %}
