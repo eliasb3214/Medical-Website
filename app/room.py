@@ -6,7 +6,6 @@ class Room:
             raise ValueError()
         self.room_number = room_number
         self.description = description
-        self.id = None
 
     def __repr__(self):
         return f'Room({self.room_number}, {self.description})'

@@ -2,7 +2,11 @@ import datetime
 
 
 class Appointment:
-    def __init__(self, apt_time, status, location, description):
+    def __init__(self, patient_id, doctor_id, apt_time, status, location, description):
+        if not isinstance(int, patient_id):
+            raise ValueError()
+        if not isinstance(int, doctor_id):
+            raise ValueError()
         if not isinstance(datetime, apt_time):
             raise ValueError()
         if not isinstance(int, status) or status > 1 or status < -1:
@@ -16,8 +20,8 @@ class Appointment:
         self.location = location
         self.description = description
         self.id = None
-        self.doctor_id = None
-        self.patient_id = None
+        self.doctor_id = doctor_id
+        self.patient_id = patient_id
 
     def __repr__(self):
         return f'Appointment({self.apt_time}, {self.status}, {self.location}, {self.description})'

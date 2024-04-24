@@ -2,16 +2,20 @@ import datetime
 
 
 class Note:
-    def __init__(self, note_date, note):
+    def __init__(self, patient_id, note_taker_id, note_date, note):
         if not isinstance(datetime, note_date):
             raise ValueError()
         if not isinstance(str, note):
             raise ValueError()
+        if not isinstance(int, patient_id):
+            raise ValueError()
+        if not isinstance(int, note_taker_id):
+            raise ValueError()
         self.note_date = note_date
         self.note = note
         self.id = None
-        self.patient_id = None
-        self.note_taker_id = None
+        self.patient_id = patient_id
+        self.note_taker_id = note_taker_id
 
     def __repr__(self):
         return f'Note({self.note_date}, {self.note})'
@@ -21,11 +25,13 @@ class Note:
 
 
 class Attachment:
-    def __init__(self, attachment_path):
+    def __init__(self, note_id, attachment_path):
         if not isinstance(str, attachment_path):
             raise ValueError()
+        if not isinstance(int, note_id):
+            raise ValueError()
         self.attachment_path = attachment_path
-        self.note_id = None
+        self.note_id = note_id
 
     def __repr__(self):
         return f'Attachment({self.attachment_path})'
