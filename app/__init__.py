@@ -3,7 +3,7 @@ import click
 '''from .dbmanager import close_db, init_db_command '''
 import os
 from flask_login import LoginManager
-from fake_db import FakeDB
+from .fake_db import FakeDB
 
 def create_app(test_config=False):
     app = Flask(__name__, instance_relative_config=True)
