@@ -1,16 +1,29 @@
+from user import User
+
+
 class FakeDB:
     def __init__(self):
-        self.data = {}
+        self.users = [User("example@email.com", "password",
+                           "firstname", "lastname")]
 
-    def insert(self, key, value):
-        self.data[key] = value
+    def get_user_by_email(self, email):
+        match = [user for user in self.users if user.email == email]
+        if match:
+            return match[0]
+        return None
 
-    def get(self, key):
-        return self.data.get(key)
+    def get_users(self):
+        return self.users
 
-    def delete(self, key):
-        if key in self.data:
-            del self.data[key]
+    def add_user(self, user):
+        if not isinstance(user, User):
+            raise TypeError()
+        self.users.append(user)
+
+    def delete_user(self, user):
+        if not isinstance(user, User):
+            raise TypeError()
+        self.users.pop(user)
 
     def clear(self):
         self.data = {}
