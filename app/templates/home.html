@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 
 {% block title %}
-Home - Assignment 6
+Home
 {% endblock %}
 
 {% block content %}
 <h1>This is sample</h1>
+<a href="{{ url_for('auth.login') }}">Log in</a>
+<a href="{{ url_for('auth.signup') }}">Sign up</a>
 {% endblock %}
