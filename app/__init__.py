@@ -1,9 +1,10 @@
 from flask import Flask
-import click 
+import click
 '''from .dbmanager import close_db, init_db_command '''
 import os
 from flask_login import LoginManager
 from .fake_db import FakeDB
+
 
 def create_app(test_config=False):
     app = Flask(__name__, instance_relative_config=True)
@@ -27,12 +28,12 @@ def create_app(test_config=False):
     init_app(app)
     return app
 
+
 def init_app(app):
     from .home_view import bp as home_bp
     app.register_blueprint(home_bp)
-    
+
     from .auth_views import bp as auth_bp
     app.register_blueprint(auth_bp)
     '''app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)'''
-
