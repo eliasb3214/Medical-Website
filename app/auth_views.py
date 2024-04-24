@@ -17,10 +17,9 @@ def signup():
         password_hash = generate_password_hash(form.password.data)
         user = User(form.email.data, password_hash,
                     form.first_name.data, form.last_name.data)
-        db.add_user(user)
-        redirect(url_for('auth.login'))
-    # TODO: Change to signup template
-    return render_template('SIGNUP TEMPLATE', form=form)
+        db.add_user(user) 
+        return redirect(url_for('auth.login'))
+    return render_template('signup.html', form=form)
 
 
 @bp.route('login', methods=['GET', 'POST'])
@@ -34,8 +33,7 @@ def login():
             return redirect(url_for('home.home'))
         else:
             flash('Incorrect Info')
-    # TODO: Change template to Login template
-    return render_template('LOGIN template', form=form)
+    return render_template('login.html', form=form)
 
 @bp.route('logout')
 @login_required
