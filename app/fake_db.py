@@ -1,6 +1,7 @@
 from .user import User
 from werkzeug.security import generate_password_hash
 
+
 class FakeDB:
     def __init__(self):
         self.users = []
