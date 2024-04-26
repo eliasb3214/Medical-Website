@@ -16,7 +16,7 @@ def signup():
     if request.method == 'POST' and form.validate_on_submit():
         password_hash = generate_password_hash(form.password.data)
         user = User(form.email.data, password_hash,
-                    form.first_name.data, form.last_name.data, "h")
+                    form.first_name.data, form.last_name.data)
         db.add_user(user)
         return redirect(url_for('auth.login'))
     return render_template('signup.html', form=form)
