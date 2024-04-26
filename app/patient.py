@@ -27,3 +27,15 @@ class Patient(User):
 
     def __str__(self):
         return f'{self.first_name} {self.last_name}'
+    
+    def is_authenticated(self):
+        return True
+
+    def is_active(self):
+        return True
+
+    def is_anonymous(self):
+        return False
+
+    def get_id(self):
+        return self.email
