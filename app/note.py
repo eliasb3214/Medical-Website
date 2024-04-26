@@ -28,7 +28,7 @@ class Attachment:
     def __init__(self, note_id, attachment_path):
         if not isinstance(str, attachment_path):
             raise ValueError()
-        if not isinstance(int, note_id):
+        if not isinstance(int, note_id) or note_id is None:
             raise ValueError()
         self.attachment_path = attachment_path
         self.note_id = note_id
