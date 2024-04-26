@@ -1,8 +1,8 @@
 from .user import User
 import datetime
 
-class Patient():
-    def __init__(self, user_id, dob, blood_type, height, weight):
+class Patient(User):
+    def __init__(self, email, password, first_name, last_name, user_id, dob, blood_type, height, weight):
         if not isinstance(int, user_id):
             raise ValueError()
         if not isinstance(datetime, dob):
@@ -13,6 +13,7 @@ class Patient():
             raise ValueError()
         if not isinstance(float, weight):
             raise ValueError()
+        User.__init__(email, password, first_name, last_name)
         self.user_id = user_id
         self.id = None
         self.dob = dob
