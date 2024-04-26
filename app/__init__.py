@@ -1,11 +1,11 @@
 from flask import Flask
 import click
-'''from .dbmanager import close_db, init_db_command '''
+from .dbmanager import close_db, init_db_command, get_db
 import os
 from flask_login import LoginManager
-from .fake_db import FakeDB
 
-db = FakeDB()
+
+
 
 
 def create_app(test_config=False):
@@ -21,12 +21,8 @@ def create_app(test_config=False):
     login_manager.init_app(app)
 
     @login_manager.user_loader
-    def load_user(email):
-        user = db.get_user_by_email(email)
-        # Troubleshooting, user isnt being made.. method is returning none
-        print(f"Loading email (__INIT__): {email}")
-        # Troubleshooting, user inst being made.. method is returning none
-        print(f"Loading user (__INIT__ using get_user_by_email): {user}")
+    def load_user(id):
+        user = get_db().get_user_by_id(id)
         return user
 
     init_app(app)
@@ -39,5 +35,6 @@ def init_app(app):
 
     from .auth_views import bp as auth_bp
     app.register_blueprint(auth_bp)
-    '''app.cli.add_command(init_db_command)
-    app.teardown_appcontext(close_db)'''
+
+    app.cli.add_command(init_db_command)
+    app.teardown_appcontext(close_db)
