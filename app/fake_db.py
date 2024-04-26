@@ -5,6 +5,12 @@ from werkzeug.security import generate_password_hash
 class FakeDB:
     def __init__(self):
         self.users = []
+    
+    def get_user_by_id(self, id):
+        match = [user for user in self.users if user.id == id]
+        if match:
+            return match[0]
+        return None
 
     def get_user_by_email(self, email):
         match = [user for user in self.users if user.email == email]
