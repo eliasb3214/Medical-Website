@@ -17,7 +17,7 @@ class User(UserMixin):
         self.last_name = last_name
         self.avatar_path = ""
         self.id = None
-        self.role = None
+        self.group = None
 
     def is_authenticated(self):
         return True

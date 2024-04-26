@@ -16,7 +16,7 @@ class Patient(User):
         User.__init__(email, password, first_name, last_name)
         self.user_id = user_id
         self.id = None
-        self.role = "Patient"
+        self.group = "Patient"
         self.dob = dob
         self.blood_type = blood_type
         self.height = height
