@@ -1,5 +1,6 @@
 from .user import User
 
+
 class Admin(User):
     def __init__(self, email, password, first_name, last_name):
         if not isinstance(email, str):
@@ -17,7 +18,7 @@ class Admin(User):
         self.avatar_path = ""
         self.id = None
         self.group = "Administrator"
-    
+
     def is_authenticated(self):
         return True
 

@@ -1,6 +1,7 @@
 from .user import User
 import datetime
 
+
 class Patient(User):
     def __init__(self, email, password, first_name, last_name, user_id, dob, blood_type, height, weight):
         if not isinstance(int, user_id) or user_id is None:
@@ -27,7 +28,7 @@ class Patient(User):
 
     def __str__(self):
         return f'{self.first_name} {self.last_name}'
-    
+
     def is_authenticated(self):
         return True
 
