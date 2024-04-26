@@ -1,11 +1,11 @@
 from .user import User
-
+import datetime
 
 class Patient(User):
     def __init__(self, user_id, dob, blood_type, height, weight):
         if not isinstance(int, user_id):
             raise ValueError()
-        if not isinstance(str, dob):
+        if not isinstance(datetime, dob):
             raise ValueError()
         if not isinstance(str, blood_type):
             raise ValueError()
