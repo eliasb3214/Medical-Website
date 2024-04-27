@@ -20,9 +20,9 @@ class Allergy:
 
 class PatientAllergy():
     def __init__(self, patient_id, allergy_id):
-        if not isinstance(patient_id):
+        if not isinstance(patient_id) or patient_id is None:
             raise ValueError()
-        if not isinstance(allergy_id):
+        if not isinstance(allergy_id) or allergy_id is None:
             raise ValueError()
         self.patient_id = patient_id
         self.allergy_id = allergy_id

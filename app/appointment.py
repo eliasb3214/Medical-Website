@@ -3,9 +3,9 @@ import datetime
 
 class Appointment:
     def __init__(self, patient_id, doctor_id, apt_time, status, location, description):
-        if not isinstance(int, patient_id):
+        if not isinstance(int, patient_id) or patient_id is None:
             raise ValueError()
-        if not isinstance(int, doctor_id):
+        if not isinstance(int, doctor_id) or doctor_id is None:
             raise ValueError()
         if not isinstance(datetime, apt_time):
             raise ValueError()
