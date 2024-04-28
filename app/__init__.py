@@ -5,9 +5,6 @@ import os
 from flask_login import LoginManager
 
 
-
-
-
 def create_app(test_config=False):
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_mapping(
