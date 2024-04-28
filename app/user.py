@@ -32,7 +32,10 @@ class User(UserMixin):
         return False
 
     def get_id(self):
-        return self.email
+        return self.id
+    
+    def __str__(self):
+        return f"{self.first_name} {self.last_name}"
 
 
 class API_Token():

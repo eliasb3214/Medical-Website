@@ -1,5 +1,6 @@
 import oracledb
 import os
+from .user import User
 
 
 class Database:
@@ -24,50 +25,89 @@ class Database:
                                 print(e)
                         statement_parts = []
 
+    def get_all_user(self):
+        users = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'select id, email, password, first_name, last_name, avatar_path from medical_users'
+        )
+        if results:
+            for row in results:
+                user = User(row[1], row[2], row[3], row[4])
+                user.id = row[0]
+                users.append(user)
+        return users
 
-"""     def add_address(self, address):
-        '''Add an address to the DB for the given Address object'''
-        query = 'INSERT INTO flask_addresses (name, street, city, province) VALUES (:name, :street, :city, :province)'
+    def get_user_by_id(self, id):
+        user = None
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'select id, email, password, first_name, last_name, avatar_path from medical_users where id=:id', id=id
+            )
+            row = cursor.fetchone()
+            if row:
+                user = User(row[1], row[2], row[3], row[4])
+                user.id = row[0]
+        return user
+
+    def get_user_by_email(self, email):
+        user = None
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'select id, email, password, first_name, last_name, avatar_path from medical_users where email=:email', email=email
+            )
+            row = cursor.fetchone()
+            if row:
+                user = User(row[1], row[2], row[3], row[4])
+                user.id = row[0]
+        return user
+
+    def add_user(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'insert into medical_users (email, password, first_name, last_name, avatar_path) values (:email, :password, :first_name, :last_name, :avatar_path)',
+                email=user.email,
+                password=user.password,
+                first_name=user.first_name,
+                last_name=user.last_name,
+                avatar_path=user.avatar_path
+            )
+
+    def update_password(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set password=:password where id=:id',
+                password=user.password,
+                id=user.id
+            )
+
+    def close(self):
+        '''Closes the connection'''
+        if self.__connection is not None:
+            self.__connection.close()
+            self.__connection = None
+
+    def __get_cursor(self):
+        for i in range(3):
+            try:
+                return self.__connection.cursor()
+            except Exception as e:
+                self.__reconnect()
+
+    def __reconnect(self):
         try:
-            with self.__connection.cursor() as cursor:
-                cursor.execute(query, name=address.name, street=address.street,
-                               city=address.city, province=address.province)
-        except oracledb.IntegrityError as e:
-            print(f'Error: {e}')
-        self.__connection.commit()
+            self.close()
+        except oracledb.Error as f:
+            pass
+        self.__connection == self.__connect()
 
-    def get_address(self, name):
-        '''Returns an Address object based on the provided name'''
-        query = 'SELECT name, street, city, province FROM flask_addresses WHERE name = :name'
-        address = None
-        try:
-            with self.__connection.cursor() as cursor:
-                cursor.execute(query, name=name)
-                row = cursor.fetchone()
-                address = Address(row[0], row[1], row[2], row[3])
-        except oracledb.Error as e:
-            print(f'Error: {e}')
-        return address
-
-    def get_addresses(self):
-        '''Returns all Address objects in a list'''
-        addresses = []
-        query = 'SELECT name, street, city, province FROM flask_addresses'
-        try:
-            with self.__connection.cursor() as cursor:
-                results = cursor.execute(query)
-                for row in results:
-                    addresses.append(Address(row[0], row[1], row[2], row[3]))
-        except oracledb.Error as e:
-            print(f'Error: {e}')
-        return addresses """
-
-
-def close(self):
-    '''Closes the connection'''
-    if self.__connection is not None:
-        self.__connection.close()
-        self.__connection = None
+    def __connect(self):
+        return oracledb.connect(user=os.environ['DBUSER'], password=os.environ['DBPWD'],
+                                host="198.168.52.211", port=1521, service_name="pdbora19c.dawsoncollege.qc.ca")
 
 
 if __name__ == '__main__':
