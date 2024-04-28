@@ -75,6 +75,16 @@ class Database:
                 avatar_path=user.avatar_path
             )
 
+    def update_password(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set password=:password where id=:id',
+                password=user.password,
+                id=user.id
+            )
+
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:
