@@ -45,13 +45,10 @@ def forgot_password():
     if request.method == 'POST' and form.validate_on_submit():
         user = get_db().get_user_by_email(form.email.data)
         if user:
-            if check_password_hash(user.password, form.old_password.data):
-                user.password = generate_password_hash(form.new_password.data)
-                get_db().update_password(user)
-                flash('Password changed successfully')
-                return redirect(url_for('auth.login'))
-            else:
-                flash('Old password does not match')
+            user.password = generate_password_hash(form.new_password.data)
+            get_db().update_password(user)
+            flash('Password changed successfully')
+            return redirect(url_for('auth.login'))
         else:
             flash('User not found')
     return render_template('forgotpassword.html', form=form)
@@ -67,7 +64,7 @@ def change_password():
             user.password = generate_password_hash(form.new_password.data)
             get_db().update_password(user)
             flash('Password changed successfully')
-            return redirect(url_for('home.home'))
+            return redirect(url_for('auth.login'))
         else:
             flash('Old password does not match')
     return render_template('changepassword.html', form=form)

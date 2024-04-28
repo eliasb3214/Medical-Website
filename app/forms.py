@@ -16,7 +16,6 @@ class LoginForm(FlaskForm):
 
 class ForgotPasswordForm(FlaskForm):
     email = EmailField('email', validators=[DataRequired()])
-    old_password = PasswordField('old_password', validators=[DataRequired()])
     new_password = PasswordField('new_password', validators=[DataRequired()])
 
 class ChangePasswordForm(FlaskForm):
