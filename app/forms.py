@@ -8,6 +8,7 @@ class SignupForm(FlaskForm):
     password = PasswordField('password', validators=[DataRequired()])
     first_name = StringField('first_name', validators=[DataRequired()])
     last_name = StringField('last_name', validators=[DataRequired()])
+    
 
 
 class LoginForm(FlaskForm):

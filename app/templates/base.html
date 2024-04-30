@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>{% block title %}{% endblock %}</title>
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css')}}"
@@ -9,23 +8,26 @@
   </head>
 
   <body>
-    <nav>
-      <h1>Medical Website</h1>
+    <nav id="body">
+      <title>{% block title %}{% endblock %}</title>
+      <nav>
+        <h1>Medical Website</h1>
+      </nav>
+
+      <div class="content">{% block content %}{% endblock %}</div>
+
+      <div class="errors">
+        {% with messages = get_flashed_messages() %} {% if messages %}
+        <ul class="flashes">
+          {% for message in messages %}
+          <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %} {% endwith %}
+      </div>
+      <footer>
+        <p>&copy; 2021 Medical Website</p>
+      </footer>
     </nav>
-
-    <div class="content">{% block content %}{% endblock %}</div>
-
-    <div class="errors">
-      {% with messages = get_flashed_messages() %} {% if messages %}
-      <ul class="flashes">
-        {% for message in messages %}
-        <li>{{ message }}</li>
-        {% endfor %}
-      </ul>
-      {% endif %} {% endwith %}
-    </div>
   </body>
-  <footer>
-    <p>&copy; 2021 Medical Website</p>
-  </footer>
 </html>
