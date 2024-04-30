@@ -90,27 +90,6 @@ class Database:
                 weight=patient.weight
             )
 
-    # def add_patient(self, patient):
-    #     if not isinstance(patient, Patient):
-    #         raise TypeError("Expected Patient object")
-    #     with self.__get_cursor() as cursor:
-    #         cursor.execute(
-    #             'insert into medical_users (email, password, first_name, last_name, avatar_path) values (:email, :password, :first_name, :last_name, :avatar_path)',
-    #             email=patient.email,
-    #             password=patient.password,
-    #             first_name=patient.first_name,
-    #             last_name=patient.last_name,
-    #             avatar_path=patient.avatar_path
-    #         )
-    #         cursor.execute(
-    #             'insert into medical_patients (id, dob, blood_type, height, weight) values (:user_id, :date_of_birth, :blood_type, :height, :weight)',
-    #             user_id=patient.user_id,
-    #             date_of_birth=patient.dob,
-    #             blood_type=patient.blood_type,
-    #             height=patient.height,
-    #             weight=patient.weight
-    #         )
-
     def update_password(self, user):
         if not isinstance(user, User):
             raise TypeError("Expected User object")
