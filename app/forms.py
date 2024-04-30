@@ -22,10 +22,5 @@ class ForgotPasswordForm(FlaskForm):
 
 
 class ChangePasswordForm(FlaskForm):
-<<<<<<< HEAD
-    old_password = PasswordField('old_password', validators=[DataRequired()])
-    new_password = PasswordField('new_password', validators=[DataRequired()])
-=======
     old_password = PasswordField('Old Password', validators=[DataRequired()])
     new_password = PasswordField('New Password', validators=[DataRequired()])
->>>>>>> 1a134b3ac09d10c88cdbff34534ca625dde25ee8
