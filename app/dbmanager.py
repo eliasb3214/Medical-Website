@@ -26,6 +26,7 @@ def close_db(_):
 def init_db():
     db = get_db()
     db.run_file('app/setup.sql')
+    db.run_file('app/users.sql')
 
 
 @click.command('init-db')
