@@ -4,20 +4,21 @@ from wtforms.validators import DataRequired
 
 
 class SignupForm(FlaskForm):
-    email = EmailField('email', validators=[DataRequired()])
-    password = PasswordField('password', validators=[DataRequired()])
-    first_name = StringField('first_name', validators=[DataRequired()])
-    last_name = StringField('last_name', validators=[DataRequired()])
+    email = EmailField('Email', validators=[DataRequired()])
+    password = PasswordField('Password', validators=[DataRequired()])
+    first_name = StringField('First Name', validators=[DataRequired()])
+    last_name = StringField('Last Name', validators=[DataRequired()])
+    
 
 
 class LoginForm(FlaskForm):
-    email = EmailField('email', validators=[DataRequired()])
-    password = PasswordField('password', validators=[DataRequired()])
+    email = EmailField('Email', validators=[DataRequired()])
+    password = PasswordField('Password', validators=[DataRequired()])
 
 class ForgotPasswordForm(FlaskForm):
-    email = EmailField('email', validators=[DataRequired()])
-    new_password = PasswordField('new_password', validators=[DataRequired()])
+    email = EmailField('Email', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired()])
 
 class ChangePasswordForm(FlaskForm):
-    old_password = PasswordField('old_password', validators=[DataRequired()])
-    new_password = PasswordField('new_password', validators=[DataRequired()])
+    old_password = PasswordField('Old Password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired()])
