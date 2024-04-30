@@ -18,7 +18,7 @@ class Note:
         self.note_taker_id = note_taker_id
 
     def __repr__(self):
-        return f'Note({self.note_date}, {self.note})'
+        return f'Note({self.patient_id}, {self.note_taker_id}, {self.note_date}, {self.note})'
 
     def __str__(self):
         return f'{self.note}'
@@ -35,4 +35,3 @@ class Attachment:
 
     def __repr__(self):
         return f'Attachment({self.attachment_path})'
-

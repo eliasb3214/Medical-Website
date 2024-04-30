@@ -18,7 +18,7 @@ class User(UserMixin):
         self.avatar_path = ""
         self.id = None
         self.group = None
-    
+
     def __str__(self):
         return f'{self.first_name} {self.last_name}'
 
@@ -33,7 +33,7 @@ class User(UserMixin):
 
     def get_id(self):
         return self.id
-    
+
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
 

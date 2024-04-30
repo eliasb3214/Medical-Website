@@ -18,7 +18,7 @@ class MedicalStaff(User):
         self.avatar_path = ""
         self.id = None
         self.group = "Medical Staff"
-    
+
     def __str__(self):
         return f'{self.first_name} {self.last_name}'
 

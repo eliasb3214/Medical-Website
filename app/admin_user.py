@@ -18,7 +18,7 @@ class AdminUser(User):
         self.avatar_path = ""
         self.id = None
         self.group = "User Administrator"
-        
+
     def __str__(self):
         return f'{self.first_name} {self.last_name}'
 
