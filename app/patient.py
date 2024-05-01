@@ -4,17 +4,17 @@ import datetime
 
 class Patient(User):
     def __init__(self, email, password, first_name, last_name, user_id, dob, blood_type, height, weight):
-        if not isinstance(int, user_id) or user_id is None:
+        if not isinstance(user_id, int) or user_id is None:
             raise ValueError()
-        if not isinstance(datetime, dob):
+        if not isinstance(dob, datetime.date):
             raise ValueError()
-        if not isinstance(str, blood_type):
+        if not isinstance(blood_type, str):
             raise ValueError()
-        if not isinstance(float, height):
+        if not isinstance(height, float):
             raise ValueError()
-        if not isinstance(float, weight):
+        if not isinstance(weight, float):
             raise ValueError()
-        User.__init__(email, password, first_name, last_name)
+        User.__init__(self, email, password, first_name, last_name)
         self.user_id = user_id
         self.id = None
         self.group = "Patient"

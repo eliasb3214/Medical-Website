@@ -2,9 +2,16 @@
 <div class="container">
   <h1>Sign Up</h1>
   <form method="POST">
-    {{ form.hidden_tag() }} {{ form.email.label }} {{ form.email() }} {{
-    form.password.label }} {{ form.password() }} {{ form.first_name.label }} {{
-    form.first_name() }} {{ form.last_name.label }} {{ form.last_name() }}
+    {{ form.hidden_tag() }} 
+    {{ form.email.label }} {{ form.email() }} 
+    {{ form.password.label }} {{ form.password() }} 
+    {{ form.first_name.label }} {{ form.first_name() }} 
+    {{ form.last_name.label }} {{ form.last_name() }}
+    {{ form.date_of_birth.label }} {{ form.date_of_birth() }}
+    {{ form.user_id.label }} {{ form.user_id() }}
+    {{ form.height.label }} {{ form.height() }}
+    {{ form.weight.label }} {{ form.weight() }}
+    {{ form.blood_type.label }} {{ form.blood_type() }}
     <input type="submit" value="Sign Up" />
   </form>
 </div>

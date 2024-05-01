@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, EmailField, PasswordField
+from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, IntegerField
 from wtforms.validators import DataRequired
 
 
@@ -8,7 +8,11 @@ class SignupForm(FlaskForm):
     password = PasswordField('Password', validators=[DataRequired()])
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
-    
+    date_of_birth = DateField('Date of Birth', validators=[DataRequired()])
+    user_id = IntegerField('User ID', validators=[DataRequired()])
+    height = FloatField('Height', validators=[DataRequired()])
+    weight = FloatField('Weight', validators=[DataRequired()])
+    blood_type = StringField('Blood Type', validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):
