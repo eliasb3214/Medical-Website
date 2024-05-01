@@ -32,6 +32,9 @@ def init_app(app):
 
     from .auth_views import bp as auth_bp
     app.register_blueprint(auth_bp)
+    
+    from .profile_view import bp as profile_bp
+    app.register_blueprint(profile_bp)
 
     app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)
