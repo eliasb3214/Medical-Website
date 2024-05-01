@@ -1,0 +1,49 @@
+.container {
+    align-items: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: lightblue;
+    border-radius: 10px;
+    padding: 20px;
+    width: 40%;
+    max-width: 300px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+body {
+    background-image: url('https://static.vecteezy.com/system/resources/previews/029/265/738/original/medical-background-concept-medical-equipment-icons-on-a-turquoise-background-ideas-for-book-covers-website-banners-free-vector.jpg');
+    height: 100%;
+}
+
+footer {
+    position:fixed;
+    bottom: 0px;
+    height: 40px;
+    width: 90%;
+}
+
+#body {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
