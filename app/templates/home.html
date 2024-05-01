@@ -12,9 +12,7 @@ Medical Website - Home
 <a href="{{ url_for('profile_view.profile', id=current_user.user_id ) }}">Profile</a>
 <a href="{{ url_for('auth.change_password') }}">Change Password</a>
 <a href="{{ url_for('auth.logout') }}">Log out</a>
-{% if current_user.user_group == "Admin" %}
-<a href="{{ url_for('admin.list_all_users')}}">LIST USERS</a>
-{% endif %}
+<a href="{{ url_for('users.list_all_users')}}">LIST USERS</a>
 {% else %}
 <a href="{{ url_for('auth.login') }}">Log in</a>
 <a href="{{ url_for('auth.signup') }}">Sign up</a>
