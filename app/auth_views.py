@@ -24,7 +24,7 @@ def signup():
         user = User(form.email.data, password_hash,
                     form.first_name.data, form.last_name.data)
         get_db().add_user(user)
-        user_id = get_db().get_user_by_email(user.email).id
+        user_id = get_db().get_user_by_email(user.email).user_id
         patient = Patient(user, user_id, patient_form.date_of_birth.data,
                           patient_form.blood_type.data, patient_form.height.data, patient_form.weight.data)
         get_db().add_patient(patient, user_id)

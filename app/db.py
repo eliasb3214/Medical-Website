@@ -63,7 +63,7 @@ class Database:
             row = cursor.fetchone()
             if row:
                 user = User(row[1], row[2], row[3], row[4])
-                user.id = row[0]
+                user.user_id = row[0]
                 user.user_group = row[6]
         return user
 
@@ -105,7 +105,7 @@ class Database:
             cursor.execute(
                 'update medical_users set password=:password where id=:id',
                 password=user.password,
-                id=user.id
+                id=user.user_id
             )
 
     def update_group(self, user):
