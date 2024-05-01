@@ -17,7 +17,7 @@ class MedicalStaff(User):
         self.last_name = last_name
         self.avatar_path = ""
         self.id = None
-        self.group = "Medical Staff"
+        self.user_group = "Medical Staff"
 
     def is_authenticated(self):
         return True

@@ -17,7 +17,7 @@ class Admin(User):
         self.last_name = last_name
         self.avatar_path = ""
         self.id = None
-        self.group = "Administrator"
+        self.user_group = "Administrator"
 
     def is_authenticated(self):
         return True

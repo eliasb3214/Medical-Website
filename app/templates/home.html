@@ -10,6 +10,9 @@ Medical Website - Home
 {% if current_user.is_authenticated %}
 <a href="{{ url_for('auth.change_password') }}">Change Password</a>
 <a href="{{ url_for('auth.logout') }}">Log out</a>
+{% if current_user.user_group == "Admin" %}
+<a href="{{ url_for('admin.list_all_users')}}">LIST USERS</a>
+{% endif %}
 {% else %}
 <a href="{{ url_for('auth.login') }}">Log in</a>
 <a href="{{ url_for('auth.signup') }}">Sign up</a>

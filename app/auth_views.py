@@ -16,15 +16,17 @@ def signup():
     form = SignupForm()
     patient_form = SignupPatientForm()
     if request.method == 'POST' and form.validate_on_submit() and patient_form.validate_on_submit():
-        for user in get_db().get_all_user():
+        for user in get_db().get_all_users():
             if form.email.data == user.email:
                 flash("email already exists")
-                return('auth.signup')
+                return ('auth.signup')
         password_hash = generate_password_hash(form.password.data)
-        user = User(form.email.data, password_hash, form.first_name.data, form.last_name.data)
+        user = User(form.email.data, password_hash,
+                    form.first_name.data, form.last_name.data)
         get_db().add_user(user)
         user_id = get_db().get_user_by_email(user.email).id
-        patient = Patient(user, user_id, patient_form.date_of_birth.data, patient_form.blood_type.data, patient_form.height.data, patient_form.weight.data)
+        patient = Patient(user, user_id, patient_form.date_of_birth.data,
+                          patient_form.blood_type.data, patient_form.height.data, patient_form.weight.data)
         get_db().add_patient(patient, user_id)
         return redirect(url_for('auth.login'))
     return render_template('signup.html', form=form, patient_form=patient_form)
@@ -36,11 +38,14 @@ def login():
 
     if request.method == 'POST' and form.validate_on_submit():
         user = get_db().get_user_by_email(form.email.data)
-        if check_password_hash(user.password, form.password.data):
-            login_user(user, remember=False)
-            return redirect(url_for('home.home'))
+        if user:
+            if check_password_hash(user.password, form.password.data):
+                login_user(user, remember=False)
+                return redirect(url_for('home.home'))
+            else:
+                flash('Incorrect Info')
         else:
-            flash('Incorrect Info')
+            flash('User Not Found')
     return render_template('login.html', form=form)
 
 
@@ -49,6 +54,7 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for('auth.login'))
+
 
 @bp.route('forgot_password', methods=['GET', 'POST'])
 def forgot_password():
@@ -64,6 +70,7 @@ def forgot_password():
         else:
             flash('User not found')
     return render_template('forgotpassword.html', form=form)
+
 
 @bp.route('change_password', methods=['GET', 'POST'])
 def change_password():
