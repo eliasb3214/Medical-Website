@@ -37,8 +37,8 @@ def init_app(app):
     from .profile_view import bp as profile_bp
     app.register_blueprint(profile_bp)
 
-    from .admin_views import bp as admin_bp
-    app.register_blueprint(admin_bp)
+    from .users_views import bp as users_bp
+    app.register_blueprint(users_bp)
 
     app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)
