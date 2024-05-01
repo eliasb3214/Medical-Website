@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css')}}"
-    />
-  </head>
 
-  <body>
-    <nav id="body">
-      <title>{% block title %}{% endblock %}</title>
-      <nav>
-        <h1>Medical Website</h1>
-      </nav>
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}" />
+</head>
 
-      <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock %}</div>
-
-      <div class="errors">
-        {% with messages = get_flashed_messages() %} {% if messages %}
-        <ul class="flashes">
-          {% for message in messages %}
-          <li>{{ message }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %} {% endwith %}
-      </div>
-      <footer>
-        <p>&copy; 2021 Medical Website</p>
-      </footer>
+<body>
+  <nav id="body">
+    <title>{% block title %}{% endblock %}</title>
+    <nav>
+      <h1>Medical Website</h1>
     </nav>
-  </body>
+  </nav>
+
+  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock %}</div>
+
+  <div class="errors">
+    {% with messages = get_flashed_messages() %} {% if messages %}
+    <ul class="flashes">
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %} {% endwith %}
+  </div>
+  <footer>
+    <p>&copy; 2024 Medical Website</p>
+  </footer>
+</body>
+
 </html>

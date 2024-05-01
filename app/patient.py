@@ -16,7 +16,7 @@ class Patient(User):
             raise ValueError()
         User.__init__(self, user.email, user.password, user.first_name, user.last_name)
         self.user_id = user_id
-        self.group = "Patient"
+        self.user_group = "Patient"
         self.dob = dob
         self.blood_type = blood_type
         self.height = height
