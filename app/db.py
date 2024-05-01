@@ -31,7 +31,7 @@ class Database:
         users = []
         cursor = self.__get_cursor()
         results = cursor.execute(
-            'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users'
+            'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users order by id asc'
         )
         if results:
             for row in results:

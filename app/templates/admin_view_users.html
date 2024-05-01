@@ -1,5 +1,7 @@
 {% extends "base.html" %}
-
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css')}}" />
+{% endblock %}
 {% block title %}
 ADMIN
 {% endblock %}
@@ -22,12 +24,14 @@ ADMIN
         <td>{{ user.last_name }}</td>
         <td>{{ user.user_group }}</td>
         <td>
+            {% if not user.user_group == "Admin" %}
             <form method="POST">
                 {{ forms[user.user_id].hidden_tag() }}
                 <input type="hidden" name="user_id" value="{{ user.user_id }}">
                 {{ forms[user.user_id].user_group() }}
-                <input type="submit" value="Update"/>
+                <input type="submit" value="Update" />
             </form>
+            {% endif %}
         </td>
     </tr>
     {% endfor %}
