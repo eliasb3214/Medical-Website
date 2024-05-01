@@ -19,6 +19,9 @@ class AdminUser(User):
         self.id = None
         self.group = "User Administrator"
 
+    def __str__(self):
+        return f'{self.first_name} {self.last_name}'
+
     def is_authenticated(self):
         return True
 
