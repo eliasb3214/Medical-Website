@@ -1,0 +1,12 @@
+{% extends "base.html" %} 
+{% block title %} Medical Website - Profile {% endblock %} 
+{% block content %}
+<div class="container">
+  <h1>Profile</h1>
+  {{current_user.first_name}} {{current_user.last_name}} 
+  <br>
+  {{current_user.email}} 
+  <br>
+  <a href="{{ url_for('home.home') }}"> Home </a>
+</div>
+{% endblock %}

@@ -19,7 +19,7 @@ def signup():
         for user in get_db().get_all_users():
             if form.email.data == user.email:
                 flash("email already exists")
-                return ('auth.signup')
+                return redirect(url_for('auth.signup'))
         password_hash = generate_password_hash(form.password.data)
         user = User(form.email.data, password_hash,
                     form.first_name.data, form.last_name.data)
@@ -53,7 +53,7 @@ def login():
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for('auth.login'))
+    return redirect(url_for('home.home'))
 
 
 @bp.route('forgot_password', methods=['GET', 'POST'])

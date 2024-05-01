@@ -13,7 +13,7 @@
     </nav>
   </nav>
 
-  <div class="content">{% block content %}{% endblock %}</div>
+  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock %}</div>
 
   <div class="errors">
     {% with messages = get_flashed_messages() %} {% if messages %}
@@ -25,7 +25,7 @@
     {% endif %} {% endwith %}
   </div>
   <footer>
-    <p>&copy; 2021 Medical Website</p>
+    <p>&copy; 2024 Medical Website</p>
   </footer>
 </body>
 

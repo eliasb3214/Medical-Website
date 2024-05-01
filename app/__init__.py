@@ -33,6 +33,9 @@ def init_app(app):
 
     from .auth_views import bp as auth_bp
     app.register_blueprint(auth_bp)
+    
+    from .profile_view import bp as profile_bp
+    app.register_blueprint(profile_bp)
 
     from .admin_views import bp as admin_bp
     app.register_blueprint(admin_bp)

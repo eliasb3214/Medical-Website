@@ -24,7 +24,7 @@ class Appointment:
         self.patient_id = patient_id
 
     def __repr__(self):
-        return f'Appointment({self.apt_time}, {self.status}, {self.location}, {self.description})'
+        return f'Appointment({self.patient_id}, {self.doctor_id}, {self.apt_time}, {self.status}, {self.location}, {self.description})'
 
     def __str__(self):
         return f'Appointment Time: {self.apt_time}. Status: {self.status}. Location: {self.location}. Description: {self.description}'
