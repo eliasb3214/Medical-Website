@@ -3,26 +3,26 @@ from wtforms import StringField, EmailField, PasswordField, DateField, FloatFiel
 from wtforms.validators import DataRequired
 
 
-class SignupForm(FlaskForm):
-    email = EmailField('Email', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
-    first_name = StringField('First Name', validators=[DataRequired()])
-    last_name = StringField('Last Name', validators=[DataRequired()])
-    date_of_birth = DateField('Date of Birth', validators=[DataRequired()])
-    user_id = IntegerField('User ID', validators=[DataRequired()])
-    height = FloatField('Height', validators=[DataRequired()])
-    weight = FloatField('Weight', validators=[DataRequired()])
-    blood_type = StringField('Blood Type', validators=[DataRequired()])
+class SignupPatientForm(FlaskForm):
+    date_of_birth = DateField('date_of_birth', validators=[DataRequired()])
+    height = FloatField('height', validators=[DataRequired()])
+    weight = FloatField('weight', validators=[DataRequired()])
+    blood_type = StringField('blood_type', validators=[DataRequired()])
 
+class SignupForm(FlaskForm):
+    email = EmailField('email', validators=[DataRequired()])
+    password = PasswordField('password', validators=[DataRequired()])
+    first_name = StringField('first_name', validators=[DataRequired()])
+    last_name = StringField('last_name', validators=[DataRequired()])
 
 class LoginForm(FlaskForm):
-    email = EmailField('Email', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    email = EmailField('email', validators=[DataRequired()])
+    password = PasswordField('password', validators=[DataRequired()])
 
 class ForgotPasswordForm(FlaskForm):
-    email = EmailField('Email', validators=[DataRequired()])
-    new_password = PasswordField('New Password', validators=[DataRequired()])
+    email = EmailField('email', validators=[DataRequired()])
+    new_password = PasswordField('new_password', validators=[DataRequired()])
 
 class ChangePasswordForm(FlaskForm):
-    old_password = PasswordField('Old Password', validators=[DataRequired()])
-    new_password = PasswordField('New Password', validators=[DataRequired()])
+    old_password = PasswordField('old_password', validators=[DataRequired()])
+    new_password = PasswordField('new_password', validators=[DataRequired()])

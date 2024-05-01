@@ -3,7 +3,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.patient import Patient
 from .dbmanager import get_db
-from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm
+from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm
 from .user import User
 from flask_login import login_user, logout_user, login_required, current_user
 
@@ -14,17 +14,20 @@ bp = Blueprint('auth', __name__, url_prefix='/auth/')
 @bp.route('signup', methods=['GET', 'POST'])
 def signup():
     form = SignupForm()
-
-    if request.method == 'POST' and form.validate_on_submit():
+    patient_form = SignupPatientForm()
+    if request.method == 'POST' and form.validate_on_submit() and patient_form.validate_on_submit():
+        for user in get_db().get_all_user():
+            if form.email.data == user.email:
+                flash("email already exists")
+                return('auth.signup')
         password_hash = generate_password_hash(form.password.data)
-        patient = Patient(form.email.data, password_hash,
-                    form.first_name.data, form.last_name.data, 
-                    form.user_id.data, form.date_of_birth.data, 
-                    form.blood_type.data, form.height.data, 
-                    form.weight.data)
-        get_db().add_patient(patient)
+        user = User(form.email.data, password_hash, form.first_name.data, form.last_name.data)
+        get_db().add_user(user)
+        user_id = get_db().get_user_by_email(user.email).id
+        patient = Patient(user, user_id, patient_form.date_of_birth.data, patient_form.blood_type.data, patient_form.height.data, patient_form.weight.data)
+        get_db().add_patient(patient, user_id)
         return redirect(url_for('auth.login'))
-    return render_template('signup.html', form=form)
+    return render_template('signup.html', form=form, patient_form=patient_form)
 
 
 @bp.route('login', methods=['GET', 'POST'])
