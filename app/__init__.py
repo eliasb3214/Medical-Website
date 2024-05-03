@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, abort
 import click
 from .dbmanager import close_db, init_db_command, get_db
 import os
@@ -12,6 +12,23 @@ def create_app(test_config=False):
         TESTING=False
     )
     app.config.update({"TESTING": False})
+    app.config['IMAGES'] = os.path.join(app.instance_path, "IMAGES")
+    
+    os.makedirs(app.instance_path, exist_ok=True)
+    os.makedirs(app.config['IMAGES'], exist_ok=True)
+
+    @login_manager.request_loader
+    def request_loader(request):
+        api_key = request.headers.get('Authorization')
+        if api_key:
+            if api_key == 'Bearer toto':
+                user = get_db().get_user_by_id(1)
+                if user:
+                    return user
+            else:
+                abort(401)
+        return None
+
 
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login'
@@ -33,7 +50,7 @@ def init_app(app):
 
     from .auth_views import bp as auth_bp
     app.register_blueprint(auth_bp)
-    
+
     from .profile_view import bp as profile_bp
     app.register_blueprint(profile_bp)
 

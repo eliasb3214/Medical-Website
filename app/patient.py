@@ -14,7 +14,8 @@ class Patient(User):
             raise ValueError()
         if not isinstance(weight, float):
             raise ValueError()
-        User.__init__(self, user.email, user.password, user.first_name, user.last_name)
+        User.__init__(self, user.email, user.password,
+                      user.first_name, user.last_name)
         self.user_id = user_id
         self.user_group = "Patient"
         self.dob = dob

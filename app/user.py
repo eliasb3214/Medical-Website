@@ -2,7 +2,7 @@ from flask_login import UserMixin
 
 
 class User(UserMixin):
-    def __init__(self, email, password, first_name, last_name) -> None:
+    def __init__(self, email, password, first_name, last_name, avatar_path) -> None:
         if not isinstance(email, str):
             raise TypeError()
         if not isinstance(password, str):
@@ -15,7 +15,7 @@ class User(UserMixin):
         self.password = password
         self.first_name = first_name
         self.last_name = last_name
-        self.avatar_path = ""
+        self.avatar_path = avatar_path
         self.user_id = None
         self.user_group = None
 

@@ -4,6 +4,7 @@ from flask_login import login_user, logout_user, login_required
 
 bp = Blueprint('profile_view', __name__, url_prefix='/profile/')
 
+
 @bp.route('<int:id>')
 @login_required
 def profile(id):
@@ -13,4 +14,3 @@ def profile(id):
         return render_template('profile.html', user=user)
     else:
         return 'User not found'
-    
