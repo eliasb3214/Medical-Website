@@ -27,16 +27,17 @@ class Database:
                                 print(e)
                         statement_parts = []
 
-    def get_all_user(self):
+    def get_all_users(self):
         users = []
         cursor = self.__get_cursor()
         results = cursor.execute(
-            'select id, email, password, first_name, last_name, avatar_path from medical_users'
+            'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users order by id asc'
         )
         if results:
             for row in results:
                 user = User(row[1], row[2], row[3], row[4])
-                user.id = row[0]
+                user.user_id = row[0]
+                user.user_group = row[6]
                 users.append(user)
         return users
 
@@ -44,24 +45,26 @@ class Database:
         user = None
         with self.__get_cursor() as cursor:
             cursor.execute(
-                'select id, email, password, first_name, last_name, avatar_path from medical_users where id=:id', id=id
+                'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users where id=:id', id=id
             )
             row = cursor.fetchone()
             if row:
                 user = User(row[1], row[2], row[3], row[4])
-                user.id = row[0]
+                user.user_id = row[0]
+                user.user_group = row[6]
         return user
 
     def get_user_by_email(self, email):
         user = None
         with self.__get_cursor() as cursor:
             cursor.execute(
-                'select id, email, password, first_name, last_name, avatar_path from medical_users where email=:email', email=email
+                'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users where email=:email', email=email
             )
             row = cursor.fetchone()
             if row:
                 user = User(row[1], row[2], row[3], row[4])
-                user.id = row[0]
+                user.user_id = row[0]
+                user.user_group = row[6]
         return user
 
     def add_user(self, user):
@@ -89,6 +92,11 @@ class Database:
                 height=patient.height,
                 weight=patient.weight
             )
+            cursor.execute(
+                'update medical_users set user_group=:user_group where id=:id',
+                user_group="Patient",
+                id=user_id
+            )
 
     def update_password(self, user):
         if not isinstance(user, User):
@@ -97,7 +105,17 @@ class Database:
             cursor.execute(
                 'update medical_users set password=:password where id=:id',
                 password=user.password,
-                id=user.id
+                id=user.user_id
+            )
+
+    def update_group(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set user_group=:user_group where id=:id',
+                user_group=user.user_group,
+                id=user.user_id
             )
 
     def close(self):

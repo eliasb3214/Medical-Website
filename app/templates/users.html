@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css')}}" />
+{% endblock %}
+{% block title %}
+ADMIN
+{% endblock %}
+
+{% block content %}
+<table>
+    <tr>
+        <th>User ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        {% if not current_user.user_group == "Patient" %}
+        <th>Email</th>
+        {% if not current_user.user_group == "Medical Staff" %}
+        <th>Group</th>
+        <th>Action</th>
+        {% endif %}
+        {% endif %}
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.user_id }}</td>
+        <td>{{ user.first_name }}</td>
+        <td>{{ user.last_name }}</td>
+        {% if not current_user.user_group == "Patient" %}
+        <td>{{ user.email }}</td>
+        {% if not current_user.user_group == "Medical Staff" %}
+        <td>{{ user.user_group }}</td>
+        <td>
+            {% if not user.user_group == "Admin" %}
+            {% if current_user.user_group == "Admin" %}
+            <form method="POST">
+                {{ forms[user.user_id].hidden_tag() }}
+                <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                {{ forms[user.user_id].user_group() }}
+                <input type="submit" value="Update" />
+            </form>
+            {% endif %}
+            <!-- Buttons for admin-->
+            <input type="button" value="Temp Button">
+            <input type="button" value="Temp Button">
+            {% endif %}
+        </td>
+        {% endif %}
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('home.home') }}"> Home </a>
+{% endblock %}

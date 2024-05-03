@@ -20,6 +20,7 @@ def create_app(test_config=False):
     @login_manager.user_loader
     def load_user(id):
         user = get_db().get_user_by_id(id)
+        print(user.user_group)
         return user
 
     init_app(app)
@@ -35,6 +36,9 @@ def init_app(app):
     
     from .profile_view import bp as profile_bp
     app.register_blueprint(profile_bp)
+
+    from .users_views import bp as users_bp
+    app.register_blueprint(users_bp)
 
     app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)
