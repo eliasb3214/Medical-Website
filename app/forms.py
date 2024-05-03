@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField
+from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField
 from wtforms.validators import DataRequired
 
 
@@ -15,6 +15,7 @@ class SignupForm(FlaskForm):
     password = PasswordField('Password', validators=[DataRequired()])
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
+    avatar = FileField('Avatar', validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):

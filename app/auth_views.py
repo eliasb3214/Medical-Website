@@ -100,4 +100,3 @@ def change_password():
 @login_required
 def get_avatar(email, filename):
     return send_from_directory(os.path.join(current_app.config['IMAGES'], email), filename)
-

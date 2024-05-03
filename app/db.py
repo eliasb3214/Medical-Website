@@ -35,7 +35,7 @@ class Database:
         )
         if results:
             for row in results:
-                user = User(row[1], row[2], row[3], row[4])
+                user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.user_group = row[6]
                 users.append(user)
@@ -49,7 +49,7 @@ class Database:
             )
             row = cursor.fetchone()
             if row:
-                user = User(row[1], row[2], row[3], row[4])
+                user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.user_group = row[6]
         return user
@@ -62,7 +62,7 @@ class Database:
             )
             row = cursor.fetchone()
             if row:
-                user = User(row[1], row[2], row[3], row[4])
+                user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.user_group = row[6]
         return user

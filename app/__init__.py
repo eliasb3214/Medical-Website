@@ -13,10 +13,20 @@ def create_app(test_config=False):
     )
     app.config.update({"TESTING": False})
     app.config['IMAGES'] = os.path.join(app.instance_path, "IMAGES")
-    
+
     os.makedirs(app.instance_path, exist_ok=True)
     os.makedirs(app.config['IMAGES'], exist_ok=True)
 
+    login_manager = LoginManager()
+    login_manager.login_view = 'auth.login'
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(id):
+        user = get_db().get_user_by_id(id)
+        print(user.user_group)
+        return user
+    
     @login_manager.request_loader
     def request_loader(request):
         api_key = request.headers.get('Authorization')
@@ -28,17 +38,6 @@ def create_app(test_config=False):
             else:
                 abort(401)
         return None
-
-
-    login_manager = LoginManager()
-    login_manager.login_view = 'auth.login'
-    login_manager.init_app(app)
-
-    @login_manager.user_loader
-    def load_user(id):
-        user = get_db().get_user_by_id(id)
-        print(user.user_group)
-        return user
 
     init_app(app)
     return app
