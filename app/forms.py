@@ -39,5 +39,5 @@ class ChangeGroupFrom(FlaskForm):
         'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
 
 class AddMedicalNoteForm(FlaskForm):
-    patient_name = StringField('Patient ID', validators=[DataRequired()])
-    note = StringField('note', validators=[DataRequired()])
+    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    note = StringField('Note', validators=[DataRequired()])

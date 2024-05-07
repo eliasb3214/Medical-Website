@@ -39,9 +39,6 @@ def signup():
                               patient_form.blood_type.data.upper(), patient_form.height.data, patient_form.weight.data)
             get_db().add_patient(patient, user_id)
             return redirect(url_for('auth.login'))
-        else:
-            print(form.errors)
-            print(patient_form.errors)
     return render_template('signup.html', form=form, patient_form=patient_form)
 
 
@@ -99,3 +96,15 @@ def change_password():
         else:
             flash('Old password does not match')
     return render_template('changepassword.html', form=form)
+
+@bp.route('add_medical_notes', methods=['GET', 'POST'])
+def add_medical_notes():
+    db = get_db()
+    patients = db.get_all_patients()
+    if request.method == 'POST':
+        patient_name = request.form['patient_name']
+        note = request.form['note']
+        note_taker_id = current_user.user_id
+        db.add_medical_notes(patient_name, note_taker_id, note)
+        return redirect(url_for('auth.add_medical_notes'))
+    return render_template('medical_staff_view.html', patients=patients)
