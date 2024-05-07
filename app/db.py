@@ -3,6 +3,7 @@ import os
 
 from app.patient import Patient
 from .user import User
+from datetime import datetime
 
 
 class Database:
@@ -66,6 +67,16 @@ class Database:
                 user.user_id = row[0]
                 user.user_group = row[6]
         return user
+    
+    def get_user_id_by_email(self, email):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'select id from medical_users where email=:email', email=email
+            )
+            row = cursor.fetchone()
+            if row:
+                return row[0]
+        return None
 
     def add_user(self, user):
         if not isinstance(user, User):
@@ -118,6 +129,30 @@ class Database:
                 id=user.user_id
             )
 
+    def get_all_patients(self):
+        patients = []
+        with self.__get_cursor() as cursor:
+            results = cursor.execute(
+                'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id order by u.id asc'
+            )
+            for row in results:
+                user = User(row[1], row[2], row[3], row[4])
+                user.user_id = row[0]
+                user.avatar_path = row[5]
+                patient = Patient(user, row[0], row[6], row[7], row[8], row[9])
+                patients.append(patient)
+        return patients
+    
+    def add_medical_notes(self, patient_id, user_id, note):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'insert into medical_notes (patient_id, note_taker_id, note_date, note) values (:patient_id, :user_id, :note_date, :note)',
+                patient_id=patient_id,
+                user_id=user_id,
+                note=note,
+                note_date=datetime.now()
+            )
+    
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:

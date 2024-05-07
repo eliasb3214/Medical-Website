@@ -1,0 +1,12 @@
+{% extends "base.html" %} {% block title %} Medical Website - Login {% endblock %} {% block content %}
+<div class="container">
+  <h1>Add Notes</h1>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.patient_name.label }} {{ form.patient_name() }}
+    {{ form.note.label }} {{ form.note() }}
+    <input type="submit" value="Add Note" />
+  </form>
+  <a href="{{ url_for('home.home') }}"> Home </a>
+</div>
+{% endblock %}

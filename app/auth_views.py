@@ -15,28 +15,30 @@ bp = Blueprint('auth', __name__, url_prefix='/auth/')
 def signup():
     form = SignupForm()
     patient_form = SignupPatientForm()
-    if request.method == 'POST' and form.validate_on_submit() and patient_form.validate_on_submit():
-        for user in get_db().get_all_users():
-            if form.email.data == user.email:
-                flash("email already exists")
+    if request.method == 'POST':
+        if patient_form.height.data is None or patient_form.weight.data is None:
+            flash("Height or weight must be filled with numbers")
+            return redirect(url_for('auth.signup'))
+        elif patient_form.height.data <= 0 or patient_form.weight.data <= 0:
+            flash("Height and weight must be positive")
+            return redirect(url_for('auth.signup'))
+        elif form.validate_on_submit() and patient_form.validate_on_submit():
+            for user in get_db().get_all_users():
+                if form.email.data == user.email:
+                    flash("Email already exists")
+                    return redirect(url_for('auth.signup'))
+            if patient_form.blood_type.data.upper() not in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']:
+                flash("Invalid blood type")
                 return redirect(url_for('auth.signup'))
-        password_hash = generate_password_hash(form.password.data)
-        file = form.avatar.data
-        filename = file.filename
-        folder = os.path.join(current_app.config['IMAGES'], form.email.data)
-        if not os.path.exists(folder):
-            os.makedirs(folder)
-        path = os.path.join(folder, filename)
-        file.save(path)
-
-        user = User(form.email.data, password_hash,
-                    form.first_name.data, form.last_name.data, path)
-        get_db().add_user(user)
-        user_id = get_db().get_user_by_email(user.email).user_id
-        patient = Patient(user, user_id, patient_form.date_of_birth.data,
-                          patient_form.blood_type.data, patient_form.height.data, patient_form.weight.data)
-        get_db().add_patient(patient, user_id)
-        return redirect(url_for('auth.login'))
+            password_hash = generate_password_hash(form.password.data)
+            user = User(form.email.data, password_hash,
+                        form.first_name.data, form.last_name.data)
+            get_db().add_user(user)
+            user_id = get_db().get_user_by_email(user.email).user_id
+            patient = Patient(user, user_id, patient_form.date_of_birth.data,
+                              patient_form.blood_type.data.upper(), patient_form.height.data, patient_form.weight.data)
+            get_db().add_patient(patient, user_id)
+            return redirect(url_for('auth.login'))
     return render_template('signup.html', form=form, patient_form=patient_form)
 
 
@@ -95,8 +97,20 @@ def change_password():
             flash('Old password does not match')
     return render_template('changepassword.html', form=form)
 
-
 @bp.route('/avatars/<email>/<filename>')
 @login_required
 def get_avatar(email, filename):
     return send_from_directory(os.path.join(current_app.config['IMAGES'], email), filename)
+
+@bp.route('add_medical_notes', methods=['GET', 'POST'])
+def add_medical_notes():
+    db = get_db()
+    patients = db.get_all_patients()
+    if request.method == 'POST':
+        patient_name = request.form['patient_name']
+        note = request.form['note']
+        note_taker_id = current_user.user_id
+        db.add_medical_notes(patient_name, note_taker_id, note)
+        return redirect(url_for('auth.add_medical_notes'))
+    return render_template('medical_staff_view.html', patients=patients)
+

@@ -1,10 +1,11 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField
-from wtforms.validators import DataRequired
+from wtforms.validators import DataRequired, NumberRange
+
 
 
 class SignupPatientForm(FlaskForm):
-    date_of_birth = DateField('Date of Birth', validators=[DataRequired()])
+    date_of_birth = DateField('Date Of Birth', validators=[DataRequired()])
     height = FloatField('Height', validators=[DataRequired()])
     weight = FloatField('Weight', validators=[DataRequired()])
     blood_type = StringField('Blood Type', validators=[DataRequired()])
@@ -16,6 +17,8 @@ class SignupForm(FlaskForm):
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
     avatar = FileField('Avatar', validators=[DataRequired()])
+    first_name = StringField('First_name', validators=[DataRequired()])
+    last_name = StringField('Last_name', validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):
@@ -25,7 +28,7 @@ class LoginForm(FlaskForm):
 
 class ForgotPasswordForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
-    new_password = PasswordField('New_password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired()])
 
 
 class ChangePasswordForm(FlaskForm):
@@ -34,6 +37,10 @@ class ChangePasswordForm(FlaskForm):
 
 
 class ChangeGroupFrom(FlaskForm):
-    user_id = HiddenField('user_id')
+    user_id = HiddenField('User ID')
     user_group = SelectField('User Group', choices=[('Patient', 'Patient'), (
         'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
+
+class AddMedicalNoteForm(FlaskForm):
+    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    note = StringField('Note', validators=[DataRequired()])
