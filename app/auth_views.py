@@ -39,9 +39,6 @@ def signup():
                               patient_form.blood_type.data.upper(), patient_form.height.data, patient_form.weight.data)
             get_db().add_patient(patient, user_id)
             return redirect(url_for('auth.login'))
-        else:
-            print(form.errors)
-            print(patient_form.errors)
     return render_template('signup.html', form=form, patient_form=patient_form)
 
 

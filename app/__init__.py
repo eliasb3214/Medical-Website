@@ -20,8 +20,9 @@ def create_app(test_config=False):
     @login_manager.user_loader
     def load_user(id):
         user = get_db().get_user_by_id(id)
-        print(user.user_group)
-        return user
+        if user is not None:
+            print(user.user_group)
+            return user
 
     init_app(app)
     return app
@@ -42,3 +43,6 @@ def init_app(app):
 
     app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)
+    
+    from .medical_staff_view import bp as medical_staff_bp
+    app.register_blueprint(medical_staff_bp)

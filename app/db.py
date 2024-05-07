@@ -8,7 +8,7 @@ from datetime import datetime
 
 class Database:
     def __init__(self, autocommit=True):
-        self.__connection = oracledb.connect(user='A2133544', password='Baoanh2012',
+        self.__connection = oracledb.connect(user=os.environ['DBUSER'], password=os.environ['DBPWD'],
                                              host="198.168.52.211", port=1521, service_name="pdbora19c.dawsoncollege.qc.ca")
         self.__connection.autocommit = autocommit
 
@@ -67,6 +67,16 @@ class Database:
                 user.user_id = row[0]
                 user.user_group = row[6]
         return user
+    
+    def get_user_id_by_email(self, email):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'select id from medical_users where email=:email', email=email
+            )
+            row = cursor.fetchone()
+            if row:
+                return row[0]
+        return None
 
     def add_user(self, user):
         if not isinstance(user, User):
