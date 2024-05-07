@@ -21,7 +21,6 @@ def create_app(test_config=False):
     def load_user(id):
         user = get_db().get_user_by_id(id)
         if user is not None:
-            print(user.user_group)
             return user
 
     init_app(app)
