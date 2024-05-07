@@ -17,4 +17,4 @@ def add_medical_notes():
         note_taker_id = current_user.id
         db.add_medical_notes(patient_name, note_taker_id, note)
         return redirect(url_for('medical_staff.add_medical_notes'))
-    return render_template('medical_staff_view.html', patients=patients)
+    return render_template('addnotes.html', patients=patients)

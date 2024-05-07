@@ -3,11 +3,12 @@ import os
 
 from app.patient import Patient
 from .user import User
+from datetime import datetime
 
 
 class Database:
     def __init__(self, autocommit=True):
-        self.__connection = oracledb.connect(user=os.environ['DBUSER'], password=os.environ['DBPWD'],
+        self.__connection = oracledb.connect(user='A2133544', password='Baoanh2012',
                                              host="198.168.52.211", port=1521, service_name="pdbora19c.dawsoncollege.qc.ca")
         self.__connection.autocommit = autocommit
 
@@ -118,6 +119,30 @@ class Database:
                 id=user.user_id
             )
 
+    def get_all_patients(self):
+        patients = []
+        with self.__get_cursor() as cursor:
+            results = cursor.execute(
+                'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id order by u.id asc'
+            )
+            for row in results:
+                user = User(row[1], row[2], row[3], row[4])
+                user.user_id = row[0]
+                user.avatar_path = row[5]
+                patient = Patient(user, row[0], row[6], row[7], row[8], row[9])
+                patients.append(patient)
+        return patients
+    
+    def add_medical_notes(self, patient_id, user_id, note):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'insert into medical_notes (patient_id, note_taker_id, note_date, note) values (:patient_id, :user_id, :note_date, :note)',
+                patient_id=patient_id,
+                user_id=user_id,
+                note=note,
+                note_date=datetime.datetime.now()
+            )
+    
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:

@@ -86,3 +86,15 @@ def change_password():
         else:
             flash('Old password does not match')
     return render_template('changepassword.html', form=form)
+
+@bp.route('add_medical_notes', methods=['GET', 'POST'])
+def add_medical_notes():
+    db = get_db()
+    patients = db.get_all_patients()
+    if request.method == 'POST':
+        patient_name = request.form['patient_name']
+        note = request.form['note']
+        note_taker_id = current_user.user_id
+        db.add_medical_notes(patient_name, note_taker_id, note)
+        return redirect(url_for('auth.add_medical_notes'))
+    return render_template('medical_staff_view.html', patients=patients)
