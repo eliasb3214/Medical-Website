@@ -41,7 +41,7 @@ def signup():
             file.save(path)
 
             user = User(form.email.data, password_hash,
-                        form.first_name.data, form.last_name.data, path)
+                        form.first_name.data, form.last_name.data, filename)
             get_db().add_user(user)
             user_id = get_db().get_user_by_email(user.email).user_id
             patient = Patient(user, user_id, patient_form.date_of_birth.data,
