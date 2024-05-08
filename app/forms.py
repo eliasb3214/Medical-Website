@@ -4,6 +4,11 @@ from wtforms.validators import DataRequired, NumberRange
 
 
 class SignupPatientForm(FlaskForm):
+    email = EmailField('Email', validators=[DataRequired()])
+    password = PasswordField('Password', validators=[DataRequired()])
+    first_name = StringField('First Name', validators=[DataRequired()])
+    last_name = StringField('Last Name', validators=[DataRequired()])
+    avatar = FileField('Avatar', validators=[DataRequired()])
     date_of_birth = DateField('Date Of Birth', validators=[DataRequired()])
     height = FloatField('Height (cm)', validators=[DataRequired()])
     weight = FloatField('Weight (kg)', validators=[DataRequired()])

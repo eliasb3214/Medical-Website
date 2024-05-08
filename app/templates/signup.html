@@ -3,20 +3,18 @@
 <div class="container">
   <h1>Sign Up</h1>
   <form method="post" enctype="multipart/form-data">
-    {{ form.hidden_tag() }} 
-    {{ form.email.label }} {{ form.email() }} 
-    {{ form.password.label }} {{ form.password() }} 
-    {{ form.first_name.label }} {{ form.first_name() }} 
-    {{ form.last_name.label }} {{ form.last_name() }}
-    {{ form.avatar.label }} {{ form.avatar() }}
+    {{ patient_form.hidden_tag() }} 
+    {{ patient_form.email.label }} {{ patient_form.email() }} 
+    {{ patient_form.password.label }} {{ patient_form.password() }} 
+    {{ patient_form.first_name.label }} {{ patient_form.first_name() }} 
+    {{ patient_form.last_name.label }} {{ patient_form.last_name() }}
+    {{ patient_form.avatar.label }} {{ patient_form.avatar() }}
     {{ patient_form.date_of_birth.label }} {{ patient_form.date_of_birth() }}
     {{ patient_form.height.label }} {{ patient_form.height() }}
     {{ patient_form.weight.label }} {{ patient_form.weight() }}
     {{ patient_form.blood_type.label }} {{ patient_form.blood_type() }}
     <input type="submit" value="Sign Up" />
   </form>
-  <a href="{{ url_for('auth.login') }}">Log in instead</a>
-  <a href="{{ url_for('home.home') }}"> Home </a>
 
 </div>
 {% endblock content %}
