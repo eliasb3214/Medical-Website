@@ -1,7 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField
+from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField
 from wtforms.validators import DataRequired, NumberRange
-
 
 
 class SignupPatientForm(FlaskForm):
@@ -14,8 +13,9 @@ class SignupPatientForm(FlaskForm):
 class SignupForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
-    first_name = StringField('First_name', validators=[DataRequired()])
-    last_name = StringField('Last_name', validators=[DataRequired()])
+    first_name = StringField('First Name', validators=[DataRequired()])
+    last_name = StringField('Last Name', validators=[DataRequired()])
+    avatar = FileField('Avatar', validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):
@@ -37,6 +37,7 @@ class ChangeGroupFrom(FlaskForm):
     user_id = HiddenField('User ID')
     user_group = SelectField('User Group', choices=[('Patient', 'Patient'), (
         'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
+
 
 class AddMedicalNoteForm(FlaskForm):
     patient_name = StringField('Patient Name', validators=[DataRequired()])

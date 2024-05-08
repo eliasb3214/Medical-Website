@@ -1,6 +1,6 @@
-from flask import Blueprint, redirect, render_template, request, url_for, flash
+from flask import Blueprint, redirect, render_template, request, send_from_directory, url_for, flash, current_app
 from werkzeug.security import check_password_hash, generate_password_hash
-
+import os
 from app.patient import Patient
 from .dbmanager import get_db
 from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm
@@ -31,8 +31,17 @@ def signup():
                 flash("Invalid blood type")
                 return redirect(url_for('auth.signup'))
             password_hash = generate_password_hash(form.password.data)
+            
+            file = form.avatar.data
+            filename = file.filename
+            folder = os.path.join(current_app.config['IMAGES'], form.email.data)
+            if not os.path.exists(folder):
+                os.makedirs(folder)
+            path = os.path.join(folder, filename)
+            file.save(path)
+
             user = User(form.email.data, password_hash,
-                        form.first_name.data, form.last_name.data)
+                        form.first_name.data, form.last_name.data, path)
             get_db().add_user(user)
             user_id = get_db().get_user_by_email(user.email).user_id
             patient = Patient(user, user_id, patient_form.date_of_birth.data,
@@ -96,6 +105,13 @@ def change_password():
         else:
             flash('Old password does not match')
     return render_template('changepassword.html', form=form)
+
+
+@bp.route('/avatars/<email>/<filename>')
+@login_required
+def get_avatar(email, filename):
+    return send_from_directory(os.path.join(current_app.config['IMAGES'], email), filename)
+
 
 @bp.route('add_medical_notes', methods=['GET', 'POST'])
 def add_medical_notes():
