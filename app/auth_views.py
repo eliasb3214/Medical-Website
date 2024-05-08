@@ -7,7 +7,6 @@ from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm
 from .user import User
 from flask_login import login_user, logout_user, login_required, current_user
 
-
 bp = Blueprint('auth', __name__, url_prefix='/auth/')
 
 
@@ -31,10 +30,11 @@ def signup():
                 flash("Invalid blood type")
                 return redirect(url_for('auth.signup'))
             password_hash = generate_password_hash(form.password.data)
-            
+
             file = form.avatar.data
             filename = file.filename
-            folder = os.path.join(current_app.config['IMAGES'], form.email.data)
+            folder = os.path.join(
+                current_app.config['IMAGES'], form.email.data)
             if not os.path.exists(folder):
                 os.makedirs(folder)
             path = os.path.join(folder, filename)

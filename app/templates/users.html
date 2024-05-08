@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css')}}" />
-{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
+{% endblock style %}
 {% block title %}
 ADMIN
-{% endblock %}
+{% endblock title %}
 
 {% block content %}
 <table>
@@ -32,7 +32,7 @@ ADMIN
         <td>
             {% if not user.user_group == "Admin" %}
             {% if current_user.user_group == "Admin" %}
-            <form method="POST">
+            <form method="post">
                 {{ forms[user.user_id].hidden_tag() }}
                 <input type="hidden" name="user_id" value="{{ user.user_id }}">
                 {{ forms[user.user_id].user_group() }}
@@ -50,4 +50,4 @@ ADMIN
     {% endfor %}
 </table>
 <a href="{{ url_for('home.home') }}"> Home </a>
-{% endblock %}
+{% endblock content %}

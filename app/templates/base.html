@@ -2,19 +2,22 @@
 <html lang="en">
 
 <head>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}" />
-  {% block style %}{% endblock %}
+  <meta charset="UTF-8">
+  <meta name="keywords">
+  <meta name="description">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  {% block style %}{% endblock style %}
 </head>
 
 <body>
   <nav id="body">
-    <title>{% block title %}{% endblock %}</title>
+    <title>{% block title %}{% endblock title %}</title>
     <nav>
       <h1>Medical Website</h1>
     </nav>
   </nav>
 
-  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock %}</div>
+  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock content %}</div>
 
   <div class="errors">
     {% with messages = get_flashed_messages() %} {% if messages %}
@@ -26,7 +29,7 @@
     {% endif %} {% endwith %}
   </div>
   <footer>
-    <p>&copy; 2024 Medical Website</p>
+    <p> 2024 Medical Website</p>
   </footer>
 </body>
 

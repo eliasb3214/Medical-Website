@@ -1,7 +1,7 @@
-{% extends "base.html" %} {% block title %} Medical Website - Login {% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %} Medical Website - Login {% endblock title %} {% block content %}
 <div class="container">
   <h1>Add Notes</h1>
-  <form method="POST">
+  <form method="post">
     {{ form.hidden_tag() }}
     {{ form.patient_name.label }} {{ form.patient_name() }}
     {{ form.note.label }} {{ form.note() }}
@@ -9,4 +9,4 @@
   </form>
   <a href="{{ url_for('home.home') }}"> Home </a>
 </div>
-{% endblock %}
+{% endblock content %}

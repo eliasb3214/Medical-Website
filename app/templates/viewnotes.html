@@ -1,11 +1,11 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css')}}" />
-{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
+{% endblock style %}
 {% block content %}
 {% block title %}
 Notes
-{% endblock %}
+{% endblock title %}
 <table>
     <thead>
         <tr>
@@ -13,7 +13,6 @@ Notes
             <th>Patient</th>
             <th>Note</th>
             <th>Date</th>
-        </tr>
         </tr>
     </thead>
     <tbody>
@@ -28,4 +27,4 @@ Notes
     </tbody>
 </table>
 <a href="{{ url_for('home.home') }}"> Home </a>
-{% endblock %}
+{% endblock content %}
