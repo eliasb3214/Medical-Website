@@ -28,3 +28,24 @@ def add_medical_notes():
         db.add_medical_notes(patient_id, note_taker_id, note)
         return redirect(url_for('medical_staff.add_medical_notes'))
     return render_template('addnotes.html', patients=patients, form=form)
+
+@bp.route('/view_medical_notes')
+def view_medical_notes():
+    db = get_db()
+    notes = db.get_all_notes()
+    formatted_notes = []
+    for note in notes:
+        note_taker_id = note[2]
+        patient_id = note[1]
+        note_taker = db.get_user_by_id(note_taker_id)
+        patient = db.get_user_by_id(patient_id)
+        if note_taker is not None and patient is not None:
+            note_taker_name = f"{note_taker.first_name} {note_taker.last_name}"
+            patient_name = f"{patient.first_name} {patient.last_name}"
+            formatted_notes.append({
+                'note_taker': note_taker_name,
+                'patient': patient_name,
+                'date': note[3],  # Add the date to the formatted notes
+                'note': note[4]
+            })
+    return render_template('viewnotes.html', notes=formatted_notes)
