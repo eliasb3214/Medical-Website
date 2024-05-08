@@ -13,9 +13,9 @@ class SignupPatientForm(FlaskForm):
 class SignupForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
+    first_name = StringField('First Name', validators=[DataRequired()])
+    last_name = StringField('Last Name', validators=[DataRequired()])
     avatar = FileField('Avatar', validators=[DataRequired()])
-    first_name = StringField('First_name', validators=[DataRequired()])
-    last_name = StringField('Last_name', validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):
