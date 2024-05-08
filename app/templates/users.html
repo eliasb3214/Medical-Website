@@ -9,7 +9,9 @@ ADMIN
 {% block content %}
 <table>
     <tr>
+        {% if not current_user.user_group == "Patient" %}
         <th>User ID</th>
+        {% endif %}
         <th>First Name</th>
         <th>Last Name</th>
         {% if not current_user.user_group == "Patient" %}
@@ -22,7 +24,9 @@ ADMIN
     </tr>
     {% for user in users %}
     <tr>
+        {% if not current_user.user_group == "Patient" %}
         <td>{{ user.user_id }}</td>
+        {% endif %}
         <td>{{ user.first_name }}</td>
         <td>{{ user.last_name }}</td>
         {% if not current_user.user_group == "Patient" %}
@@ -39,9 +43,9 @@ ADMIN
                 <input type="submit" value="Update" />
             </form>
             {% endif %}
-            <!-- Buttons for admin-->
-            <input type="button" value="Temp Button">
-            <input type="button" value="Temp Button">
+            <!-- TODO: Buttons for admin-->
+            <input type="button" value="Block">
+            <input type="button" value="Delete">
             {% endif %}
         </td>
         {% endif %}
@@ -49,5 +53,4 @@ ADMIN
     </tr>
     {% endfor %}
 </table>
-<a href="{{ url_for('home.home') }}"> Home </a>
 {% endblock content %}
