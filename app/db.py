@@ -67,7 +67,7 @@ class Database:
                 user.user_id = row[0]
                 user.user_group = row[6]
         return user
-    
+
     def get_user_id_by_email(self, email):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -142,7 +142,7 @@ class Database:
                 patient = Patient(user, row[0], row[6], row[7], row[8], row[9])
                 patients.append(patient)
         return patients
-    
+
     def add_medical_notes(self, patient_id, user_id, note):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -152,7 +152,7 @@ class Database:
                 note=note,
                 note_date=datetime.now()
             )
-    
+
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:

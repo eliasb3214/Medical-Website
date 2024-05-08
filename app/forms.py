@@ -3,7 +3,6 @@ from wtforms import StringField, EmailField, PasswordField, DateField, FloatFiel
 from wtforms.validators import DataRequired, NumberRange
 
 
-
 class SignupPatientForm(FlaskForm):
     date_of_birth = DateField('Date Of Birth', validators=[DataRequired()])
     height = FloatField('Height', validators=[DataRequired()])
@@ -40,6 +39,7 @@ class ChangeGroupFrom(FlaskForm):
     user_id = HiddenField('User ID')
     user_group = SelectField('User Group', choices=[('Patient', 'Patient'), (
         'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
+
 
 class AddMedicalNoteForm(FlaskForm):
     patient_name = StringField('Patient Name', validators=[DataRequired()])

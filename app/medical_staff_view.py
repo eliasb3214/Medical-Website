@@ -16,7 +16,8 @@ def add_medical_notes():
     if request.method == 'POST':
         patient_name = request.form['patient_name']
         # Check if the first name + last name match
-        patient = next((patient for patient in patients if patient_name == patient.first_name + ' ' + patient.last_name), None)
+        patient = next((patient for patient in patients if patient_name ==
+                       patient.first_name + ' ' + patient.last_name), None)
         if patient is None:
             flash('Patient not found.')
             return redirect(url_for('medical_staff.add_medical_notes'))
