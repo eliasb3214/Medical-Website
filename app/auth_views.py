@@ -123,14 +123,3 @@ def add_medical_notes():
         db.add_medical_notes(patient_name, note_taker_id, note)
         return redirect(url_for('auth.add_medical_notes'))
     return render_template('medical_staff_view.html', patients=patients)
-
-
-@bp.route('delete', methods=['GET', 'POST'])
-def delete_user():
-    form = DeleteForm()
-    if request.method == 'POST':
-        user_id = current_user.user_id
-        user = get_db().get_user_by_id(user_id)
-        get_db().delete_user(user)
-        return redirect(url_for('home.home'))
-    return render_template('temporarydelete.html', form=form)   
