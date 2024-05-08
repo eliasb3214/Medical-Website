@@ -16,17 +16,10 @@ td {
 }
 
 a {
-    background-color: powderblue;
     padding: 10px;
-    border: black solid 2px;
     text-decoration: none;
     color: black;
     text-align: center;
-    text-transform: uppercase;
     width: 60%;
-
-}
-
-a:hover {
-    background-color: blue;
+    background-color: rgb(192, 180, 238);
 }

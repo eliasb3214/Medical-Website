@@ -12,7 +12,7 @@ class SignupPatientForm(FlaskForm):
     date_of_birth = DateField('Date Of Birth', validators=[DataRequired()])
     height = FloatField('Height (cm)', validators=[DataRequired()])
     weight = FloatField('Weight (kg)', validators=[DataRequired()])
-    blood_type = StringField('Blood Type', validators=[DataRequired()])
+    blood_type = SelectField('Blood Type', choices=[('A+', 'A+'), ('A-', 'A-'), ('B+', 'B+'), ('B-', 'B-'), ('AB+', 'AB+'), ('AB-', 'AB-'), ('O+', 'O+'), ('O-', 'O-')], validators=[DataRequired()])
 
 
 class SignupForm(FlaskForm):
