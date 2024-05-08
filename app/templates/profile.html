@@ -1,12 +1,13 @@
 {% extends "base.html" %} 
-{% block title %} Medical Website - Profile {% endblock %} 
+{% block title %} Medical Website - Profile {% endblock title %} 
 {% block content %}
 <div class="container">
   <h1>Profile</h1>
-  {{current_user.first_name}} {{current_user.last_name}} 
+  <img src="{{ url_for('auth.get_avatar', email=current_user.email, filename=current_user.avatar_path) }}" alt="Profile Picture" height="200px" width="200px">
   <br>
-  {{current_user.email}} 
+  {{ current_user.first_name }} {{ current_user.last_name }} 
   <br>
-  <a href="{{ url_for('home.home') }}"> Home </a>
+  {{ current_user.email }} 
+  <br>
 </div>
-{% endblock %}
+{% endblock content %}

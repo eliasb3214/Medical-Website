@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, abort
 import click
 from .dbmanager import close_db, init_db_command, get_db
 import os
@@ -12,6 +12,10 @@ def create_app(test_config=False):
         TESTING=False
     )
     app.config.update({"TESTING": False})
+    app.config['IMAGES'] = os.path.join(app.instance_path, "IMAGES")
+
+    os.makedirs(app.instance_path, exist_ok=True)
+    os.makedirs(app.config['IMAGES'], exist_ok=True)
 
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login'
@@ -20,8 +24,8 @@ def create_app(test_config=False):
     @login_manager.user_loader
     def load_user(id):
         user = get_db().get_user_by_id(id)
-        print(user.user_group)
-        return user
+        if user is not None:
+            return user
 
     init_app(app)
     return app
@@ -33,12 +37,15 @@ def init_app(app):
 
     from .auth_views import bp as auth_bp
     app.register_blueprint(auth_bp)
-    
+
     from .profile_view import bp as profile_bp
     app.register_blueprint(profile_bp)
 
-    from .admin_views import bp as admin_bp
-    app.register_blueprint(admin_bp)
+    from .users_views import bp as users_bp
+    app.register_blueprint(users_bp)
 
     app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)
+
+    from .medical_staff_view import bp as medical_staff_bp
+    app.register_blueprint(medical_staff_bp)

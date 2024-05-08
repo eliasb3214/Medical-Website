@@ -1,0 +1,51 @@
+from datetime import date
+from flask import Blueprint, render_template, flash, redirect, url_for, request
+from flask_login import current_user
+from .dbmanager import get_db
+from .forms import AddMedicalNoteForm
+
+
+bp = Blueprint('medical_staff', __name__, url_prefix='/medical_staff/')
+
+
+@bp.route('/add_medical_notes', methods=['GET', 'POST'])
+def add_medical_notes():
+    form = AddMedicalNoteForm()
+    db = get_db()
+    patients = db.get_all_patients()
+    if request.method == 'POST':
+        patient_name = request.form['patient_name']
+        # Check if the first name + last name match
+        patient = next((patient for patient in patients if patient_name == patient.first_name + ' ' + patient.last_name), None)
+        if patient is None:
+            flash('Patient not found.')
+            return redirect(url_for('medical_staff.add_medical_notes'))
+        patient_email = patient.email
+        patient_id = db.get_user_id_by_email(patient_email)
+        note = request.form['note']
+        note_taker_id = current_user.user_id
+        db.add_medical_notes(patient_id, note_taker_id, note)
+        return redirect(url_for('medical_staff.add_medical_notes'))
+    return render_template('addnotes.html', patients=patients, form=form)
+
+
+@bp.route('/view_medical_notes')
+def view_medical_notes():
+    db = get_db()
+    notes = db.get_all_notes()
+    formatted_notes = []
+    for note in notes:
+        note_taker_id = note[2]
+        patient_id = note[1]
+        note_taker = db.get_user_by_id(note_taker_id)
+        patient = db.get_user_by_id(patient_id)
+        if note_taker is not None and patient is not None:
+            note_taker_name = f"{note_taker.first_name} {note_taker.last_name}"
+            patient_name = f"{patient.first_name} {patient.last_name}"
+            formatted_notes.append({
+                'note_taker': note_taker_name,
+                'patient': patient_name,
+                'date': note[3],  # Add the date to the formatted notes
+                'note': note[4]
+            })
+    return render_template('viewnotes.html', notes=formatted_notes)

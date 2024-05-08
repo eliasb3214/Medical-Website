@@ -1,0 +1,32 @@
+table {
+    background-color: lightblue;
+    border-radius: 10px;
+    width: 80%;
+    padding: 20px;
+    margin: 20px;
+    border: 2px solid black;
+}
+
+tr,
+th,
+td {
+    height: 20px;
+    border: 2px solid black;
+    padding: 10px;
+}
+
+a {
+    background-color: powderblue;
+    padding: 10px;
+    border: black solid 2px;
+    text-decoration: none;
+    color: black;
+    text-align: center;
+    text-transform: uppercase;
+    width: 60%;
+
+}
+
+a:hover {
+    background-color: blue;
+}

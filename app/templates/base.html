@@ -2,18 +2,39 @@
 <html lang="en">
 
 <head>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}" />
+  <meta charset="UTF-8">
+  <meta name="keywords">
+  <meta name="description">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  {% block style %}{% endblock style %}
 </head>
 
 <body>
   <nav id="body">
-    <title>{% block title %}{% endblock %}</title>
+    <title>{% block title %}{% endblock title %}</title>
     <nav>
       <h1>Medical Website</h1>
     </nav>
   </nav>
-
-  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock %}</div>
+  <nav id="menu">
+    <ul>
+      {% if current_user.is_authenticated %}
+        <li><a href="{{ url_for('profile_view.profile', id=current_user.user_id ) }}">Profile</a></li>
+        <li><a href="{{ url_for('auth.change_password') }}">Change Password</a></li>
+        <li><a href="{{ url_for('auth.logout') }}">Log out</a></li>
+        <li><a href="{{ url_for('users.list_all_users') }}">LIST USERS</a></li>
+        <li><a href="{{ url_for('medical_staff.add_medical_notes') }}">Add Notes</a></li>
+        <li><a href="{{ url_for('medical_staff.view_medical_notes') }}">View Notes</a></li>
+        <li><a href="{{ url_for('home.home') }}"> Home </a></li>
+      {% else %}
+        <li><a href="{{ url_for('auth.login') }}">Log in</a></li>
+        <li><a href="{{ url_for('auth.signup') }}">Sign up</a></li>
+        <li><a href="{{ url_for('auth.forgot_password') }}">Forgot Password</a></li>
+        <li><a href="{{ url_for('home.home') }}"> Home </a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock content %}</div>
 
   <div class="errors">
     {% with messages = get_flashed_messages() %} {% if messages %}
@@ -25,7 +46,7 @@
     {% endif %} {% endwith %}
   </div>
   <footer>
-    <p>&copy; 2024 Medical Website</p>
+    <p> 2024 Medical Website</p>
   </footer>
 </body>
 

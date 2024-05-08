@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
+{% endblock style %}
+{% block content %}
+{% block title %}
+Notes
+{% endblock title %}
+<table>
+    <thead>
+        <tr>
+            <th>Note Taker</th>
+            <th>Patient</th>
+            <th>Note</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for note in notes %}
+        <tr>
+            <td>{{ note.note_taker }}</td>
+            <td>{{ note.patient }}</td>
+            <td>{{ note.note }}</td>
+            <td>{{ note.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock content %}
