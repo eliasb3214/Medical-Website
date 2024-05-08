@@ -151,20 +151,22 @@ class Database:
                 note=note,
                 note_date=datetime.now()
             )
-            
+
     def get_all_notes(self):
         notes = []
         cursor = self.__get_cursor()
-        results = cursor.execute('SELECT * FROM medical_notes ORDER BY note_date DESC')
+        results = cursor.execute(
+            'SELECT * FROM medical_notes ORDER BY note_date DESC')
         for row in results:
             notes.append(row)
         return notes
-    
+
     def get_notes_by_user_id(self, user_id):
         cursor = self.__get_cursor()
-        results = cursor.execute('SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
+        results = cursor.execute(
+            'SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
         return results.fetchall()
-    
+
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:
