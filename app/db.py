@@ -136,9 +136,8 @@ class Database:
                 'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id order by u.id asc'
             )
             for row in results:
-                user = User(row[1], row[2], row[3], row[4])
+                user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
-                user.avatar_path = row[5]
                 patient = Patient(user, row[0], row[6], row[7], row[8], row[9])
                 patients.append(patient)
         return patients
