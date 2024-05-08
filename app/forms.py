@@ -5,8 +5,8 @@ from wtforms.validators import DataRequired, NumberRange
 
 class SignupPatientForm(FlaskForm):
     date_of_birth = DateField('Date Of Birth', validators=[DataRequired()])
-    height = FloatField('Height', validators=[DataRequired()])
-    weight = FloatField('Weight', validators=[DataRequired()])
+    height = FloatField('Height (cm)', validators=[DataRequired()])
+    weight = FloatField('Weight (kg)', validators=[DataRequired()])
     blood_type = StringField('Blood Type', validators=[DataRequired()])
 
 
