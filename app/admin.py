@@ -2,7 +2,7 @@ from .user import User
 
 
 class Admin(User):
-    def __init__(self, email, password, first_name, last_name):
+    def __init__(self, email, password, first_name, last_name, avatar_path):
         if not isinstance(email, str):
             raise TypeError()
         if not isinstance(password, str):
@@ -15,7 +15,7 @@ class Admin(User):
         self.password = password
         self.first_name = first_name
         self.last_name = last_name
-        self.avatar_path = ""
+        self.avatar_path = avatar_path
         self.id = None
         self.user_group = "Administrator"
 
@@ -32,4 +32,4 @@ class Admin(User):
         return False
 
     def get_id(self):
-        return self.email
+        return self.user_id
