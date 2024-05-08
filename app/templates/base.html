@@ -19,6 +19,7 @@
   <nav id="menu">
     <ul>
       {% if current_user.is_authenticated %}
+<<<<<<< HEAD
       <li><a href="{{ url_for('profile_view.profile', id=current_user.user_id ) }}">Profile</a></li>
       <li><a href="{{ url_for('auth.change_password') }}">Change Password</a></li>
       <li><a href="{{ url_for('auth.logout') }}">Log out</a></li>
@@ -27,6 +28,16 @@
       <li><a href="{{ url_for('medical_staff.view_medical_notes') }}">View Notes</a></li>
       <li><a href="{{ url_for('home.home') }}"> Home </a></li>
       <li><a href="{{ url_for('auth.delete_user') }}"> Delete </a></li>
+=======
+        <li><a href="{{ url_for('home.home') }}"> Home </a></li>
+        <li><a href="{{ url_for('profile_view.profile', id=current_user.user_id ) }}">Profile</a></li>
+        <li><a href="{{ url_for('profile_view.update_profile') }}">Update Profile</a></li>
+        <li><a href="{{ url_for('auth.change_password') }}">Change Password</a></li>
+        <li><a href="{{ url_for('auth.logout') }}">Log out</a></li>
+        <li><a href="{{ url_for('users.list_all_users') }}">LIST USERS</a></li>
+        <li><a href="{{ url_for('medical_staff.add_medical_notes') }}">Add Notes</a></li>
+        <li><a href="{{ url_for('medical_staff.view_medical_notes') }}">View Notes</a></li>
+>>>>>>> 2e0677aba16760b7e4347c918cc994bc3becf6fe
       {% else %}
       <li><a href="{{ url_for('auth.login') }}">Log in</a></li>
       <li><a href="{{ url_for('auth.signup') }}">Sign up</a></li>

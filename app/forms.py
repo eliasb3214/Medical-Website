@@ -51,3 +51,10 @@ class DeleteForm(FlaskForm):
 class AddMedicalNoteForm(FlaskForm):
     patient_name = StringField('Patient Name', validators=[DataRequired()])
     note = StringField('Note', validators=[DataRequired()])
+
+
+class UpdateProfileForm(FlaskForm):
+    email = EmailField('Email')
+    first_name = StringField('First Name')
+    last_name = StringField('Last Name')
+    avatar = FileField('Avatar', validators=[DataRequired()])
