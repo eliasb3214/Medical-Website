@@ -34,8 +34,8 @@ ADMIN
         {% if not current_user.user_group == "Medical Staff" %}
         <td>{{ user.user_group }}</td>
         <td>
-            {% if not user.user_group == "Admin" %}
-            {% if current_user.user_group == "Admin" %}
+            {% if not user.user_group == "Administrator" %}
+            {% if current_user.user_group == "Administrator" %}
             <form method="post">
                 {{ forms[user.user_id].hidden_tag() }}
                 <input type="hidden" name="user_id" value="{{ user.user_id }}">
