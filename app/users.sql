@@ -7,7 +7,7 @@ CREATE TABLE medical_users (
     first_name  VARCHAR2(1000) NOT NULL,
     last_name   VARCHAR2(1000) NOT NULL,
     avatar_path VARCHAR2(2000),
-    user_group  VARCHAR2(100),
+    user_group  VARCHAR2(100)
 );
 
 CREATE TABLE medical_api_tokens(
