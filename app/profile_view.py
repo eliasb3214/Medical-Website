@@ -14,3 +14,8 @@ def profile(id):
         return render_template('profile.html', user=user)
     else:
         return 'User not found'
+    
+@bp.route('/update/')
+@login_required
+def update_profile():
+    return ''
