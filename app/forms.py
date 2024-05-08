@@ -43,6 +43,8 @@ class ChangeGroupFrom(FlaskForm):
     user_group = SelectField('User Group', choices=[('Patient', 'Patient'), (
         'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
 
+class DeleteForm(FlaskForm):
+    user_id = HiddenField('User ID')
 
 class AddMedicalNoteForm(FlaskForm):
     patient_name = StringField('Patient Name', validators=[DataRequired()])

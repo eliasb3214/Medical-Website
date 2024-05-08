@@ -91,6 +91,15 @@ class Database:
                 avatar_path=user.avatar_path
             )
 
+    def delete_user(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'delete from medical_users where id=:id',
+                id=user.user_id
+            )
+
     def add_patient(self, patient, user_id):
         if not isinstance(patient, Patient):
             raise TypeError("Expected Patient object")

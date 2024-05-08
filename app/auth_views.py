@@ -3,7 +3,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import os
 from app.patient import Patient
 from .dbmanager import get_db
-from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm
+from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm, DeleteForm
 from .user import User
 from flask_login import login_user, logout_user, login_required, current_user
 
@@ -123,3 +123,14 @@ def add_medical_notes():
         db.add_medical_notes(patient_name, note_taker_id, note)
         return redirect(url_for('auth.add_medical_notes'))
     return render_template('medical_staff_view.html', patients=patients)
+
+
+@bp.route('delete', methods=['GET', 'POST'])
+def delete_user():
+    form = DeleteForm()
+    if request.method == 'POST':
+        user_id = current_user.user_id
+        user = get_db().get_user_by_id(user_id)
+        get_db().delete_user(user)
+        return redirect(url_for('home.home'))
+    return render_template('temporarydelete.html', form=form)   

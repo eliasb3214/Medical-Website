@@ -1,0 +1,12 @@
+{% extends "base.html" %} 
+{% block title %} Medical Website - Delete {% endblock title %} 
+{% block content %}
+<div class="container">
+  <form method="post">
+    {{ form.hidden_tag() }} 
+    <input type="hidden" name="user_id" value="{{ current_user.user_id }}">
+    <input type="submit" value="Delete" />
+  </form>
+</div>
+{% endblock content %}
+
