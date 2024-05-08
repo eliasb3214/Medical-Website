@@ -47,3 +47,38 @@ footer {
     margin-left: 5%;
     margin-right: 5%;
 }
+
+#menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: lightblue;
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+    margin-bottom: 5%;
+}
+
+ul {
+    width: 100%;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: lightblue;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+
+li {
+    float: left;
+    padding: 10px;
+    margin: 5px;
+    background-color: rgb(192, 180, 238);
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration-line: none
+}
