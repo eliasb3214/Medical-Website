@@ -19,18 +19,6 @@ class User(UserMixin):
         self.user_id = None
         self.user_group = None
 
-    def __str__(self):
-        return f'{self.first_name} {self.last_name}'
-
-    def is_authenticated(self):
-        return True
-
-    def is_active(self):
-        return True
-
-    def is_anonymous(self):
-        return False
-
     def get_id(self):
         return self.user_id
 
