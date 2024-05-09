@@ -3,7 +3,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import os
 from app.patient import Patient
 from .dbmanager import get_db
-from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm
+from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm, DeleteForm
 from .user import User
 from flask_login import login_user, logout_user, login_required, current_user
 

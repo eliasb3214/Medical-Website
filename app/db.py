@@ -91,6 +91,15 @@ class Database:
                 avatar_path=user.avatar_path
             )
 
+    def delete_user(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'delete from medical_users where id=:id',
+                id=user.user_id
+            )
+
     def add_patient(self, patient, user_id):
         if not isinstance(patient, Patient):
             raise TypeError("Expected Patient object")
@@ -166,6 +175,11 @@ class Database:
         results = cursor.execute(
             'SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
         return results.fetchall()
+
+    def update_user(self, user_id, email, first_name, last_name, avatar_path):
+        cursor = self.__get_cursor()
+        cursor.execute(
+            'UPDATE medical_users SET email=:email, first_name=:first_name, last_name=:last_name, avatar_path=:avatar_path WHERE id=:user_id', email=email, first_name=first_name, last_name=last_name, avatar_path=avatar_path, user_id=user_id)
 
     def close(self):
         '''Closes the connection'''
