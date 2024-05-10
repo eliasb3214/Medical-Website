@@ -34,6 +34,10 @@ def add_medical_notes():
 def view_medical_notes():
     db = get_db()
     notes = db.get_all_notes()
+    if current_user.user_group == "Patient":
+        for note in notes:
+            if note[1] != current_user.user_id:
+                notes.remove(note)
     attachment_form = AddNoteAttachementForm()
     formatted_notes = []
     for note in notes:
