@@ -69,7 +69,7 @@ class AddAppointmentForm(FlaskForm):
     appointment_date = DateField('Appointment Date', validators=[DataRequired()])
     appointment_time = TimeField('Appointment Time', validators=[DataRequired()])
     location = SelectField('Location',choices=[(room) for room in rooms], validators=[DataRequired()])
-    description = StringField('Descriptioon', validators=[DataRequired()])
+    description = StringField('Description', validators=[DataRequired()])
     
 class AddNoteAttachementForm(FlaskForm):
     attachment = FileField('Attachment', validators=[DataRequired()])
