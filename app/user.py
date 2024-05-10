@@ -18,6 +18,7 @@ class User(UserMixin):
         self.avatar_path = avatar_path
         self.user_id = None
         self.user_group = None
+        self.is_blocked = None
 
     def get_id(self):
         return self.user_id

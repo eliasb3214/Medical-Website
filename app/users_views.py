@@ -11,8 +11,6 @@ def list_all_users():
     users = db.get_all_users()
     forms = {user.user_id: ChangeGroupFrom(
         user_id=user.user_id, user_group=user.user_group) for user in users}
-    delete_forms = {user.user_id: DeleteForm(user_id=user.user_id)
-                    for user in users}
     if request.method == 'POST':
         action = request.form.get('action')
         if action == 'update':
@@ -23,11 +21,25 @@ def list_all_users():
                 user.user_group = form.user_group.data
                 db.update_group(user)
                 return redirect(url_for('users.list_all_users'))
-        elif action == 'delete':
-            form = DeleteForm(request.form)
-            if form.validate_on_submit():
-                user_id = request.form['user_id']
-                user = get_db().get_user_by_id(user_id)
-                db.delete_user(user)
-                return redirect(url_for('users.list_all_users'))
-    return render_template('users.html', users=users, forms=forms, delete_forms=delete_forms)
+    return render_template('users.html', users=users, forms=forms)
+
+
+@bp.route('/delete/<int:user_id>')
+def delete_user(user_id):
+    user = get_db().get_user_by_id(user_id)
+    get_db().delete_user(user)
+    return redirect(url_for('users.list_all_users'))
+
+
+@bp.route('/block/<int:user_id>')
+def block_user(user_id):
+    user = get_db().get_user_by_id(user_id)
+    get_db().block_user(user)
+    return redirect(url_for('users.list_all_users'))
+
+
+@bp.route('/unblock/<int:user_id>')
+def unblock_user(user_id):
+    user = get_db().get_user_by_id(user_id)
+    get_db().unblock_user(user)
+    return redirect(url_for('users.list_all_users'))

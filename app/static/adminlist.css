@@ -79,3 +79,13 @@ button, input[type="submit"] {
     border-radius: 10px;
     width: auto;
 }
+
+#option a{
+    padding: 10px;
+    margin: 10px;
+    background-color: rgb(192, 180, 238);
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration-line: none;
+    list-style-type: none;
+}

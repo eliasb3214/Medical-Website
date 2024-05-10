@@ -16,6 +16,7 @@ class Patient(User):
             raise ValueError()
         User.__init__(self, user.email, user.password,
                       user.first_name, user.last_name, user.avatar_path)
+        self.is_blocked = user.is_blocked
         self.user_id = user_id
         self.user_group = "Patient"
         self.dob = dob
