@@ -44,15 +44,17 @@ ADMIN
             </form>
             {% endif %}
             <!-- TODO: Buttons for admin-->
-            <form method="post">
-                <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                <button type="submit" name="action" value="block">Block</button>
-            </form>
-            <form method="post">
-                {{ delete_forms[user.user_id].hidden_tag() }}
-                <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                <button type="submit" name="action" value="delete">Delete</button>
-            </form>
+            <nav id="option">
+                <form method="post">
+                    <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                    <button type="submit" name="action" value="block">Block</button>
+                </form>
+                <form method="post">
+                    {{ delete_forms[user.user_id].hidden_tag() }}
+                    <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                    <button type="submit" name="action" value="delete">Delete</button>
+                </form>
+            </nav>
             {% endif %}
         </td>
         {% endif %}

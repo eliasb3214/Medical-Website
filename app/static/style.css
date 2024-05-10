@@ -73,7 +73,7 @@ ul {
 }
 
 
-ul li {
+ul li, .container li {
     float: left;
     padding: 10px;
     margin: 5px;
@@ -83,10 +83,22 @@ ul li {
     text-decoration-line: none;
     width: 100%;
     text-align: center;
+    list-style-type: none;
+    border-color: black;
 }
 
 a {
     text-decoration: none;
     color: black;
     background-color: transparent;
+    display: block;
+}
+
+button, input[type="submit"] {
+    background-color: rgb(192, 180, 238);
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    cursor: pointer;
+    border-style: none;
 }

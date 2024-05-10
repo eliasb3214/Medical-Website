@@ -9,5 +9,6 @@
   <br>
   {{ current_user.email }} 
   <br>
+  <li><a href="{{ url_for('profile_view.update_profile') }}">Update Profile</a></li>
 </div>
 {% endblock content %}
