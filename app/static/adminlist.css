@@ -15,11 +15,27 @@ td {
     padding: 10px;
 }
 
-a {
+li {
     padding: 10px;
     text-decoration: none;
     color: black;
     text-align: center;
     width: 60%;
     background-color: rgb(192, 180, 238);
+}
+
+ul li {
+    float: left;
+    padding: 10px;
+    margin: 5px;
+    background-color: rgb(192, 180, 238);
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration-line: none;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    background-color: transparent;
 }
