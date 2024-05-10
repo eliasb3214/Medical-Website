@@ -36,25 +36,7 @@ def view_appointments():
     appointment_decide_form = DecideAppointmentForm()
     if current_user.user_group == "Patient":
         appointments = [appointment for appointment in appointments if int(appointment[1]) == int(current_user.user_id)]
-    formatted_appointments = []
-    for appointment in appointments:
-            patient_id = appointment[1]
-            doctor_id = appointment[2]
-            patient = db.get_user_by_id(patient_id)
-            doctor = db.get_user_by_id(doctor_id)
-            newAppointment = Appointment(appointment[1], appointment[2], appointment[3], appointment[4], appointment[5], str(appointment[6]))
-            if patient is not None and doctor is not None:
-                patient_name = f"{patient.first_name} {patient.last_name}"
-                doctor_name = f"{doctor.first_name} {doctor.last_name}"
-                formatted_appointments.append({
-                    'appointment_id': appointment[0],
-                    'patient': patient_name,
-                    'doctor': doctor_name,
-                    'datetime': appointment[3],
-                    'location': appointment[5],
-                    'description': appointment[6],
-                    'status': 'Pending' if appointment[4] == 0 else 'Accepted' if appointment[4] == 1 else 'Declined'
-                })
+    formatted_appointments = format_appointments(appointments, db)
     if request.method == 'POST' and appointment_decide_form.validate_on_submit():
         action = appointment_decide_form.decision.data
         appointment_id = request.form['appointment_id']
@@ -68,3 +50,25 @@ def view_appointments():
             db.update_appointment(appointment_id, 0)
             return redirect(url_for('appointment.view_appointments'))
     return render_template('viewappointments.html', appointments=formatted_appointments, appointment_form=appointment_decide_form)
+
+def format_appointments(appointments, db):
+    formatted_appointments = []
+    for appointment in appointments:
+        patient_id = appointment[1]
+        doctor_id = appointment[2]
+        patient = db.get_user_by_id(patient_id)
+        doctor = db.get_user_by_id(doctor_id)
+        newAppointment = Appointment(appointment[1], appointment[2], appointment[3], appointment[4], appointment[5], str(appointment[6]))
+        if patient is not None and doctor is not None:
+            patient_name = f"{patient.first_name} {patient.last_name}"
+            doctor_name = f"{doctor.first_name} {doctor.last_name}"
+            formatted_appointments.append({
+                'appointment_id': appointment[0],
+                'patient': patient_name,
+                'doctor': doctor_name,
+                'datetime': appointment[3],
+                'location': appointment[5],
+                'description': appointment[6],
+                'status': 'Pending' if appointment[4] == 0 else 'Accepted' if appointment[4] == 1 else 'Declined'
+            })
+    return formatted_appointments
