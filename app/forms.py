@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField
-from wtforms.validators import DataRequired, NumberRange
+from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField, DateTimeField
+from wtforms.validators import DataRequired
 
 
 class SignupPatientForm(FlaskForm):
@@ -58,3 +58,14 @@ class UpdateProfileForm(FlaskForm):
     first_name = StringField('First Name')
     last_name = StringField('Last Name')
     avatar = FileField('Avatar', validators=[DataRequired()])
+
+class AddAppointmentForm(FlaskForm):
+    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    doctor_name = StringField('Doctor Name', validators=[DataRequired()])
+    appointment_time = DateTimeField('Appointment Time', validators=[DataRequired()])
+    location = StringField('Location', validators=[DataRequired()])
+    description = StringField('Descriptioon', validators=[DataRequired()])
+    status = SelectField('Status', choices=[('Pending', 'Pending'), ('Accepted', 'Accepted'), ('Declined', 'Declined')], validators=[DataRequired()])
+    
+class AddNoteAttachementForm(FlaskForm):
+    attachment = FileField('Attachment', validators=[DataRequired()])

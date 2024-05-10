@@ -8,22 +8,55 @@ Notes
 {% endblock title %}
 <table>
     <thead>
+        {%if current_user.user_group == "Patient"%}
         <tr>
             <th>Note Taker</th>
             <th>Patient</th>
             <th>Note</th>
             <th>Date</th>
         </tr>
+        {% else %}
+        <tr>
+            <th>Note Taker</th>
+            <th>Patient</th>
+            <th>Note</th>
+            <th>Date</th>
+            <th>Add Attachement</th>
+        </tr>
+        {% endif %}
     </thead>
     <tbody>
-        {% for note in notes %}
-        <tr>
-            <td>{{ note.note_taker }}</td>
-            <td>{{ note.patient }}</td>
-            <td>{{ note.note }}</td>
-            <td>{{ note.date }}</td>
-        </tr>
-        {% endfor %}
+        {%if current_user.user_group == "Patient"%}
+            {% for note in notes %}
+                {% if note.patient_id == current_user.id %}
+                    <tr>
+                        <td>{{ note.note_taker }}</td>
+                        <td>{{ note.patient }}</td>
+                        <td>{{ note.note }}</td>
+                        <td>{{ note.date }}</td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            {% for note in notes %}
+                <tr>
+                    <td>{{ note.note_taker }}</td>
+                    <td>{{ note.patient }}</td>
+                    <td>{{ note.note }}</td>
+                    <td>{{ note.date }}</td>
+                    {% if current_user.user_group != "Patient" %}
+                        <td>
+                            <form method="POST">
+                                {{ attachment_form.hidden_tag() }}
+                                {{ attachment_form.attachment.label }} {{ attachment_form.attachment() }}
+                                <input type="hidden" name="note_id" value="{{ note.note_id }}">
+                                <input type="submit" value="Add Attachment" /> 
+                            </form>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        {% endif %}
     </tbody>
 </table>
 {% endblock content %}
