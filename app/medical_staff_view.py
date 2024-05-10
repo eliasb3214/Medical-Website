@@ -2,7 +2,7 @@ from datetime import date
 from flask import Blueprint, render_template, flash, redirect, url_for, request
 from flask_login import current_user
 from .dbmanager import get_db
-from .forms import AddMedicalNoteForm
+from .forms import AddMedicalNoteForm, AddNoteAttachementForm
 
 
 bp = Blueprint('medical_staff', __name__, url_prefix='/medical_staff/')
@@ -30,23 +30,34 @@ def add_medical_notes():
     return render_template('addnotes.html', patients=patients, form=form)
 
 
-@bp.route('/view_medical_notes')
+@bp.route('/view_medical_notes', methods=['GET', 'POST'])
 def view_medical_notes():
     db = get_db()
     notes = db.get_all_notes()
+    attachment_form = AddNoteAttachementForm()
     formatted_notes = []
     for note in notes:
         note_taker_id = note[2]
         patient_id = note[1]
         note_taker = db.get_user_by_id(note_taker_id)
+        note_id = note[0]
         patient = db.get_user_by_id(patient_id)
         if note_taker is not None and patient is not None:
             note_taker_name = f"{note_taker.first_name} {note_taker.last_name}"
             patient_name = f"{patient.first_name} {patient.last_name}"
             formatted_notes.append({
+                'note_id': note_id,  
                 'note_taker': note_taker_name,
                 'patient': patient_name,
-                'date': note[3],  # Add the date to the formatted notes
+                'date': note[3],  
                 'note': note[4]
             })
-    return render_template('viewnotes.html', notes=formatted_notes)
+        attachment_form = AddNoteAttachementForm()
+    if request.method == 'POST' and attachment_form.validate_on_submit():
+        db = get_db()
+        note_id = request.form['note_id']
+        attachment_path = attachment_form.attachment.data
+        db.add_medical_attachment(note_id, attachment_path)
+        return redirect(url_for('medical_staff.view_medical_notes'))
+    return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
+

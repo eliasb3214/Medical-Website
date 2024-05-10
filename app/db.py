@@ -181,6 +181,11 @@ class Database:
         cursor.execute(
             'UPDATE medical_users SET email=:email, first_name=:first_name, last_name=:last_name, avatar_path=:avatar_path WHERE id=:user_id', email=email, first_name=first_name, last_name=last_name, avatar_path=avatar_path, user_id=user_id)
 
+    def add_medical_attachment(self, note_id, attachment):
+        cursor = self.__get_cursor()
+        cursor.execute(
+            'INSERT INTO medical_note_attachments (note_id, attachment_path) VALUES (:note_id, :attachment)', note_id=note_id, attachment=attachment)
+    
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:
