@@ -3,9 +3,10 @@ from flask import Blueprint, render_template, flash, redirect, url_for, request
 from flask_login import current_user
 from .dbmanager import get_db
 from .forms import AddMedicalNoteForm, AddNoteAttachementForm
+from .note import Note
 
 
-bp = Blueprint('medical_staff', __name__, url_prefix='/medical_staff/')
+bp = Blueprint('note', __name__, url_prefix='/note/')
 
 
 @bp.route('/add_medical_notes', methods=['GET', 'POST'])
@@ -20,13 +21,13 @@ def add_medical_notes():
                        patient.first_name + ' ' + patient.last_name), None)
         if patient is None:
             flash('Patient not found.')
-            return redirect(url_for('medical_staff.add_medical_notes'))
+            return redirect(url_for('note.add_medical_notes'))
         patient_email = patient.email
         patient_id = db.get_user_id_by_email(patient_email)
         note = request.form['note']
         note_taker_id = current_user.user_id
         db.add_medical_notes(patient_id, note_taker_id, note)
-        return redirect(url_for('medical_staff.add_medical_notes'))
+        return redirect(url_for('note.add_medical_notes'))
     return render_template('addnotes.html', patients=patients, form=form)
 
 
@@ -56,12 +57,12 @@ def view_medical_notes():
                 'date': note[3],  
                 'note': note[4]
             })
-        attachment_form = AddNoteAttachementForm()
+    attachment_form = AddNoteAttachementForm()
     if request.method == 'POST' and attachment_form.validate_on_submit():
         db = get_db()
         note_id = request.form['note_id']
         attachment_path = attachment_form.attachment.data
         db.add_medical_attachment(note_id, attachment_path)
-        return redirect(url_for('medical_staff.view_medical_notes'))
+        return redirect(url_for('note.view_medical_notes'))
     return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
 
