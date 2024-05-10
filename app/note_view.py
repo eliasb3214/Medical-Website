@@ -57,7 +57,6 @@ def view_medical_notes():
                 'date': note[3],  
                 'note': note[4]
             })
-    attachment_form = AddNoteAttachementForm()
     if request.method == 'POST' and attachment_form.validate_on_submit():
         db = get_db()
         note_id = request.form['note_id']

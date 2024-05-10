@@ -252,6 +252,31 @@ class Database:
             rooms.append(row[0])
         return rooms
     
+    def get_all_appointments(self):
+        appointments = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select * from medical_appointments"
+        )
+        for row in results:
+            appointments.append(row)
+        return appointments
+    
+    def get_appointment_by_id(self, appointment_id):
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select * from medical_appointments where appointment_id=:appointment_id", appointment_id=appointment_id
+        )
+        return results.fetchone()
+    
+    def update_appointment(self, appointment_id, status):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'UPDATE medical_appointments SET status = :status WHERE id = :appointment_id',
+                appointment_id=appointment_id,
+                status=status
+            )
+    
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:

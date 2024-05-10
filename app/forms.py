@@ -73,3 +73,6 @@ class AddAppointmentForm(FlaskForm):
     
 class AddNoteAttachementForm(FlaskForm):
     attachment = FileField('Attachment', validators=[DataRequired()])
+    
+class DecideAppointmentForm(FlaskForm):
+    decision = SelectField('Decision', choices=[('Pending', 'Pending'), ('Accept', 'Accept'), ('Decline', 'Decline')], validators=[DataRequired()])

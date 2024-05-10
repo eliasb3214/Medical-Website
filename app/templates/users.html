@@ -45,7 +45,6 @@ User List
             {% endif %}
             <!-- TODO: Buttons for admin-->
             <nav id="option">
-                <p>{{ user.is_blocked }}</p>
                 {% if user.is_blocked == 0 %}
                 <a href="{{ url_for('users.block_user', user_id=user.user_id) }}">Block</a>
                 {% elif user.is_blocked == 1 %}
