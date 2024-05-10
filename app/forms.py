@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField, DateTimeField
 from wtforms.validators import DataRequired
-
+from .dbmanager import get_db
 
 class SignupPatientForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
@@ -69,3 +69,11 @@ class AddAppointmentForm(FlaskForm):
     
 class AddNoteAttachementForm(FlaskForm):
     attachment = FileField('Attachment', validators=[DataRequired()])
+    
+class AllergyForm(FlaskForm):
+    all_allergies = get_db().get_all_allergies()
+    allergies = SelectField('Allergy', choices=[(allergy.name) for allergy in all_allergies], validators=[DataRequired()])
+    
+class AddAllergyForm(FlaskForm):
+    name = StringField('Allergy Name', validators=[DataRequired()])
+    description = StringField('Description', validators=[DataRequired()])

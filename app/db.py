@@ -4,7 +4,7 @@ import os
 from app.patient import Patient
 from .user import User
 from datetime import datetime
-
+from .allergy import Allergy
 
 class Database:
     def __init__(self, autocommit=True):
@@ -185,6 +185,45 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'INSERT INTO medical_note_attachments (note_id, attachment_path) VALUES (:note_id, :attachment)', note_id=note_id, attachment=attachment)
+    
+    def get_all_allergies(self):
+        allergies = []
+        allergies.append(Allergy('Add a new allergy', ''))
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT * FROM MEDICAL_ALLERGIES')
+        for row in results:
+            allergy = Allergy(row[1], row[2])
+            allergy.id = row[0]
+            allergies.append(allergy)
+        return allergies
+    
+    def get_all_allergies_of_user(self, id):
+        allergies = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT * FROM MEDICAL_PATIENTS_ALLERGIES WHERE patient_id=:id', id=id)
+        for row in results:
+            allergy = Allergy(row[1], row[2])
+            allergy.id = row[0]
+            allergies.append(allergy)
+        return allergies
+    
+    def add_new_allergy_for_user(self, patient_id, allergy_id):
+        cursor = self.__get_cursor()
+        cursor.execute(
+            'INSERT INTO MEDICAL_PATIENTS_ALLERGIES (PATIENT_ID, ALLERGY_ID) VALUES (:patient_id, :allergy_id)', patient_id=patient_id, allergy_id=allergy_id)
+    
+    def get_allergy_by_name(self, name):
+        allergy = None
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT * FROM MEDICAL_ALLERGIES WHERE name=:name', name=name
+        )
+        for row in results:
+            allergy = Allergy(row[1], row[2])
+            allergy.id = row[0]
+        return allergy
     
     def close(self):
         '''Closes the connection'''
