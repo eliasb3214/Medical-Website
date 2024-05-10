@@ -1,6 +1,6 @@
 {% extends "base.html" %} {% block title %} Add Notes {% endblock title %} {% block content %}
 <div class="container">
-  <h1>Add Appointment</h1>
+  <h1>Request Appointment</h1>
   <form method="post">
     {{ appointment_form.hidden_tag() }}
     {{ appointment_form.doctor_name.label }} {{ appointment_form.doctor_name() }}
@@ -8,7 +8,7 @@
     {{ appointment_form.appointment_time.label }} {{ appointment_form.appointment_time() }}
     {{ appointment_form.location.label }} {{ appointment_form.location() }}
     {{ appointment_form.description.label }} {{ appointment_form.description() }}
-    <input class="submit" type="submit" value="Add Note" />
+    <input class="submit" type="submit" value="Request Appointment" />
   </form>
 </div>
 {% endblock content %}

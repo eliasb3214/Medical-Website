@@ -35,9 +35,7 @@ def view_appointments():
     appointments = db.get_all_appointments()
     appointment_decide_form = DecideAppointmentForm()
     if current_user.user_group == "Patient":
-        for appointment in appointments:
-            if appointment[1] != current_user.user_id:
-                appointments.remove(appointment)
+        appointments = [appointment for appointment in appointments if int(appointment[1]) == int(current_user.user_id)]
     formatted_appointments = []
     for appointment in appointments:
             patient_id = appointment[1]
