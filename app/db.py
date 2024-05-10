@@ -32,13 +32,14 @@ class Database:
         users = []
         cursor = self.__get_cursor()
         results = cursor.execute(
-            'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users order by id asc'
+            'select id, email, password, first_name, last_name, avatar_path, user_group, is_blocked from medical_users order by id asc'
         )
         if results:
             for row in results:
                 user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.user_group = row[6]
+                user.is_blocked = row[7]
                 users.append(user)
         return users
 
@@ -46,26 +47,28 @@ class Database:
         user = None
         with self.__get_cursor() as cursor:
             cursor.execute(
-                'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users where id=:id', id=id
+                'select id, email, password, first_name, last_name, avatar_path, user_group, is_blocked from medical_users where id=:id', id=id
             )
             row = cursor.fetchone()
             if row:
                 user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.user_group = row[6]
+                user.is_blocked = row[7]
         return user
 
     def get_user_by_email(self, email):
         user = None
         with self.__get_cursor() as cursor:
             cursor.execute(
-                'select id, email, password, first_name, last_name, avatar_path, user_group from medical_users where email=:email', email=email
+                'select id, email, password, first_name, last_name, avatar_path, user_group, is_blocked from medical_users where email=:email', email=email
             )
             row = cursor.fetchone()
             if row:
                 user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.user_group = row[6]
+                user.is_blocked = row[7]
         return user
 
     def get_user_id_by_email(self, email):
@@ -97,6 +100,26 @@ class Database:
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'delete from medical_users where id=:id',
+                id=user.user_id
+            )
+
+    def block_user(self, user):
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set is_blocked=:is_blocked where id=:id',
+                is_blocked=1,
+                id=user.user_id
+            )
+
+    def unblock_user(self, user): 
+        if not isinstance(user, User):
+            raise TypeError("Expected User object")
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set is_blocked=:is_blocked where id=:id',
+                is_blocked=0,
                 id=user.user_id
             )
 
@@ -142,12 +165,13 @@ class Database:
         patients = []
         with self.__get_cursor() as cursor:
             results = cursor.execute(
-                'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id order by u.id asc'
+                'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.is_blocked, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id order by u.id asc'
             )
             for row in results:
                 user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
-                patient = Patient(user, row[0], row[6], row[7], row[8], row[9])
+                user.is_blocked = row[6]
+                patient = Patient(user, row[0], row[7], row[8], row[9], row[10])
                 patients.append(patient)
         return patients
 

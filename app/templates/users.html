@@ -7,59 +7,57 @@ User List
 {% endblock title %}
 
 {% block content %}
-    <table>
-        <tr>
-            {% if not current_user.user_group == "Patient" %}
-            <th>User ID</th>
+<table>
+    <tr>
+        {% if not current_user.user_group == "Patient" %}
+        <th>User ID</th>
+        {% endif %}
+        <th>First Name</th>
+        <th>Last Name</th>
+        {% if not current_user.user_group == "Patient" %}
+        <th>Email</th>
+        {% if not current_user.user_group == "Medical Staff" %}
+        <th>Group</th>
+        <th>Action</th>
+        {% endif %}
+        {% endif %}
+    </tr>
+    {% for user in users %}
+    <tr>
+        {% if not current_user.user_group == "Patient" %}
+        <td>{{ user.user_id }}</td>
+        {% endif %}
+        <td>{{ user.first_name }}</td>
+        <td>{{ user.last_name }}</td>
+        {% if not current_user.user_group == "Patient" %}
+        <td>{{ user.email }}</td>
+        {% if not current_user.user_group == "Medical Staff" %}
+        <td>{{ user.user_group }}</td>
+        <td>
+            {% if not user.user_group == "Administrator" %}
+            {% if current_user.user_group == "Administrator" %}
+            <form method="post">
+                {{ forms[user.user_id].hidden_tag() }}
+                <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                {{ forms[user.user_id].user_group() }}
+                <button type="submit" name="action" value="update">Update Group</button>
+            </form>
             {% endif %}
-            <th>First Name</th>
-            <th>Last Name</th>
-            {% if not current_user.user_group == "Patient" %}
-            <th>Email</th>
-            {% if not current_user.user_group == "Medical Staff" %}
-            <th>Group</th>
-            <th>Action</th>
-            {% endif %}
-            {% endif %}
-        </tr>
-        {% for user in users %}
-        <tr>
-            {% if not current_user.user_group == "Patient" %}
-            <td>{{ user.user_id }}</td>
-            {% endif %}
-            <td>{{ user.first_name }}</td>
-            <td>{{ user.last_name }}</td>
-            {% if not current_user.user_group == "Patient" %}
-            <td>{{ user.email }}</td>
-            {% if not current_user.user_group == "Medical Staff" %}
-            <td>{{ user.user_group }}</td>
-            <td>
-                {% if not user.user_group == "Administrator" %}
-                {% if current_user.user_group == "Administrator" %}
-                <form method="post">
-                    {{ forms[user.user_id].hidden_tag() }}
-                    <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                    {{ forms[user.user_id].user_group() }}
-                    <button type="submit" name="action" value="update">Update</button>
-                </form>
+            <!-- TODO: Buttons for admin-->
+            <nav id="option">
+                <p>{{ user.is_blocked }}</p>
+                {% if user.is_blocked == 0 %}
+                <a href="{{ url_for('users.block_user', user_id=user.user_id) }}">Block</a>
+                {% elif user.is_blocked == 1 %}
+                <a href="{{ url_for('users.unblock_user', user_id=user.user_id) }}">Unblock</a>
                 {% endif %}
-                <!-- TODO: Buttons for admin-->
-                <nav id="option">
-                    <form method="post">
-                        <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                        <button type="submit" name="action" value="block">Block</button>
-                    </form>
-                    <form method="post">
-                        {{ delete_forms[user.user_id].hidden_tag() }}
-                        <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                        <button type="submit" name="action" value="delete">Delete</button>
-                    </form>
-                </nav>
-                {% endif %}
-            </td>
+                <a href="{{ url_for('users.delete_user', user_id=user.user_id) }}">Delete</a>
+            </nav>
             {% endif %}
-            {% endif %}
-        </tr>
-        {% endfor %}
-    </table>
+        </td>
+        {% endif %}
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
 {% endblock content %}
