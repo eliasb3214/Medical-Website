@@ -25,7 +25,7 @@
         <li><a href="{{ url_for('users.list_all_users') }}">User List</a></li>
         <li><a href="{{ url_for('note.view_medical_notes') }}">View Notes</a></li>
         {% if current_user.user_group == "Patient" %}
-          
+        <li><a href="{{ url_for('appointment.add_appointment') }}">Add Appointment</a></li>
         {% endif %}
         <li><a href="{{ url_for('auth.change_password') }}">Change Password</a></li>
         <li><a href="{{ url_for('auth.logout') }}">Log out</a></li>

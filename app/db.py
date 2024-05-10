@@ -151,6 +151,18 @@ class Database:
                 patients.append(patient)
         return patients
 
+    def add_appointment(self, appointment):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'insert into medical_appointments (patient_id, doctor_id, location, appointment_time, description, status) values (:patient_id, :doctor_id, :location, :appointment_date, :reason, :status)',
+                patient_id=appointment.patient_id,
+                doctor_id=appointment.doctor_id,
+                appointment_date=appointment.apt_time,
+                location=appointment.location,
+                reason=appointment.description,
+                status=appointment.status
+            )
+    
     def add_medical_notes(self, patient_id, user_id, note):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -185,6 +197,36 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'INSERT INTO medical_note_attachments (note_id, attachment_path) VALUES (:note_id, :attachment)', note_id=note_id, attachment=attachment)
+    
+    def get_all_patients_name(self):
+        patients = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select first_name, last_name from medical_users where user_group='Patient'"
+        )
+        for row in results:
+            patients.append(row[0] + ' ' + row[1])
+        return patients
+    
+    def get_all_doctors_name(self):
+        doctors = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select first_name, last_name from medical_users where user_group='Medical Staff'"
+        )
+        for row in results:
+            doctors.append(row[0] + ' ' + row[1])
+        return doctors
+    
+    def get_all_rooms(self):
+        rooms = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select room_number from medical_rooms"
+        )
+        for row in results:
+            rooms.append(row[0])
+        return rooms
     
     def close(self):
         '''Closes the connection'''
