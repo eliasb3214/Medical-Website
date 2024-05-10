@@ -81,6 +81,8 @@ ul li {
     border-radius: 5px;
     cursor: pointer;
     text-decoration-line: none;
+    width: 100%;
+    text-align: center;
 }
 
 a {
