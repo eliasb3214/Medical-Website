@@ -13,7 +13,7 @@
 <body>
   <nav id="body">
     <nav>
-      <h2>Medical Website</h2>
+      <h2><a href="{{ url_for('home.home') }}"> Medical Website </a></h2>
       <h1>{% block title %}{% endblock title %}</h1>
     </nav>
   </nav>
@@ -35,7 +35,9 @@
       {% endif %}
     </ul>
   </nav>
-  <div class="content">{% block content %} <a href="{{ url_for('home.home') }}"> Home </a> {% endblock content %}</div>
+  <div class="content">
+    {% block content %}{% endblock content %}
+  </div>
 
   <div class="errors">
     {% with messages = get_flashed_messages() %} {% if messages %}
