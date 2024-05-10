@@ -47,5 +47,5 @@ def init_app(app):
     app.cli.add_command(init_db_command)
     app.teardown_appcontext(close_db)
 
-    from .medical_staff_view import bp as medical_staff_bp
-    app.register_blueprint(medical_staff_bp)
+    from .note_view import bp as note_bp
+    app.register_blueprint(note_bp)

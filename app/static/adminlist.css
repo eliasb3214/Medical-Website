@@ -1,10 +1,26 @@
 table {
-    background-color: lightblue;
+    background-color: #c1d8f0;
     border-radius: 10px;
-    width: 80%;
     padding: 20px;
     margin: 20px;
+    margin-top: 0px;
     border: 2px solid black;
+}
+
+.tablecontainer table {
+    border: none;
+}
+
+.tablecontainer {
+    align-items: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #c1d8f0;
+    border-radius: 10px;
+    padding-top: 20px;
+    padding-bottom: 20px;
 }
 
 tr,
@@ -15,11 +31,51 @@ td {
     padding: 10px;
 }
 
-a {
+li {
     padding: 10px;
     text-decoration: none;
     color: black;
     text-align: center;
     width: 60%;
     background-color: rgb(192, 180, 238);
+}
+
+ul li, .content li{
+    float: left;
+    padding: 10px;
+    margin: 5px;
+    background-color: rgb(192, 180, 238);
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration-line: none;
+    list-style-type: none;
+}
+
+.content li{
+    margin-bottom: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    background-color: transparent;
+    display: block;
+}
+
+button, input[type="submit"] {
+    background-color: rgb(192, 180, 238);
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#option{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: #c1d8f0;
+    border-radius: 10px;
+    width: auto;
 }

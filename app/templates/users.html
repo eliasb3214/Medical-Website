@@ -3,61 +3,63 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
 {% endblock style %}
 {% block title %}
-ADMIN
+User List
 {% endblock title %}
 
 {% block content %}
-<table>
-    <tr>
-        {% if not current_user.user_group == "Patient" %}
-        <th>User ID</th>
-        {% endif %}
-        <th>First Name</th>
-        <th>Last Name</th>
-        {% if not current_user.user_group == "Patient" %}
-        <th>Email</th>
-        {% if not current_user.user_group == "Medical Staff" %}
-        <th>Group</th>
-        <th>Action</th>
-        {% endif %}
-        {% endif %}
-    </tr>
-    {% for user in users %}
-    <tr>
-        {% if not current_user.user_group == "Patient" %}
-        <td>{{ user.user_id }}</td>
-        {% endif %}
-        <td>{{ user.first_name }}</td>
-        <td>{{ user.last_name }}</td>
-        {% if not current_user.user_group == "Patient" %}
-        <td>{{ user.email }}</td>
-        {% if not current_user.user_group == "Medical Staff" %}
-        <td>{{ user.user_group }}</td>
-        <td>
-            {% if not user.user_group == "Administrator" %}
-            {% if current_user.user_group == "Administrator" %}
-            <form method="post">
-                {{ forms[user.user_id].hidden_tag() }}
-                <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                {{ forms[user.user_id].user_group() }}
-                <button type="submit" name="action" value="update">Update</button>
-            </form>
+    <table>
+        <tr>
+            {% if not current_user.user_group == "Patient" %}
+            <th>User ID</th>
             {% endif %}
-            <!-- TODO: Buttons for admin-->
-            <form method="post">
-                <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                <button type="submit" name="action" value="block">Block</button>
-            </form>
-            <form method="post">
-                {{ delete_forms[user.user_id].hidden_tag() }}
-                <input type="hidden" name="user_id" value="{{ user.user_id }}">
-                <button type="submit" name="action" value="delete">Delete</button>
-            </form>
+            <th>First Name</th>
+            <th>Last Name</th>
+            {% if not current_user.user_group == "Patient" %}
+            <th>Email</th>
+            {% if not current_user.user_group == "Medical Staff" %}
+            <th>Group</th>
+            <th>Action</th>
             {% endif %}
-        </td>
-        {% endif %}
-        {% endif %}
-    </tr>
-    {% endfor %}
-</table>
+            {% endif %}
+        </tr>
+        {% for user in users %}
+        <tr>
+            {% if not current_user.user_group == "Patient" %}
+            <td>{{ user.user_id }}</td>
+            {% endif %}
+            <td>{{ user.first_name }}</td>
+            <td>{{ user.last_name }}</td>
+            {% if not current_user.user_group == "Patient" %}
+            <td>{{ user.email }}</td>
+            {% if not current_user.user_group == "Medical Staff" %}
+            <td>{{ user.user_group }}</td>
+            <td>
+                {% if not user.user_group == "Administrator" %}
+                {% if current_user.user_group == "Administrator" %}
+                <form method="post">
+                    {{ forms[user.user_id].hidden_tag() }}
+                    <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                    {{ forms[user.user_id].user_group() }}
+                    <button type="submit" name="action" value="update">Update</button>
+                </form>
+                {% endif %}
+                <!-- TODO: Buttons for admin-->
+                <nav id="option">
+                    <form method="post">
+                        <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                        <button type="submit" name="action" value="block">Block</button>
+                    </form>
+                    <form method="post">
+                        {{ delete_forms[user.user_id].hidden_tag() }}
+                        <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                        <button type="submit" name="action" value="delete">Delete</button>
+                    </form>
+                </nav>
+                {% endif %}
+            </td>
+            {% endif %}
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
 {% endblock content %}

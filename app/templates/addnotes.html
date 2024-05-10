@@ -1,11 +1,11 @@
-{% extends "base.html" %} {% block title %} Medical Website - Login {% endblock title %} {% block content %}
+{% extends "base.html" %} {% block title %} Add Notes {% endblock title %} {% block content %}
 <div class="container">
   <h1>Add Notes</h1>
   <form method="post">
     {{ form.hidden_tag() }}
     {{ form.patient_name.label }} {{ form.patient_name() }}
     {{ form.note.label }} {{ form.note() }}
-    <input type="submit" value="Add Note" />
+    <input class="submit" type="submit" value="Add Note" />
   </form>
 </div>
 {% endblock content %}

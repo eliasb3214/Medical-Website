@@ -1,10 +1,11 @@
-{% extends "base.html" %} {% block title %} Medical Website - Login {% endblock title %} {% block content %}
+{% extends "base.html" %} {% block title %} Login {% endblock title %} {% block content %}
 <div class="container">
   <h1>Login</h1>
   <form method="post">
     {{ form.hidden_tag() }} {{ form.email.label }} {{ form.email() }} {{
     form.password.label }} {{ form.password() }}
-    <input type="submit" value="Login" />
+    <input class="submit" type="submit" value="Login" />
   </form>
+  <li><a href="{{ url_for('auth.forgot_password') }}">Forgot Password</a></li>
 </div>
 {% endblock content %}

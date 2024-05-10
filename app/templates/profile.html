@@ -1,5 +1,5 @@
 {% extends "base.html" %} 
-{% block title %} Medical Website - Profile {% endblock title %} 
+{% block title %} Profile {% endblock title %} 
 {% block content %}
 <div class="container">
   <h1>Profile</h1>
@@ -9,5 +9,6 @@
   <br>
   {{ current_user.email }} 
   <br>
+  <li><a href="{{ url_for('profile_view.update_profile') }}">Update Profile</a></li>
 </div>
 {% endblock content %}
