@@ -57,6 +57,9 @@ def login():
     if request.method == 'POST' and form.validate_on_submit():
         user = get_db().get_user_by_email(form.email.data)
         if user:
+            if user.is_blocked == 1:
+                flash('User is blocked')
+                return redirect(url_for('auth.login'))
             if check_password_hash(user.password, form.password.data):
                 login_user(user, remember=False)
                 return redirect(url_for('home.home'))
