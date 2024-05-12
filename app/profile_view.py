@@ -46,10 +46,16 @@ def update_profile():
         get_db().update_user(current_user.user_id, current_user.email, current_user.first_name, current_user.last_name, current_user.avatar_path)
     return render_template('updateprofile.html', form=update_profile_form)
 
+@bp.route('allergies')
+def allergies():
+    allergies = get_db().get_all_allergies_of_user(current_user.user_id)
+    return render_template('view_allergies.html', allergies=allergies)
+
 @bp.route('allergy', methods=['GET', 'POST'])
 def allergy():
     allergy_form = AllergyForm()
-    
+    allergies = get_db().get_all_allergies()
+    allergy_form.choices =  allergy_form.allergies.choices = [(allergy.name, allergy.name) for allergy in allergies]
     if request.method == 'POST':
         if allergy_form.allergy.data == 'Add a new allergy':
             return redirect(url_for('profile_view.new_allergy'))
@@ -65,7 +71,7 @@ def allergy():
     return render_template('allergy.html', form=allergy_form)
 
 @bp.route('/allergy/new', methods=['GET', 'POST'])
-def new_allergy(id):
+def new_allergy():
     add_allergy_form = AddAllergyForm()
     
     if request.method == 'POST':

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock title %}
+
+{% block content %}
+<div class="container">
+    <a href="{{ url_for('profile_view.allergy') }}"> Add a new Allergy </a>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for note in allergies %}
+                        <tr>
+                            <td>{{ allergy.name }}</td>
+                            <td>{{ allergy.description }}</td>
+                        </tr>
+                {% endfor %}
+        </tbody>
+    </table>
+    <p>
+</div>
+{% endblock content %}

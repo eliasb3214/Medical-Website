@@ -226,7 +226,7 @@ class Database:
         allergies = []
         cursor = self.__get_cursor()
         results = cursor.execute(
-            'SELECT * FROM MEDICAL_PATIENTS_ALLERGIES WHERE patient_id=:id', id=id)
+            'SELECT * FROM MEDICAL_PATIENT_ALLERGIES WHERE patient_id=:id', id=id)
         for row in results:
             allergy = Allergy(row[1], row[2])
             allergy.id = row[0]
@@ -236,7 +236,7 @@ class Database:
     def add_new_allergy_for_user(self, patient_id, allergy_id):
         cursor = self.__get_cursor()
         cursor.execute(
-            'INSERT INTO MEDICAL_PATIENTS_ALLERGIES (PATIENT_ID, ALLERGY_ID) VALUES (:patient_id, :allergy_id)', patient_id=patient_id, allergy_id=allergy_id)
+            'INSERT INTO MEDICAL_PATIENT_ALLERGIES (PATIENT_ID, ALLERGY_ID) VALUES (:patient_id, :allergy_id)', patient_id=patient_id, allergy_id=allergy_id)
     
     def get_allergy_by_name(self, name):
         allergy = None

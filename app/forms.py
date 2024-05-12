@@ -71,8 +71,7 @@ class AddNoteAttachementForm(FlaskForm):
     attachment = FileField('Attachment', validators=[DataRequired()])
     
 class AllergyForm(FlaskForm):
-    all_allergies = get_db().get_all_allergies()
-    allergies = SelectField('Allergy', choices=[(allergy.name) for allergy in all_allergies], validators=[DataRequired()])
+    allergy = SelectField('Allergy', validators=[DataRequired()])
     
 class AddAllergyForm(FlaskForm):
     name = StringField('Allergy Name', validators=[DataRequired()])
