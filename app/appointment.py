@@ -3,17 +3,17 @@ import datetime
 
 class Appointment:
     def __init__(self, patient_id, doctor_id, apt_time, status, location, description):
-        if not isinstance(int, patient_id) or patient_id is None:
+        if not isinstance(patient_id, int) or patient_id is None:
             raise ValueError()
-        if not isinstance(int, doctor_id) or doctor_id is None:
+        if not isinstance(doctor_id, int) or doctor_id is None:
             raise ValueError()
-        if not isinstance(datetime, apt_time):
+        if not isinstance(apt_time, datetime.datetime):
             raise ValueError()
-        if not isinstance(int, status) or status > 1 or status < -1:
+        if not isinstance(status, int) or status > 1 or status < -1:
             raise ValueError()
-        if not isinstance(str, location):
+        if not isinstance(location, str):
             raise ValueError()
-        if not isinstance(str, description):
+        if not isinstance(description, str):
             raise ValueError()
         self.apt_time = apt_time
         self.status = status

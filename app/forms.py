@@ -1,6 +1,7 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField, DateTimeField
+from wtforms import StringField, EmailField, PasswordField, DateField, FloatField, SelectField, HiddenField, FileField, TimeField
 from wtforms.validators import DataRequired
+from .db import Database
 
 
 class SignupPatientForm(FlaskForm):
@@ -47,9 +48,10 @@ class ChangeGroupFrom(FlaskForm):
 class DeleteForm(FlaskForm):
     user_id = HiddenField('User ID')
 
-
 class AddMedicalNoteForm(FlaskForm):
-    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    db = Database()
+    patients = db.get_all_patients_name()
+    patient_name = SelectField('Patient Name', choices=[(user) for user in patients], validators=[DataRequired()])
     note = StringField('Note', validators=[DataRequired()])
 
 
@@ -60,12 +62,17 @@ class UpdateProfileForm(FlaskForm):
     avatar = FileField('Avatar', validators=[DataRequired()])
 
 class AddAppointmentForm(FlaskForm):
-    patient_name = StringField('Patient Name', validators=[DataRequired()])
-    doctor_name = StringField('Doctor Name', validators=[DataRequired()])
-    appointment_time = DateTimeField('Appointment Time', validators=[DataRequired()])
-    location = StringField('Location', validators=[DataRequired()])
-    description = StringField('Descriptioon', validators=[DataRequired()])
-    status = SelectField('Status', choices=[('Pending', 'Pending'), ('Accepted', 'Accepted'), ('Declined', 'Declined')], validators=[DataRequired()])
+    db = Database()
+    doctors = db.get_all_doctors_name()
+    rooms = db.get_all_rooms()
+    doctor_name = SelectField('Doctor Name', choices=[(user) for user in doctors], validators=[DataRequired()])
+    appointment_date = DateField('Appointment Date', validators=[DataRequired()])
+    appointment_time = TimeField('Appointment Time', validators=[DataRequired()])
+    location = SelectField('Location',choices=[(room) for room in rooms], validators=[DataRequired()])
+    description = StringField('Description', validators=[DataRequired()])
     
 class AddNoteAttachementForm(FlaskForm):
     attachment = FileField('Attachment', validators=[DataRequired()])
+    
+class DecideAppointmentForm(FlaskForm):
+    decision = SelectField('Decision', choices=[('Pending', 'Pending'), ('Accept', 'Accept'), ('Decline', 'Decline')], validators=[DataRequired()])

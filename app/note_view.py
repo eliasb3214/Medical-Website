@@ -36,9 +36,7 @@ def view_medical_notes():
     db = get_db()
     notes = db.get_all_notes()
     if current_user.user_group == "Patient":
-        for note in notes:
-            if note[1] != current_user.user_id:
-                notes.remove(note)
+        notes = [note for note in notes if note[1] == current_user.user_id]
     attachment_form = AddNoteAttachementForm()
     formatted_notes = []
     for note in notes:
@@ -57,7 +55,6 @@ def view_medical_notes():
                 'date': note[3],  
                 'note': note[4]
             })
-    attachment_form = AddNoteAttachementForm()
     if request.method == 'POST' and attachment_form.validate_on_submit():
         db = get_db()
         note_id = request.form['note_id']
