@@ -1,6 +1,8 @@
 from flask import Blueprint, render_template, flash, redirect, url_for, request
+from werkzeug.security import generate_password_hash
 from .dbmanager import get_db
-from .forms import ChangeGroupFrom, DeleteForm
+from .user import User
+from .forms import ChangeGroupFrom, CreateUserForm
 
 bp = Blueprint('users', __name__, url_prefix='/users/')
 
@@ -23,6 +25,21 @@ def list_all_users():
                 return redirect(url_for('users.list_all_users'))
     return render_template('users.html', users=users, forms=forms)
 
+@bp.route('/create', methods=['GET', 'POST'])
+def create_user():
+    form = CreateUserForm()
+    if request.method == 'POST' and form.validate_on_submit():
+        existing_user = get_db().get_user_by_email(form.email.data)
+        if existing_user:
+            flash('User already exists')
+            return redirect(url_for('users.create_user'))
+        user = User(form.email.data, generate_password_hash(form.password.data),
+                    form.first_name.data, form.last_name.data, form.avatar.data)
+        user.user_group = form.user_group.data
+        user.is_blocked = 0
+        get_db().create_user(user)
+        return redirect(url_for('users.list_all_users'))
+    return render_template('createuser.html', form=form)
 
 @bp.route('/delete/<int:user_id>')
 def delete_user(user_id):
