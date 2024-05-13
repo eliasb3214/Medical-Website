@@ -52,3 +52,6 @@ def init_app(app):
     
     from .appointment_view import bp as appointment_bp
     app.register_blueprint(appointment_bp)
+    
+    from .room_view import bp as room_bp
+    app.register_blueprint(room_bp)

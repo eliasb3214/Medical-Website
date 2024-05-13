@@ -64,7 +64,7 @@ class UpdateProfileForm(FlaskForm):
 class AddAppointmentForm(FlaskForm):
     db = Database()
     doctors = db.get_all_doctors_name()
-    rooms = db.get_all_rooms()
+    rooms = db.get_all_rooms_numbers()
     doctor_name = SelectField('Doctor Name', choices=[(user) for user in doctors], validators=[DataRequired()])
     appointment_date = DateField('Appointment Date', validators=[DataRequired()])
     appointment_time = TimeField('Appointment Time', validators=[DataRequired()])
@@ -76,3 +76,7 @@ class AddNoteAttachementForm(FlaskForm):
     
 class DecideAppointmentForm(FlaskForm):
     decision = SelectField('Decision', choices=[('Pending', 'Pending'), ('Accept', 'Accept'), ('Decline', 'Decline')], validators=[DataRequired()])
+    
+class AddRoomForm(FlaskForm):
+    room_number = StringField('Room Number', validators=[DataRequired()])
+    description = StringField('Description', validators=[DataRequired()])

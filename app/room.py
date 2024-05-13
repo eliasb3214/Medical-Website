@@ -1,8 +1,8 @@
 class Room:
     def __init__(self, room_number, description):
-        if not isinstance(str, room_number):
+        if not isinstance(room_number, str):
             raise ValueError()
-        if not isinstance(str, description):
+        if not isinstance(description, str):
             raise ValueError()
         self.room_number = room_number
         self.description = description
