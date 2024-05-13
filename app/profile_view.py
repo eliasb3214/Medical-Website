@@ -42,5 +42,6 @@ def update_profile():
         path = os.path.join(folder, filename)
         file.save(path)
         current_user.avatar_path = filename
-        get_db().update_user(current_user.user_id, current_user.email, current_user.first_name, current_user.last_name, current_user.avatar_path)
+        get_db().update_user(current_user.user_id, current_user.email,
+                             current_user.first_name, current_user.last_name, current_user.avatar_path)
     return render_template('updateprofile.html', form=update_profile_form)

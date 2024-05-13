@@ -7,10 +7,10 @@ User List
 {% endblock title %}
 
 {% block content %}
-<div class="option">
-    <a href="{{ url_for('users.create_user') }}">Create New User</a>
-</div>
 <table>
+    {% if current_user.user_group == "Administrator" %}
+    <li id="create"><a href="{{ url_for('users.create_user') }}">Create New User</a></li>
+    {% endif %}
     <tr>
         {% if not current_user.user_group == "Patient" %}
         <th>User ID</th>
@@ -46,22 +46,22 @@ User List
         </td>
         <td>
             {% if not user.user_group == "Administrator" %}
-            {% if current_user.user_group == "Administrator" %}
-            <nav class="option">
+            <div class="option">
+                {% if current_user.user_group == "Administrator" %}
                 <form method="post">
                     {{ forms[user.user_id].hidden_tag() }}
                     <input type="hidden" name="user_id" value="{{ user.user_id }}">
                     {{ forms[user.user_id].user_group() }}
                     <button type="submit" name="action" value="update">Update Group</button>
+                    {% endif %}
                 </form>
-                {% endif %}
                 {% if user.is_blocked == 0 %}
                 <a href="{{ url_for('users.block_user', user_id=user.user_id) }}">Block</a>
                 {% elif user.is_blocked == 1 %}
                 <a href="{{ url_for('users.unblock_user', user_id=user.user_id) }}">Unblock</a>
                 {% endif %}
                 <a href="{{ url_for('users.delete_user', user_id=user.user_id) }}">Delete</a>
-            </nav>
+            </div>
             {% endif %}
         </td>
         {% endif %}

@@ -25,6 +25,7 @@ def list_all_users():
                 return redirect(url_for('users.list_all_users'))
     return render_template('users.html', users=users, forms=forms)
 
+
 @bp.route('/create', methods=['GET', 'POST'])
 def create_user():
     form = CreateUserForm()
@@ -40,6 +41,7 @@ def create_user():
         get_db().create_user(user)
         return redirect(url_for('users.list_all_users'))
     return render_template('createuser.html', form=form)
+
 
 @bp.route('/delete/<int:user_id>')
 def delete_user(user_id):

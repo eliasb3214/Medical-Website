@@ -9,6 +9,7 @@ from datetime import datetime
 
 bp = Blueprint('appointment', __name__, url_prefix='/appointment/')
 
+
 @bp.route('/add_appointment', methods=['GET', 'POST'])
 def add_appointment():
     appointment_form = AddAppointmentForm()
@@ -22,12 +23,15 @@ def add_appointment():
         location = appointment_form.location.data
         appointment_date = appointment_form.appointment_date.data
         appointment_time = appointment_form.appointment_time.data
-        appointment_datetime = datetime.combine(appointment_date, appointment_time)
+        appointment_datetime = datetime.combine(
+            appointment_date, appointment_time)
         description = appointment_form.description.data
-        appointment = Appointment(current_user_id, doctor_id, appointment_datetime, 0, location, description)
+        appointment = Appointment(
+            current_user_id, doctor_id, appointment_datetime, 0, location, description)
         db.add_appointment(appointment)
         return redirect(url_for('appointment.add_appointment'))
     return render_template('addappointment.html', appointment_form=appointment_form)
+
 
 @bp.route('/view_appointments', methods=['GET', 'POST'])
 def view_appointments():
@@ -35,7 +39,8 @@ def view_appointments():
     appointments = db.get_all_appointments()
     appointment_decide_form = DecideAppointmentForm()
     if current_user.user_group == "Patient":
-        appointments = [appointment for appointment in appointments if int(appointment[1]) == int(current_user.user_id)]
+        appointments = [appointment for appointment in appointments if int(
+            appointment[1]) == int(current_user.user_id)]
     formatted_appointments = format_appointments(appointments, db)
     if request.method == 'POST' and appointment_decide_form.validate_on_submit():
         action = appointment_decide_form.decision.data
@@ -51,6 +56,7 @@ def view_appointments():
             return redirect(url_for('appointment.view_appointments'))
     return render_template('viewappointments.html', appointments=formatted_appointments, appointment_form=appointment_decide_form)
 
+
 def format_appointments(appointments, db):
     formatted_appointments = []
     for appointment in appointments:
@@ -58,7 +64,8 @@ def format_appointments(appointments, db):
         doctor_id = appointment[2]
         patient = db.get_user_by_id(patient_id)
         doctor = db.get_user_by_id(doctor_id)
-        newAppointment = Appointment(appointment[1], appointment[2], appointment[3], appointment[4], appointment[5], str(appointment[6]))
+        newAppointment = Appointment(
+            appointment[1], appointment[2], appointment[3], appointment[4], appointment[5], str(appointment[6]))
         if patient is not None and doctor is not None:
             patient_name = f"{patient.first_name} {patient.last_name}"
             doctor_name = f"{doctor.first_name} {doctor.last_name}"
