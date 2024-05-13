@@ -55,7 +55,7 @@ def allergies():
 def allergy():
     allergy_form = AllergyForm()
     allergies = get_db().get_all_allergies()
-    allergy_form.choices =  allergy_form.allergies.choices = [(allergy.name, allergy.name) for allergy in allergies]
+    allergy_form.choices =  allergy_form.allergy.choices = [(allergy.name, allergy.name) for allergy in allergies]
     if request.method == 'POST':
         if allergy_form.allergy.data == 'Add a new allergy':
             return redirect(url_for('profile_view.new_allergy'))
@@ -81,5 +81,6 @@ def new_allergy():
                 return redirect(url_for('profile_view.new_allergy'))
         allergy = Allergy(add_allergy_form.name.data, add_allergy_form.description.data)
         get_db().add_new_allergy(allergy.name, allergy.description)
+        get_db().add_new_allergy_for_user(current_user.user_id, get_db().get_allergy_by_name(allergy.name).id)
         flash('Allergy added succesfully!')
-    return render_template('new_allergy.html', form=add_allergy_form)
+    return render_template('add_allergy.html', form=add_allergy_form)

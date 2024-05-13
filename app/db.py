@@ -226,10 +226,10 @@ class Database:
         allergies = []
         cursor = self.__get_cursor()
         results = cursor.execute(
-            'SELECT * FROM MEDICAL_PATIENT_ALLERGIES WHERE patient_id=:id', id=id)
+            'SELECT MPA.PATIENT_ID, MA.ID, MA.NAME, MA.DESCRIPTION FROM MEDICAL_PATIENT_ALLERGIES MPA INNER JOIN MEDICAL_ALLERGIES MA ON MPA.ALLERGY_ID = MA.ID WHERE MPA.PATIENT_ID = :id GROUP BY MPA.PATIENT_ID, MA.ID, MA.NAME, MA.DESCRIPTION', id=id)
         for row in results:
-            allergy = Allergy(row[1], row[2])
-            allergy.id = row[0]
+            allergy = Allergy(row[2], row[3])
+            allergy.id = row[1]
             allergies.append(allergy)
         return allergies
     
@@ -237,6 +237,11 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'INSERT INTO MEDICAL_PATIENT_ALLERGIES (PATIENT_ID, ALLERGY_ID) VALUES (:patient_id, :allergy_id)', patient_id=patient_id, allergy_id=allergy_id)
+        
+    def add_new_allergy(self, name, description):
+        cursor = self.__get_cursor()
+        cursor.execute (
+            'INSERT INTO MEDICAL_ALLERGIES (NAME, DESCRIPTION) VALUES (:name, :description)', name=name, description=description)
     
     def get_allergy_by_name(self, name):
         allergy = None
@@ -248,6 +253,7 @@ class Database:
             allergy = Allergy(row[1], row[2])
             allergy.id = row[0]
         return allergy
+    
     
     def close(self):
         '''Closes the connection'''
