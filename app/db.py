@@ -242,7 +242,7 @@ class Database:
             doctors.append(row[0] + ' ' + row[1])
         return doctors
     
-    def get_all_rooms(self):
+    def get_all_rooms_numbers(self):
         rooms = []
         cursor = self.__get_cursor()
         results = cursor.execute(
@@ -250,6 +250,16 @@ class Database:
         )
         for row in results:
             rooms.append(row[0])
+        return rooms
+    
+    def get_all_rooms(self):
+        rooms = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select * from medical_rooms"
+        )
+        for row in results:
+            rooms.append(row)
         return rooms
     
     def get_all_appointments(self):
@@ -275,6 +285,14 @@ class Database:
                 'UPDATE medical_appointments SET status = :status WHERE id = :appointment_id',
                 appointment_id=appointment_id,
                 status=status
+            )
+    
+    def add_room(self, room_number, description):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'insert into medical_rooms (room_number, description) values (:room_number, :description)',
+                room_number=room_number,
+                description=description
             )
     
     def close(self):

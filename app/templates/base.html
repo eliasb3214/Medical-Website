@@ -26,6 +26,9 @@
         <li><a href="{{ url_for('note.view_medical_notes') }}">View Notes</a></li>
         <li><a href="{{ url_for('appointment.view_appointments') }}">View Appointments</a></li>
         <li><a href="{{ url_for('auth.change_password') }}">Change Password</a></li>
+        {% if current_user.user_group == "Administrator" %}
+          <li><a href="{{ url_for('room.view_rooms') }}">View Rooms</a></li>
+        {% endif %}
         <li><a href="{{ url_for('auth.logout') }}">Log out</a></li>
       {% else %}
         <li><a href="{{ url_for('auth.login') }}">Log in</a></li>
