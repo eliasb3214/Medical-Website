@@ -3,7 +3,7 @@ table {
     border-radius: 10px;
     padding: 20px;
     margin: 20px;
-    margin-top: 0px;
+    margin-top: 20px;
     border: 2px solid black;
     min-width: 100%;
 }
@@ -42,7 +42,8 @@ li {
     background-color: rgb(192, 180, 238);
 }
 
-ul li, .content li{
+ul li,
+.content li {
     float: left;
     padding: 10px;
     margin: 5px;
@@ -53,7 +54,7 @@ ul li, .content li{
     list-style-type: none;
 }
 
-.content li{
+.content li {
     margin-bottom: 20px;
 }
 
@@ -64,7 +65,8 @@ a {
     display: block;
 }
 
-button, input[type="submit"] {
+button,
+input[type="submit"] {
     background-color: rgb(192, 180, 238);
     border-radius: 5px;
     padding: 10px;
@@ -72,7 +74,7 @@ button, input[type="submit"] {
     cursor: pointer;
 }
 
-#option{
+.option {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -82,7 +84,7 @@ button, input[type="submit"] {
     width: auto;
 }
 
-#option a{
+.option a {
     padding: 10px;
     margin: 10px;
     background-color: rgb(192, 180, 238);
@@ -90,4 +92,9 @@ button, input[type="submit"] {
     cursor: pointer;
     text-decoration-line: none;
     list-style-type: none;
+}
+
+#createuser {
+    margin-bottom: 20px;
+    width: 50%;
 }
