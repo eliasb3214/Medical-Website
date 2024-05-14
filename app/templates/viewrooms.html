@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
+{% endblock style %}
+{% block title %}
+    View Rooms
+{% endblock title %}
+{% block content %}
+<nav class="tablecontainer">
+    <table>
+        <thead>
+            <li><a href="{{ url_for('room.add_room') }}">Add Room</a></li>
+            <tr>
+                <th>Room</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in rooms %}
+            <tr>
+                <td>{{ room[0] }}</td>
+                <td>{{ room[1] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</nav>
+{% endblock content %}

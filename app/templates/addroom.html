@@ -1,0 +1,11 @@
+{% extends "base.html" %} {% block title %} Add Room {% endblock title %} {% block content %}
+<div class="container">
+  <h1>Add Room</h1>
+  <form method="post">
+    {{ room_form.hidden_tag() }}
+    {{ room_form.room_number.label }} {{ room_form.room_number() }}
+    {{ room_form.description.label }} {{ room_form.description() }}
+    <input class="submit" type="submit" value="Add Room" />
+  </form>
+</div>
+{% endblock content %}
