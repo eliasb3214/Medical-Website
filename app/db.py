@@ -6,6 +6,7 @@ from .user import User
 from datetime import datetime
 from .allergy import Allergy
 
+
 class Database:
     def __init__(self, autocommit=True):
         self.__connection = oracledb.connect(user=os.environ['DBUSER'], password=os.environ['DBPWD'],
@@ -113,7 +114,7 @@ class Database:
                 id=user.user_id
             )
 
-    def unblock_user(self, user): 
+    def unblock_user(self, user):
         if not isinstance(user, User):
             raise TypeError("Expected User object")
         with self.__get_cursor() as cursor:
@@ -171,7 +172,8 @@ class Database:
                 user = User(row[1], row[2], row[3], row[4], row[5])
                 user.user_id = row[0]
                 user.is_blocked = row[6]
-                patient = Patient(user, row[0], row[7], row[8], row[9], row[10])
+                patient = Patient(
+                    user, row[0], row[7], row[8], row[9], row[10])
                 patients.append(patient)
         return patients
 
@@ -186,7 +188,7 @@ class Database:
                 reason=appointment.description,
                 status=appointment.status
             )
-    
+
     def add_medical_notes(self, patient_id, user_id, note):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -221,7 +223,7 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'INSERT INTO medical_note_attachments (note_id, attachment_path) VALUES (:note_id, :attachment)', note_id=note_id, attachment=attachment)
-    
+
     def get_all_allergies(self):
         allergies = []
         allergies.append(Allergy('Add a new allergy', ''))
@@ -233,7 +235,7 @@ class Database:
             allergy.id = row[0]
             allergies.append(allergy)
         return allergies
-    
+
     def get_all_allergies_of_user(self, id):
         allergies = []
         cursor = self.__get_cursor()
@@ -244,17 +246,17 @@ class Database:
             allergy.id = row[1]
             allergies.append(allergy)
         return allergies
-    
+
     def add_new_allergy_for_user(self, patient_id, allergy_id):
         cursor = self.__get_cursor()
         cursor.execute(
             'INSERT INTO MEDICAL_PATIENT_ALLERGIES (PATIENT_ID, ALLERGY_ID) VALUES (:patient_id, :allergy_id)', patient_id=patient_id, allergy_id=allergy_id)
-        
+
     def add_new_allergy(self, name, description):
         cursor = self.__get_cursor()
-        cursor.execute (
+        cursor.execute(
             'INSERT INTO MEDICAL_ALLERGIES (NAME, DESCRIPTION) VALUES (:name, :description)', name=name, description=description)
-    
+
     def get_allergy_by_name(self, name):
         allergy = None
         cursor = self.__get_cursor()
@@ -265,7 +267,7 @@ class Database:
             allergy = Allergy(row[1], row[2])
             allergy.id = row[0]
         return allergy
-    
+
     def get_all_patients_name(self):
         patients = []
         cursor = self.__get_cursor()
@@ -275,7 +277,7 @@ class Database:
         for row in results:
             patients.append(row[0] + ' ' + row[1])
         return patients
-    
+
     def get_all_doctors_name(self):
         doctors = []
         cursor = self.__get_cursor()
@@ -285,7 +287,7 @@ class Database:
         for row in results:
             doctors.append(row[0] + ' ' + row[1])
         return doctors
-    
+
     def get_all_rooms_numbers(self):
         rooms = []
         cursor = self.__get_cursor()
@@ -295,7 +297,7 @@ class Database:
         for row in results:
             rooms.append(row[0])
         return rooms
-    
+
     def get_all_rooms(self):
         rooms = []
         cursor = self.__get_cursor()
@@ -305,7 +307,7 @@ class Database:
         for row in results:
             rooms.append(row)
         return rooms
-    
+
     def get_all_appointments(self):
         appointments = []
         cursor = self.__get_cursor()
@@ -315,14 +317,14 @@ class Database:
         for row in results:
             appointments.append(row)
         return appointments
-    
+
     def get_appointment_by_id(self, appointment_id):
         cursor = self.__get_cursor()
         results = cursor.execute(
             "select * from medical_appointments where appointment_id=:appointment_id", appointment_id=appointment_id
         )
         return results.fetchone()
-    
+
     def update_appointment(self, appointment_id, status):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -330,7 +332,7 @@ class Database:
                 appointment_id=appointment_id,
                 status=status
             )
-    
+
     def add_room(self, room_number, description):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -338,7 +340,7 @@ class Database:
                 room_number=room_number,
                 description=description
             )
-    
+
     def close(self):
         '''Closes the connection'''
         if self.__connection is not None:
