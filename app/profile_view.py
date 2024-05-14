@@ -70,7 +70,7 @@ def allergy():
                     flash('You already have this allergy!')
                     return redirect(url_for('profile_view.allergy'))
             allergy = get_db().get_allergy_by_name(allergy_form.allergy.data)
-            get_db().add_new_allergy_for_user(current_user.id, allergy.id)
+            get_db().add_new_allergy_for_user(current_user.user_id, allergy.id)
             flash('Allergy added to your list successfully')
     return render_template('allergy.html', form=allergy_form)
 
