@@ -1,14 +1,18 @@
 {% extends "base.html" %}
 
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
+{% endblock style %}
+
 {% block title %}
 Allergies
 {% endblock title %}
 
 {% block content %}
-<div class="container">
-    <a href="{{ url_for('profile_view.allergy') }}"> Add a new Allergy </a>
+<nav class="tablecontainer">
     <table>
         <thead>
+            <li><a href="{{ url_for('profile_view.allergy') }}"> Add a new Allergy </a></li>
             <tr>
                 <th>Name</th>
                 <th>Description</th>
@@ -23,5 +27,5 @@ Allergies
                 {% endfor %}
         </tbody>
     </table>
-</div>
+</nav>
 {% endblock content %}
