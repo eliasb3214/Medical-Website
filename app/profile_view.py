@@ -36,7 +36,7 @@ def update_profile():
         file = update_profile_form.avatar.data
         filename = file.filename
         folder = os.path.join(
-            current_app.config['IMAGES'], update_profile_form.email.data)
+            current_app.config['IMAGES'], current_user.email)
         if not os.path.exists(folder):
             os.makedirs(folder)
             path = os.path.join(folder, filename)
