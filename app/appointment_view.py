@@ -29,7 +29,7 @@ def add_appointment():
         appointment = Appointment(
             current_user_id, doctor_id, appointment_datetime, 0, location, description)
         db.add_appointment(appointment)
-        return redirect(url_for('appointment.add_appointment'))
+        return redirect(url_for('appointment.view_appointments'))
     return render_template('addappointment.html', appointment_form=appointment_form)
 
 
@@ -41,6 +41,9 @@ def view_appointments():
     if current_user.user_group == "Patient":
         appointments = [appointment for appointment in appointments if int(
             appointment[1]) == int(current_user.user_id)]
+    elif current_user.user_group == "Medical Staff":
+        appointments = [appointment for appointment in appointments if int(
+            appointment[2]) == int(current_user.user_id)]
     formatted_appointments = format_appointments(appointments, db)
     if request.method == 'POST' and appointment_decide_form.validate_on_submit():
         action = appointment_decide_form.decision.data
