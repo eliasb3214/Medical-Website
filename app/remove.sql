@@ -1,11 +1,19 @@
-drop table medical_users cascade constraints;
-drop table medical_api_tokens cascade constraints;
-drop table medical_patients cascade constraints;
-drop table medical_allergies cascade constraints;
-drop table medical_patient_allergies cascade constraints;
-drop table medical_note_attachments cascade constraints;
-drop table medical_notes cascade constraints;
-drop table medical_appointments cascade constraints;
-drop table medical_rooms cascade constraints;
+DROP TABLE MEDICAL_USERS CASCADE CONSTRAINTS;
 
-commit;
+DROP TABLE MEDICAL_API_TOKENS CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_PATIENTS CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_ALLERGIES CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_PATIENT_ALLERGIES CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_NOTE_ATTACHMENTS CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_NOTES CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_APPOINTMENTS CASCADE CONSTRAINTS;
+
+DROP TABLE MEDICAL_ROOMS CASCADE CONSTRAINTS;
+
+COMMIT;

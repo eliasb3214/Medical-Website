@@ -4,7 +4,7 @@
   <form method="post">
     {{ form.hidden_tag() }} {{ form.email.label }} {{ form.email() }} {{
     form.password.label }} {{ form.password() }}
-    <input class="submit" type="submit" value="Login" />
+    <button class="submit" type="submit" value="Login">Login</button>
   </form>
   <li><a href="{{ url_for('auth.forgot_password') }}">Forgot Password</a></li>
 </div>

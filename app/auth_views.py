@@ -3,7 +3,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import os
 from app.patient import Patient
 from .dbmanager import get_db
-from .forms import LoginForm, SignupForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm, DeleteForm
+from .forms import LoginForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm
 from .user import User
 from flask_login import login_user, logout_user, login_required, current_user
 
@@ -94,6 +94,7 @@ def forgot_password():
 
 
 @bp.route('change_password', methods=['GET', 'POST'])
+@login_required
 def change_password():
     form = ChangePasswordForm()
 

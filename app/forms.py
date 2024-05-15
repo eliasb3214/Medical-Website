@@ -18,12 +18,14 @@ class SignupPatientForm(FlaskForm):
         'B-', 'B-'), ('AB+', 'AB+'), ('AB-', 'AB-'), ('O+', 'O+'), ('O-', 'O-')], validators=[DataRequired()])
 
 
-class SignupForm(FlaskForm):
+class CreateUserForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
     avatar = FileField('Avatar', validators=[DataRequired()])
+    user_group = SelectField('Group', choices=[('Patient', 'Patient'), (
+        'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):

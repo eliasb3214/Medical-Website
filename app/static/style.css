@@ -27,6 +27,8 @@ h1, h2 {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    border: 2px solid black;
+    border-radius: 5px;
 }
 
 body {
@@ -39,6 +41,22 @@ footer {
     bottom: 0px;
     height: 40px;
     width: 90%;
+}
+
+#heading {
+    text-align: center;
+    background-color: #c1d8f0;
+    border-radius: 5px;
+    padding: 10px;
+    border: 2px solid black;
+}
+
+nav {
+    border: 2px solid black;
+}
+
+nav li {
+    border: 2px solid black;
 }
 
 #body {
@@ -73,7 +91,7 @@ ul {
 }
 
 
-ul li, .container li {
+li, .container li {
     float: left;
     padding: 10px;
     margin: 5px;
@@ -84,7 +102,7 @@ ul li, .container li {
     width: 100%;
     text-align: center;
     list-style-type: none;
-    border-color: black;
+        border: 2px solid black;
 }
 
 a {
@@ -101,4 +119,13 @@ button, input[type="submit"] {
     margin: 10px;
     cursor: pointer;
     border-style: none;
+    border: 2px solid black;
+}
+
+button:hover {
+    background-color: rgb(118, 96, 206);
+}
+
+li:hover {
+    background-color: rgb(118, 96, 206);
 }

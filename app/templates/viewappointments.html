@@ -3,50 +3,48 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
 {% endblock style %}
 {% block title %}
-    Appointments
+Appointments
 {% endblock title %}
 {% block content %}
-<nav class="tablecontainer">
-    <table>
-        <thead>
-            {% if current_user.user_group != "Medical Staff" %}
-                <li><a href="{{ url_for('appointment.add_appointment') }}">Add Appointment</a></li>
+<table>
+    <thead>
+        {% if current_user.user_group != "Medical Staff" %}
+        <li id="create"><a href="{{ url_for('appointment.add_appointment') }}">Add Appointment</a></li>
+        {% endif %}
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date Time</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Description</th>
+            {% if current_user.user_group != "Patient" %}
+            <th>Action</th>
             {% endif %}
-            <tr>
-                <th>Patient</th>
-                <th>Doctor</th>
-                <th>Date Time</th>
-                <th>Status</th>
-                <th>Location</th>
-                <th>Description</th>
-                {% if current_user.user_group != "Patient" %}
-                <th>Action</th>
-                {% endif %}
-            </tr>
-        </thead>
-        <tbody>
-            {% for appointment in appointments %}
-            <tr>
-                <td>{{ appointment.patient }}</td>
-                <td>{{ appointment.doctor }}</td>
-                <td>{{ appointment.datetime }}</td>
-                <td>{{ appointment.status }}
-                </td>
-                <td>{{ appointment.location }}</td>
-                <td>{{ appointment.description }}</td>
-                {% if current_user.user_group != "Patient" %}
-                <td>
-                    <form method="post">
-                        {{ appointment_form.hidden_tag() }}
-                        <input type="hidden" name="appointment_id" value="{{ appointment.appointment_id }}">
-                        {{ appointment_form.decision() }}
-                        <input class="submit" type="submit" value="Update Status" />
-                    </form>
-                </td>
-                {% endif %}
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</nav>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.patient }}</td>
+            <td>{{ appointment.doctor }}</td>
+            <td>{{ appointment.datetime }}</td>
+            <td>{{ appointment.status }}
+            </td>
+            <td>{{ appointment.location }}</td>
+            <td>{{ appointment.description }}</td>
+            {% if current_user.user_group != "Patient" %}
+            <td>
+                <form method="post">
+                    {{ appointment_form.hidden_tag() }}
+                    <input type="hidden" name="appointment_id" value="{{ appointment.appointment_id }}">
+                    {{ appointment_form.decision() }}
+                    <input class="submit" type="submit" value="Update Status" />
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock content %}
