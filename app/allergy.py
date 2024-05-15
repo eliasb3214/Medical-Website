@@ -3,9 +3,9 @@ from .patient import Patient
 
 class Allergy:
     def __init__(self, name, description):
-        if not isinstance(str, name):
+        if not isinstance(name, str):
             raise ValueError()
-        if not isinstance(str, description):
+        if not isinstance(description, str):
             raise ValueError()
         self.name = name
         self.description = description
