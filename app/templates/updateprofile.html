@@ -3,9 +3,9 @@
   <h1>Update Profile</h1>
   <form method="post" enctype="multipart/form-data">
     {{ form.hidden_tag() }} {{ form.email.label }} {{ form.email() }} {{
-    form.first_name.label }} {{ form.first_name() }} {{ form.last_name.label }} 
+    form.first_name.label }} {{ form.first_name() }} {{ form.last_name.label }}
     {{ form.last_name() }} {{ form.avatar.label }} {{ form.avatar() }}
-    <input class="submit" type="submit" value="UpdateProfile" />
+    <button class="submit" type="submit" value="UpdateProfile">Update Profile</button>
   </form>
 </div>
 {% endblock content %}

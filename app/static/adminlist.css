@@ -2,9 +2,6 @@ table {
     background-color: #c1d8f0;
     border-radius: 10px;
     padding: 20px;
-    margin: 20px;
-    margin-top: 0px;
-    border: 2px solid black;
     min-width: 100%;
 }
 
@@ -38,23 +35,12 @@ li {
     text-decoration: none;
     color: black;
     text-align: center;
-    width: 60%;
+    width: 50%;
     background-color: rgb(192, 180, 238);
-}
-
-ul li, .content li{
-    float: left;
-    padding: 10px;
-    margin: 5px;
-    background-color: rgb(192, 180, 238);
-    border-radius: 5px;
-    cursor: pointer;
-    text-decoration-line: none;
     list-style-type: none;
-}
-
-.content li{
-    margin-bottom: 20px;
+    text-decoration-line: none;
+    border-radius: 5px;
+    border: 2px solid black;
 }
 
 a {
@@ -64,15 +50,7 @@ a {
     display: block;
 }
 
-button, input[type="submit"] {
-    background-color: rgb(192, 180, 238);
-    border-radius: 5px;
-    padding: 10px;
-    margin: 10px;
-    cursor: pointer;
-}
-
-#option{
+.option {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -82,7 +60,8 @@ button, input[type="submit"] {
     width: auto;
 }
 
-#option a{
+
+.option a {
     padding: 10px;
     margin: 10px;
     background-color: rgb(192, 180, 238);
@@ -90,4 +69,14 @@ button, input[type="submit"] {
     cursor: pointer;
     text-decoration-line: none;
     list-style-type: none;
+    border: 2px solid black;
+}
+
+.option a:hover, button:hover {
+    background-color: rgb(118, 96, 206);
+}
+
+#create {
+    margin-top: 20px;
+    margin-bottom: 0;
 }

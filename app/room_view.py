@@ -5,7 +5,8 @@ from .dbmanager import get_db
 from .forms import AddRoomForm
 from .room import Room
 
-bp=Blueprint('room', __name__, url_prefix='/room/')
+bp = Blueprint('room', __name__, url_prefix='/room/')
+
 
 @bp.route('/add_room', methods=['GET', 'POST'])
 def add_room():
@@ -22,8 +23,9 @@ def add_room():
         room = Room(room_number, description)
         db.add_room(room_number, description)
         return redirect(url_for('room.add_room'))
-    
+
     return render_template('addroom.html', room_form=room_form)
+
 
 @bp.route('/view_rooms', methods=['GET', 'POST'])
 def view_rooms():

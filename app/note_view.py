@@ -49,10 +49,10 @@ def view_medical_notes():
             note_taker_name = f"{note_taker.first_name} {note_taker.last_name}"
             patient_name = f"{patient.first_name} {patient.last_name}"
             formatted_notes.append({
-                'note_id': note_id,  
+                'note_id': note_id,
                 'note_taker': note_taker_name,
                 'patient': patient_name,
-                'date': note[3],  
+                'date': note[3],
                 'note': note[4]
             })
     if request.method == 'POST' and attachment_form.validate_on_submit():
@@ -62,4 +62,3 @@ def view_medical_notes():
         db.add_medical_attachment(note_id, attachment_path)
         return redirect(url_for('note.view_medical_notes'))
     return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
-

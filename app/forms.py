@@ -13,15 +13,18 @@ class SignupPatientForm(FlaskForm):
     date_of_birth = DateField('Date Of Birth', validators=[DataRequired()])
     height = FloatField('Height (cm)', validators=[DataRequired()])
     weight = FloatField('Weight (kg)', validators=[DataRequired()])
-    blood_type = SelectField('Blood Type', choices=[('A+', 'A+'), ('A-', 'A-'), ('B+', 'B+'), ('B-', 'B-'), ('AB+', 'AB+'), ('AB-', 'AB-'), ('O+', 'O+'), ('O-', 'O-')], validators=[DataRequired()])
+    blood_type = SelectField('Blood Type', choices=[('A+', 'A+'), ('A-', 'A-'), ('B+', 'B+'), (
+        'B-', 'B-'), ('AB+', 'AB+'), ('AB-', 'AB-'), ('O+', 'O+'), ('O-', 'O-')], validators=[DataRequired()])
 
 
-class SignupForm(FlaskForm):
+class CreateUserForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
     avatar = FileField('Avatar', validators=[DataRequired()])
+    user_group = SelectField('Group', choices=[('Patient', 'Patient'), (
+        'Medical Staff', 'Medical Staff'), ('User Admin', 'User Admin')], validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):
@@ -48,10 +51,12 @@ class ChangeGroupFrom(FlaskForm):
 class DeleteForm(FlaskForm):
     user_id = HiddenField('User ID')
 
+
 class AddMedicalNoteForm(FlaskForm):
     db = Database()
     patients = db.get_all_patients_name()
-    patient_name = SelectField('Patient Name', choices=[(user) for user in patients], validators=[DataRequired()])
+    patient_name = SelectField('Patient Name', choices=[(
+        user) for user in patients], validators=[DataRequired()])
     note = StringField('Note', validators=[DataRequired()])
 
 
@@ -61,22 +66,31 @@ class UpdateProfileForm(FlaskForm):
     last_name = StringField('Last Name')
     avatar = FileField('Avatar', validators=[DataRequired()])
 
+
 class AddAppointmentForm(FlaskForm):
     db = Database()
     doctors = db.get_all_doctors_name()
     rooms = db.get_all_rooms_numbers()
-    doctor_name = SelectField('Doctor Name', choices=[(user) for user in doctors], validators=[DataRequired()])
-    appointment_date = DateField('Appointment Date', validators=[DataRequired()])
-    appointment_time = TimeField('Appointment Time', validators=[DataRequired()])
-    location = SelectField('Location',choices=[(room) for room in rooms], validators=[DataRequired()])
+    doctor_name = SelectField('Doctor Name', choices=[(
+        user) for user in doctors], validators=[DataRequired()])
+    appointment_date = DateField(
+        'Appointment Date', validators=[DataRequired()])
+    appointment_time = TimeField(
+        'Appointment Time', validators=[DataRequired()])
+    location = SelectField('Location', choices=[(
+        room) for room in rooms], validators=[DataRequired()])
     description = StringField('Description', validators=[DataRequired()])
-    
+
+
 class AddNoteAttachementForm(FlaskForm):
     attachment = FileField('Attachment', validators=[DataRequired()])
-    
+
+
 class DecideAppointmentForm(FlaskForm):
-    decision = SelectField('Decision', choices=[('Pending', 'Pending'), ('Accept', 'Accept'), ('Decline', 'Decline')], validators=[DataRequired()])
-    
+    decision = SelectField('Decision', choices=[('Pending', 'Pending'), (
+        'Accept', 'Accept'), ('Decline', 'Decline')], validators=[DataRequired()])
+
+
 class AddRoomForm(FlaskForm):
     room_number = StringField('Room Number', validators=[DataRequired()])
     description = StringField('Description', validators=[DataRequired()])

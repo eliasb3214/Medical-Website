@@ -11,47 +11,45 @@
 </head>
 
 <body>
-  <nav id="body">
-    <nav>
-      <h2><a href="{{ url_for('home.home') }}"> Medical Website </a></h2>
-      <h1>{% block title %}{% endblock title %}</h1>
-    </nav>
-  </nav>
-  <nav id="menu">
-    <ul>
-      <li><a href="{{ url_for('home.home') }}"> Home </a></li>
-      {% if current_user.is_authenticated %}
+  <div id="heading">
+    <h2><a href="{{ url_for('home.home') }}"> Medical Website </a></h2>
+    <h1>{% block title %}{% endblock title %}</h1>
+    <nav id="menu">
+      <ul>
+        <li><a href="{{ url_for('home.home') }}"> Home </a></li>
+        {% if current_user.is_authenticated %}
         <li><a href="{{ url_for('profile_view.profile', id=current_user.user_id ) }}">Profile</a></li>
         <li><a href="{{ url_for('users.list_all_users') }}">User List</a></li>
         <li><a href="{{ url_for('note.view_medical_notes') }}">View Notes</a></li>
         <li><a href="{{ url_for('appointment.view_appointments') }}">View Appointments</a></li>
         <li><a href="{{ url_for('auth.change_password') }}">Change Password</a></li>
         {% if current_user.user_group == "Administrator" %}
-          <li><a href="{{ url_for('room.view_rooms') }}">View Rooms</a></li>
+        <li><a href="{{ url_for('room.view_rooms') }}">View Rooms</a></li>
         {% endif %}
         <li><a href="{{ url_for('auth.logout') }}">Log out</a></li>
-      {% else %}
+        {% else %}
         <li><a href="{{ url_for('auth.login') }}">Log in</a></li>
         <li><a href="{{ url_for('auth.signup') }}">Sign up</a></li>
-      {% endif %}
-    </ul>
-  </nav>
-  <div class="content">
-    {% block content %}{% endblock content %}
-  </div>
+        {% endif %}
+      </ul>
+    </nav>
+    <div class="content">
+      {% block content %}{% endblock content %}
+    </div>
 
-  <div class="errors">
-    {% with messages = get_flashed_messages() %} {% if messages %}
-    <ul class="flashes">
-      {% for message in messages %}
-      <li>{{ message }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %} {% endwith %}
+    <div class="errors">
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <ul class="flashes">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
+    </div>
+    <footer>
+      <p> 2024 Medical Website</p>
+    </footer>
   </div>
-  <footer>
-    <p> 2024 Medical Website</p>
-  </footer>
 </body>
 
 </html>
