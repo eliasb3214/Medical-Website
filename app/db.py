@@ -347,6 +347,12 @@ class Database:
                 appointment_id=appointment_id,
                 status=status
             )
+    
+    def delete_appointment(self, id):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'DELETE FROM MEDICAL_APPOINTMENTS WHERE id = :id', id=id
+            )
 
     def add_room(self, room_number, description):
         with self.__get_cursor() as cursor:
