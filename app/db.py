@@ -5,6 +5,7 @@ from app.patient import Patient
 from .user import User
 from datetime import datetime
 from .allergy import Allergy
+from .note import Note
 
 
 class Database:
@@ -213,6 +214,16 @@ class Database:
                 note=note,
                 note_date=datetime.now()
             )
+            
+    def add_medical_notes_api(self, note):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'insert into medical_notes (patient_id, note_taker_id, note_date, note) values (:patient_id, :note_taker_id, :note_date, :note)',
+                patient_id=note.patient_id,
+                note_taker_id=note.note_taker_id,
+                note=note.note,
+                note_date=note.note_date
+            )
 
     def get_all_notes(self):
         notes = []
@@ -229,6 +240,25 @@ class Database:
             'SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
         return results.fetchall()
 
+    def get_note_by_id(self, id):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'select * from medical_notes where id = :id',
+                id=id
+            )
+            row = cursor.fetchone()
+            if row:
+                note = Note(
+                    patient_id=row[1],
+                    note_taker_id=row[2],
+                    note_date=row[3],
+                    note=row[4]
+                )
+                note.id = row[0]
+                return note
+            else:
+                return None
+    
     def update_user(self, user_id, email, first_name, last_name, avatar_path):
         cursor = self.__get_cursor()
         cursor.execute(
@@ -251,6 +281,11 @@ class Database:
             allergies.append(allergy)
         return allergies
 
+    def update_note(self, note):
+        cursor = self.__get_cursor()
+        cursor.execute(
+            'UPDATE medical_notes SET note=:note WHERE id=:id', note=note.note, id=note.id)
+    
     def get_all_allergies_of_user(self, id):
         allergies = []
         cursor = self.__get_cursor()
@@ -352,6 +387,13 @@ class Database:
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'DELETE FROM MEDICAL_APPOINTMENTS WHERE id = :id', id=id
+            )
+    
+    def delete_note(self, id):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'delete from medical_notes where id = :id',
+                id=id
             )
 
     def add_room(self, room_number, description):

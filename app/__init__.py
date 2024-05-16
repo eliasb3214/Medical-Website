@@ -70,3 +70,6 @@ def init_app(app):
 
     from .appointment_api import bp as appointment_api_bp
     app.register_blueprint(appointment_api_bp)
+    
+    from .note_api import bp as note_api_bp
+    app.register_blueprint(note_api_bp)
