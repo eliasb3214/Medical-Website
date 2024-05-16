@@ -6,7 +6,7 @@ from .appointment import Appointment
 bp = Blueprint('appointment_api', __name__, url_prefix='/api/appointment/')
 
 
-@bp.route('', methods=['GET', 'POST'])
+@bp.route('', methods=['GET', 'POST', 'PUT', 'DELETE'])
 @login_required
 def get_appointments():
     if request.method == 'POST':
@@ -46,3 +46,40 @@ def get_appointments():
                 "description": str(apt[6])
             } for apt in appointments]
             return jsonify(json_apts)
+    
+    if request.method == 'PUT':
+        if 'id' in request.args:
+            id = request.args['id']
+            data = request.json
+            appointment = get_db().get_appointment_by_id(id)
+            if appointment:
+                updated_appointment = Appointment(
+                    patient_id=data['patient_id'],
+                    doctor_id=data['doctor_id'],
+                    apt_time=data['apt_time'],
+                    status=data['status'],
+                    location=data['location'],
+                    description=data['description']
+                )
+                updated_appointment.id = id
+                get_db().update_appointment(updated_appointment)
+                return jsonify({"message": "Appointment updated"}), 200
+            else:
+                abort(404)
+        else:
+            abort(400)
+    
+    if request.method == 'DELETE':
+        if 'id' in request.args:
+            id = request.args['id']
+            appointment = get_db().get_appointment_by_id(id)
+            if appointment:
+                get_db().delete_appointment(id)
+                return jsonify({"message": "Appointment deleted"}), 200
+            else:
+                abort(404)
+        else:
+            abort(400)
+    
+    else:
+        abort(405) 
