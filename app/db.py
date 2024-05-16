@@ -2,7 +2,7 @@ import oracledb
 import os
 
 from app.patient import Patient
-from .user import User
+from .user import User, API_Token
 from datetime import datetime
 from .allergy import Allergy
 from .note import Note
@@ -435,6 +435,30 @@ class Database:
                 room_number=room_number,
                 description=description
             )
+            
+    def add_api_token(self, api_token):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'INSERT INTO MEDICAL_API_TOKENS (USER_ID, TOKEN) VALUES (:user_id, :token)', user_id=api_token.user_id, token=api_token.token
+            )
+    
+    def delete_api_token(self, api_token):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'DELETE FROM MEDICAL_API_TOKENS WHERE token=:token', token=api_token.token
+            )
+    
+    def get_api_tokens(self, user_id):
+        tokens = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT * FROM MEDICAL_API_TOKENS WHERE user_id=:user_id', user_id=user_id
+        )
+        for row in results:
+            token = API_Token(row[0], row[1])
+            tokens.append(token)
+        return tokens
+        
 
     def close(self):
         '''Closes the connection'''
