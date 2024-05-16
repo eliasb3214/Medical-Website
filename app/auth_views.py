@@ -9,6 +9,13 @@ from flask_login import login_user, logout_user, login_required, current_user
 
 bp = Blueprint('auth', __name__, url_prefix='/auth/')
 
+def requires_api_token(func):
+    def wrapper(*args, **kwargs):
+        print('Call before')
+        func(*args, **kwargs)
+        print('Call after')
+        return func(*args, **kwargs)
+    return wrapper
 
 @bp.route('signup', methods=['GET', 'POST'])
 def signup():
