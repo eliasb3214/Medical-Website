@@ -30,6 +30,38 @@ class Database:
                                 print(e)
                         statement_parts = []
 
+    def get_patient_by_id(self, id):
+        patient = None
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.is_blocked, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id where u.id=:id', id=id
+            )
+            row = cursor.fetchone()
+            if row:
+                user = User(row[1], row[2], row[3], row[4], row[5])
+                user.user_id = row[0]
+                user.is_blocked = row[6]
+                patient = Patient(
+                    user, row[0], row[7], row[8], row[9], row[10])
+        return patient
+    
+    def update_patient(self, patient):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'UPDATE medical_patients SET dob=:dob, blood_type=:blood_type, height=:height, weight=:weight WHERE id=:id',
+                dob=patient.dob,
+                blood_type=patient.blood_type,
+                height=patient.height,
+                weight=patient.weight,
+                id=patient.id
+            )
+    
+    def delete_patient(self, id):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'DELETE FROM medical_patients WHERE id = :id', id=id
+            )
+    
     def get_all_users(self):
         users = []
         cursor = self.__get_cursor()

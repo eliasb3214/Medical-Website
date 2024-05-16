@@ -73,3 +73,6 @@ def init_app(app):
     
     from .note_api import bp as note_api_bp
     app.register_blueprint(note_api_bp)
+
+    from .patient_api import bp as patient_api_bp
+    app.register_blueprint(patient_api_bp)
