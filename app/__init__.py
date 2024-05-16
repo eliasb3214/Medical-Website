@@ -21,6 +21,18 @@ def create_app(test_config=False):
     login_manager.login_view = 'auth.login'
     login_manager.init_app(app)
 
+    @login_manager.request_loader
+    def request_loader(request):
+        api_key = request.headers.get('Authorization')
+        if api_key:
+            if api_key == 'Bearer toto':
+                user = get_db().get_user_by_id(1)
+                if user:
+                    return user
+            else:
+                abort(401)
+        return None
+
     @login_manager.user_loader
     def load_user(id):
         user = get_db().get_user_by_id(id)
@@ -55,3 +67,7 @@ def init_app(app):
 
     from .room_view import bp as room_bp
     app.register_blueprint(room_bp)
+    
+    from .appointment_api import bp as appointment_api_bp
+    app.register_blueprint(appointment_api_bp)
+

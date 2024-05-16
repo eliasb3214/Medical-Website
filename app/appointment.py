@@ -23,6 +23,11 @@ class Appointment:
         self.doctor_id = doctor_id
         self.patient_id = patient_id
 
+    def from_json(data):
+        if not isinstance(data, dict):
+            raise TypeError()
+        return Appointment(data['patient_id'], data['doctor_id'], data['apt_time'], data['status'], data['location'], data['description'])
+
     def __repr__(self):
         return f'Appointment({self.patient_id}, {self.doctor_id}, {self.apt_time}, {self.status}, {self.location}, {self.description})'
 
