@@ -1,8 +1,0 @@
-app/note_view.py:20:73: W504 line break after binary operator
-        patient = next((patient for patient in patients if patient_name ==
-                                                                        ^
-
-
-
-Linted 20 files, found 0 errors.
-
