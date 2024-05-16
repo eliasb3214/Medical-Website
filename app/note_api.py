@@ -1,5 +1,5 @@
 from flask import Blueprint, abort, jsonify, request
-from flask_login import login_required
+from flask_login import login_required, current_user
 from .dbmanager import get_db
 from .note import Note
 
@@ -9,6 +9,8 @@ bp = Blueprint('note_api', __name__, url_prefix='/api/note/')
 @login_required
 def get_notes():
     if request.method == 'POST':
+        if current_user.user_group != 'Medical Staff' or current_user.user_group != 'Administrator':
+            abort(403)
         data = request.json
         note = Note.from_json(data)
         get_db().add_medical_notes_api(note)
@@ -43,6 +45,8 @@ def get_notes():
             return jsonify(json_notes)
 
     if request.method == 'PUT':
+        if current_user.user_group != 'Medical Staff' or current_user.user_group != 'Administrator':
+            abort(403)
         if 'id' in request.args:
             id = request.args['id']
             data = request.json
@@ -63,6 +67,8 @@ def get_notes():
             abort(400)
 
     if request.method == 'DELETE':
+        if current_user.user_group != 'Medical Staff' or current_user.user_group != 'Administrator':
+            abort(403)
         if 'id' in request.args:
             id = request.args['id']
             note = get_db().get_notes_by_user_id(id)
