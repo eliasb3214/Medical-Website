@@ -95,7 +95,7 @@ def new_allergy():
     return render_template('add_allergy.html', form=add_allergy_form)
 
 
-bp.route('generate', methods=['POST'])
+@bp.route('generate', methods=['POST'])
 @login_required
 def generate_token():
     token = secrets.token_urlsafe(32)
