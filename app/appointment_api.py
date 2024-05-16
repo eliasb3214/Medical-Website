@@ -18,14 +18,31 @@ def get_appointments():
         if id:
             appointment = get_db().get_appointment_by_id(id)
             if appointment:
-                return jsonify(appointment.__dict__)
+                appointment_dict = {
+                    "appointment_id": appointment[0],
+                    "patient_id": appointment[1],
+                    "doctor_id": appointment[2],
+                    "apt_time": appointment[3],
+                    "status": appointment[4],
+                    "location": appointment[5],
+                    "description": str(appointment[6])
+                }
+                return jsonify(appointment_dict)
             else:
                 abort(404)
         else:
             abort(400)
                  
     appointments = get_db().get_all_appointments()
-    json_apts = [apt.__dict__ for apt in appointments]
+    json_apts = [{
+        "appointment_id": apt[0],
+        "patient_id": apt[1],
+        "doctor_id": apt[2],
+        "apt_time": apt[3],
+        "status": apt[4],
+        "location": apt[5],
+        "description": str(apt[6])
+    } for apt in appointments]
     return jsonify(json_apts)
 
 
