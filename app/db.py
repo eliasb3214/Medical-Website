@@ -333,10 +333,10 @@ class Database:
             appointments.append(row)
         return appointments
 
-    def get_appointment_by_id(self, appointment_id):
+    def get_appointment_by_id(self, id):
         cursor = self.__get_cursor()
         results = cursor.execute(
-            "select * from medical_appointments where appointment_id=:appointment_id", appointment_id=appointment_id
+            "select * from medical_appointments where id=:id", id=id
         )
         return results.fetchone()
 
