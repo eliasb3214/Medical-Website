@@ -10,10 +10,10 @@ bp = Blueprint('profile_view', __name__, url_prefix='/profile/')
 @bp.route('<int:id>')
 @login_required
 def profile(id):
-    db = get_db()
-    user = db.get_user_by_id(id)
+    user = get_db().get_user_by_id(id)
+    tokens = get_db().get_api_tokens(id)
     if user:
-        return render_template('profile.html', user=user)
+        return render_template('profile.html', tokens=tokens)
     else:
         return 'User not found'
 
