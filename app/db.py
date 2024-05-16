@@ -333,10 +333,10 @@ class Database:
             appointments.append(row)
         return appointments
 
-    def get_appointment_by_id(self, appointment_id):
+    def get_appointment_by_id(self, id):
         cursor = self.__get_cursor()
         results = cursor.execute(
-            "select * from medical_appointments where appointment_id=:appointment_id", appointment_id=appointment_id
+            "select * from medical_appointments where id=:id", id=id
         )
         return results.fetchone()
 
@@ -346,6 +346,12 @@ class Database:
                 'UPDATE medical_appointments SET status = :status WHERE id = :appointment_id',
                 appointment_id=appointment_id,
                 status=status
+            )
+    
+    def delete_appointment(self, id):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'DELETE FROM MEDICAL_APPOINTMENTS WHERE id = :id', id=id
             )
 
     def add_room(self, room_number, description):

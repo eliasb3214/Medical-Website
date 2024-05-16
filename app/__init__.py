@@ -67,7 +67,6 @@ def init_app(app):
 
     from .room_view import bp as room_bp
     app.register_blueprint(room_bp)
-    
+
     from .appointment_api import bp as appointment_api_bp
     app.register_blueprint(appointment_api_bp)
-
