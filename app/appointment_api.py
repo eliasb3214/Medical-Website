@@ -46,7 +46,7 @@ def get_appointments():
                 "description": str(apt[6])
             } for apt in appointments]
             return jsonify(json_apts)
-    
+
     if request.method == 'PUT':
         if 'id' in request.args:
             id = request.args['id']
@@ -68,7 +68,7 @@ def get_appointments():
                 abort(404)
         else:
             abort(400)
-    
+
     if request.method == 'DELETE':
         if 'id' in request.args:
             id = request.args['id']
@@ -80,6 +80,6 @@ def get_appointments():
                 abort(404)
         else:
             abort(400)
-    
+
     else:
-        abort(405) 
+        abort(405)

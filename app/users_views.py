@@ -63,17 +63,17 @@ def unblock_user(user_id):
     get_db().unblock_user(user)
     return redirect(url_for('users.list_all_users'))
 
+
 @bp.route('/update/<int:user_id>', methods=['GET', 'POST'])
 def update_user(user_id):
     user = get_db().get_user_by_id(user_id)
     form = UpdateUserForm()
-    
+
     if request.method == 'GET':
         form.email.data = user.email
         form.first_name.data = user.first_name
         form.last_name.data = user.last_name
 
-    
     if request.method == 'POST' and form.validate_on_submit():
         email = form.email.data
         first_name = form.first_name.data
@@ -87,5 +87,3 @@ def update_user(user_id):
 
         return redirect(url_for('users.list_all_users'))
     return render_template('admin_updateuser.html', form=form, user=user)
-
-    

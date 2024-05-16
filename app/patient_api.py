@@ -5,6 +5,7 @@ from .patient import Patient
 
 bp = Blueprint('patient_api', __name__, url_prefix='/api/patient/')
 
+
 @bp.route('', methods=['GET', 'POST', 'PUT', 'DELETE'])
 @login_required
 def handle_patients():
