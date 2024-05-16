@@ -13,6 +13,11 @@ bp = Blueprint('appointment', __name__, url_prefix='/appointment/')
 @bp.route('/add_appointment', methods=['GET', 'POST'])
 def add_appointment():
     appointment_form = AddAppointmentForm()
+    doctor_names = get_db().get_all_doctors_name()
+    rooms = get_db().get_all_rooms_numbers()
+    appointment_form.doctor_name.choices = [(doctor, doctor)
+                                            for doctor in doctor_names]
+    appointment_form.location.choices = [(room, room) for room in rooms]
     db = get_db()
     if request.method == 'POST':
         current_user_id = db.get_user_id_by_email(current_user.email)

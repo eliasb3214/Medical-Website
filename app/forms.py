@@ -69,17 +69,12 @@ class UpdateProfileForm(FlaskForm):
 
 
 class AddAppointmentForm(FlaskForm):
-    db = Database()
-    doctors = db.get_all_doctors_name()
-    rooms = db.get_all_rooms_numbers()
-    doctor_name = SelectField('Doctor Name', choices=[(
-        user) for user in doctors], validators=[DataRequired()])
+    doctor_name = SelectField('Doctor Name', validators=[DataRequired()])
     appointment_date = DateField(
         'Appointment Date', validators=[DataRequired()])
     appointment_time = TimeField(
         'Appointment Time', validators=[DataRequired()])
-    location = SelectField('Location', choices=[(
-        room) for room in rooms], validators=[DataRequired()])
+    location = SelectField('Location', validators=[DataRequired()])
     description = StringField('Description', validators=[DataRequired()])
 
 
