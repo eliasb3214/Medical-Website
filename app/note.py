@@ -23,6 +23,10 @@ class Note:
     def __str__(self):
         return f'{self.note}'
 
+    def from_json(data):
+        if not isinstance(data, dict):
+            raise TypeError()
+        return Note(data['patient_id'], data['note_taker_id'], data['note_date'], data['note'])
 
 class Attachment:
     def __init__(self, note_id, attachment_path):
