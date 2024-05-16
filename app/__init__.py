@@ -20,8 +20,7 @@ def create_app(test_config=False):
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login'
     login_manager.init_app(app)
-    
-    
+
     @login_manager.request_loader
     def request_loader(request):
         api_key = request.headers.get('Authorization')
@@ -33,7 +32,6 @@ def create_app(test_config=False):
             else:
                 abort(401)
         return None
-
 
     @login_manager.user_loader
     def load_user(id):

@@ -4,7 +4,7 @@ import os
 from app.patient import Patient
 from .dbmanager import get_db
 from .forms import LoginForm, ForgotPasswordForm, ChangePasswordForm, SignupPatientForm
-from .user import User
+from .user import User, API_Token
 from flask_login import login_user, logout_user, login_required, current_user
 
 bp = Blueprint('auth', __name__, url_prefix='/auth/')
