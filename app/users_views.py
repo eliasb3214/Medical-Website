@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, flash, redirect, url_for, request
 from werkzeug.security import generate_password_hash
 from .dbmanager import get_db
 from .user import User
-from .forms import ChangeGroupFrom, CreateUserForm
+from .forms import ChangeGroupFrom, CreateUserForm, UpdateUserForm
 
 bp = Blueprint('users', __name__, url_prefix='/users/')
 
@@ -62,3 +62,30 @@ def unblock_user(user_id):
     user = get_db().get_user_by_id(user_id)
     get_db().unblock_user(user)
     return redirect(url_for('users.list_all_users'))
+
+@bp.route('/update/<int:user_id>', methods=['GET', 'POST'])
+def update_user(user_id):
+    user = get_db().get_user_by_id(user_id)
+    form = UpdateUserForm()
+    
+    if request.method == 'GET':
+        form.email.data = user.email
+        form.first_name.data = user.first_name
+        form.last_name.data = user.last_name
+
+    
+    if request.method == 'POST' and form.validate_on_submit():
+        email = form.email.data
+        first_name = form.first_name.data
+        last_name = form.last_name.data
+        if form.password.data:
+            password = generate_password_hash(form.password.data)
+        else:
+            password = user.password
+
+        get_db().admin_update_user(user_id, first_name, last_name, email, password)
+
+        return redirect(url_for('users.list_all_users'))
+    return render_template('admin_updateuser.html', form=form, user=user)
+
+    

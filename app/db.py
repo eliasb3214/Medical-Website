@@ -143,6 +143,17 @@ class Database:
                 is_blocked=0
             )
 
+    def admin_update_user(self, user_id, first_name, last_name, email, password):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set first_name=:first_name, last_name=:last_name, email=:email, password=:password where id=:id',
+                first_name=first_name,
+                last_name=last_name,
+                email=email,
+                password=password,
+                id=user_id
+            )
+
     def delete_user(self, user):
         if not isinstance(user, User):
             raise TypeError("Expected User object")

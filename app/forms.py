@@ -30,10 +30,9 @@ class CreateUserForm(FlaskForm):
 
 class UpdateUserForm(FlaskForm):
     email = EmailField('Email', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    password = PasswordField('Password')
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
-    avatar = FileField('Avatar', validators=[DataRequired()])
 
 
 class LoginForm(FlaskForm):
