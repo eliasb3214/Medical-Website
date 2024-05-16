@@ -1,9 +1,11 @@
 import os
+import secrets
 from flask import Blueprint, current_app, render_template, redirect, url_for, flash, request
 from .dbmanager import get_db
 from flask_login import login_user, logout_user, login_required, current_user
 from .forms import UpdateProfileForm, AllergyForm, AddAllergyForm
 from .allergy import Allergy, PatientAllergy
+from .user import User, API_Token
 bp = Blueprint('profile_view', __name__, url_prefix='/profile/')
 
 
@@ -91,3 +93,13 @@ def new_allergy():
                                           get_db().get_allergy_by_name(allergy.name).id)
         flash('Allergy added succesfully!')
     return render_template('add_allergy.html', form=add_allergy_form)
+
+
+bp.route('generate', methods=['POST'])
+@login_required
+def generate_token():
+    token = secrets.token_urlsafe(32)
+    new_token = API_Token(current_user.user_id, token)
+    get_db().add_api_token(new_token)
+    flash('API Token created successfully')
+    return redirect(url_for('profile_view.profile', id=current_user.user_id))
