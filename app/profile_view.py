@@ -27,11 +27,11 @@ def update_profile():
             if update_profile_form.email.data == user.email:
                 flash("Email already exists")
                 return redirect(url_for('profile_view.update_profile'))
-        if update_profile_form.email.data is not '':
+        if update_profile_form.email.data != '':
             current_user.email = update_profile_form.email.data
-        if update_profile_form.first_name.data is not '':
+        if update_profile_form.first_name.data != '':
             current_user.first_name = update_profile_form.first_name.data
-        if update_profile_form.last_name.data is not '':
+        if update_profile_form.last_name.data != '':
             current_user.last_name = update_profile_form.last_name.data
         file = update_profile_form.avatar.data
         filename = file.filename

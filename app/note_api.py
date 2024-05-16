@@ -24,7 +24,7 @@ def get_notes():
                         "patient_id": note[1],
                         "note_taker_id": note[2],
                         "note_date": note[3],
-                        "note": note[4]
+                        "note": str(note[4])
                     }
                     return jsonify(note_dict)
                 else:
@@ -38,7 +38,7 @@ def get_notes():
                 "patient_id": note[1],
                 "note_taker_id": note[2],
                 "note_date": note[3],
-                "note": note[4]
+                "note": str(note[4])
             } for note in notes]
             return jsonify(json_notes)
 
