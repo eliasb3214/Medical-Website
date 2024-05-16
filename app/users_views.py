@@ -76,6 +76,14 @@ def update_user(user_id):
 
     if request.method == 'POST' and form.validate_on_submit():
         email = form.email.data
+        allusers = get_db().get_all_users()
+        for x in allusers:
+            if email == x.email:
+                if x.user_id != user_id:
+                    flash('User already exists')
+
+                    return redirect(url_for('users.update_user', user_id=user_id))
+            
         first_name = form.first_name.data
         last_name = form.last_name.data
         if form.password.data:
