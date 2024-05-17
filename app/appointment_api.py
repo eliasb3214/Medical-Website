@@ -2,13 +2,11 @@ from flask import Blueprint, abort, jsonify, request
 from flask_login import login_required, current_user
 from .dbmanager import get_db
 from .appointment import Appointment
-from .auth_views import requires_api_token
 
 bp = Blueprint('appointment_api', __name__, url_prefix='/api/appointment/')
 
 
 @bp.route('', methods=['GET', 'POST', 'PUT', 'DELETE'])
-@requires_api_token
 @login_required
 def get_appointments():
     if request.method == 'POST':

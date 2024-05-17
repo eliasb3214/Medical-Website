@@ -9,20 +9,6 @@ from flask_login import login_user, logout_user, login_required, current_user
 
 bp = Blueprint('auth', __name__, url_prefix='/auth/')
 
-def requires_api_token(func):
-    def wrapper(*args, **kwargs):
-        token = request.headers.get('Authorization')
-        if token:
-            token = token.replace('Bearer ', '', 1)
-            user = get_db().get_user_by_api_token(token)
-            if user:
-                return func(*args, **kwargs)
-            else:
-                return jsonify({"error": "Invalid API token"}), 401
-        else:
-            return jsonify({"error": "API token is missing"}), 401
-    return wrapper
-
 
 @bp.route('signup', methods=['GET', 'POST'])
 def signup():

@@ -2,13 +2,11 @@ from flask import Blueprint, abort, jsonify, request
 from flask_login import login_required, current_user
 from .dbmanager import get_db
 from .patient import Patient
-from .auth_views import requires_api_token
 
 bp = Blueprint('patient_api', __name__, url_prefix='/api/patient/')
 
 @bp.route('', methods=['GET', 'POST', 'PUT', 'DELETE'])
 @login_required
-@requires_api_token
 def handle_patients():
     if request.method == 'POST':
         if current_user.user_group != 'Administrator' or current_user.user_group != 'User Administrator':
