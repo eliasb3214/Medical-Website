@@ -21,13 +21,13 @@ def get_appointments():
                 appointment = get_db().get_appointment_by_id(id)
                 if appointment:
                     appointment_dict = {
-                        "appointment_id": appointment[0],
-                        "patient_id": appointment[1],
-                        "doctor_id": appointment[2],
-                        "apt_time": appointment[3],
-                        "status": appointment[4],
-                        "location": appointment[5],
-                        "description": str(appointment[6])
+                        "appointment_id": appointment.id,
+                        "patient_id": appointment.patient_id,
+                        "doctor_id": appointment.doctor_id,
+                        "apt_time": appointment.apt_time,
+                        "status": appointment.status,
+                        "location": appointment.location,
+                        "description": str(appointment.description)
                     }
                     return jsonify(appointment_dict)
                 else:
