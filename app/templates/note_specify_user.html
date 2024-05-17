@@ -1,0 +1,9 @@
+{% extends "base.html" %} {% block title %} Specify User {% endblock title %} {% block content %}
+<div class="container">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.patient_name.label }} {{ form.patient_name() }}
+    <button class="submit" type="submit" value="Specify User">Specify User</button>
+  </form>
+</div>
+{% endblock content %}

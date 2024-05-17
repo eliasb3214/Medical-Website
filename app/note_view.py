@@ -73,6 +73,63 @@ def view_medical_notes():
     return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
 
 
+@bp.route('/view_medical_notes/specify', methods=['GET', 'POST'])
+def view_medical_notes_specify():
+    form = AddMedicalNoteForm()
+    db = get_db()
+    patients = db.get_all_patients()
+    if request.method == 'POST':
+        patient_name = request.form['patient_name']
+        # Check if the first name + last name match
+        patient = next((patient for patient in patients if patient_name ==
+                       patient.first_name + ' ' + patient.last_name), None)
+        if patient is None:
+            flash('Patient not found.')
+            return redirect(url_for('note.view_medical_notes_specify'))
+        patient_email = patient.email
+        patient_id = db.get_user_id_by_email(patient_email)
+        return redirect(url_for('note.view_patient_notes', patient_id=patient_id))
+    return render_template('note_specify_user.html', patients=patients, form=form)
+
+@bp.route('/view_medical_notes/<int:patient_id>', methods=['GET', 'POST'])
+def view_patient_notes(patient_id):
+    db = get_db()
+    all_notes = db.get_all_notes()
+    formatted_notes = []
+    attachment_form = AddNoteAttachementForm()
+    for note in all_notes:
+        if note[1] == patient_id:
+            note_taker_id = note[2]
+            note_taker = db.get_user_by_id(note_taker_id)
+            note_id = note[0]
+            if note_taker is not None:
+                note_taker_name = f"{note_taker.first_name} {note_taker.last_name}"
+                formatted_notes.append({
+                    'note_id': note_id,
+                    'note_taker': note_taker_name,
+                    'patient': db.get_user_by_id(patient_id).first_name,
+                    'date': note[3],
+                    'note': note[4]
+                })
+            if request.method == 'POST' and attachment_form.validate_on_submit():
+                note_id = request.form['note_id']
+                file = request.files['attachment']
+                if file:
+                    filename = file.filename
+                    folder = os.path.join(
+                        current_app.config['ATTACHMENTS_FOLDER'], filename)
+                    if not os.path.exists(folder):
+                        os.makedirs(folder)
+                    attachment_path = os.path.join(folder, filename)
+                    file.save(attachment_path)
+                    db.add_medical_attachment(note_id, filename)
+                return redirect(url_for('note.view_patient_notes', patient_id=patient_id))
+    if formatted_notes is None:
+        flash('No notes found for this patient.')
+        return redirect(url_for('note_specify_user.html'))
+    return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
+
+
 @bp.route('/attachments/<int:note_id>', methods=['GET'])
 def list_attachments(note_id):
     db = get_db()

@@ -284,6 +284,22 @@ class Database:
         results = cursor.execute(
             'SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
         return results.fetchall()
+    
+    def get_all_notes_of_patient(self, patient_id):
+        notes = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE patient_id=:patient_id ORDER BY note_date DESC', patient_id=patient_id)
+        for row in results:
+            note = Note(
+                patient_id=row[1],
+                note_taker_id=row[2],
+                note_date=row[3],
+                note=row[4]
+            )
+            note.id = row[0]
+            notes.append(note)
+        return notes
 
     def get_note_by_id(self, id):
         with self.__get_cursor() as cursor:

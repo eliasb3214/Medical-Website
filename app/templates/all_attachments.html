@@ -4,6 +4,7 @@
 {% endblock style %}
 {% block title %} All Attachments {% endblock title %}
 {% block content %}
+<li><a href="{{ url_for('note.view_medical_notes') }}">Back to all notes</a></li>
 <ul id="attachment_container">
     {% if attachments|length == 0 %}
     <h2>No Attachments found</h2>
