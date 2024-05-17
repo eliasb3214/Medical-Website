@@ -83,7 +83,7 @@ def update_user(user_id):
                     flash('User already exists')
 
                     return redirect(url_for('users.update_user', user_id=user_id))
-            
+
         first_name = form.first_name.data
         last_name = form.last_name.data
         if form.password.data:
