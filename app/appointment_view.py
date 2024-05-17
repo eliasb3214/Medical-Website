@@ -2,7 +2,7 @@ from datetime import date
 from flask import Blueprint, render_template, flash, redirect, url_for, request
 from flask_login import current_user
 from .dbmanager import get_db
-from .forms import AddAppointmentForm, DecideAppointmentForm
+from .forms import AddAppointmentForm, DecideAppointmentForm, ScheduleAppointmentForm
 from .note import Note
 from .appointment import Appointment
 from datetime import datetime
@@ -36,6 +36,35 @@ def add_appointment():
         db.add_appointment(appointment)
         return redirect(url_for('appointment.view_appointments'))
     return render_template('addappointment.html', appointment_form=appointment_form)
+
+
+@bp.route('/schedule_appointment', methods=['GET', 'POST'])
+def schedule_appointment():
+    schedule_appointment_form = ScheduleAppointmentForm()
+    patient_names = get_db().get_all_patients_name()
+    rooms = get_db().get_all_rooms_numbers()
+    schedule_appointment_form.patient_name.choices = [(patient, patient)
+                                                      for patient in patient_names]
+    schedule_appointment_form.location.choices = [
+        (room, room) for room in rooms]
+    db = get_db()
+    if request.method == 'POST':
+        doctor_id = current_user.user_id
+        patient_name = schedule_appointment_form.patient_name.data
+        for patient in db.get_all_users():
+            if patient_name == patient.first_name + ' ' + patient.last_name:
+                patient_id = patient.user_id
+        location = schedule_appointment_form.location.data
+        appointment_date = schedule_appointment_form.appointment_date.data
+        appointment_time = schedule_appointment_form.appointment_time.data
+        appointment_datetime = datetime.combine(
+            appointment_date, appointment_time)
+        description = schedule_appointment_form.description.data
+        appointment = Appointment(
+            patient_id, doctor_id, appointment_datetime, 0, location, description)
+        db.add_appointment(appointment)
+        return redirect(url_for('appointment.view_appointments'))
+    return render_template('scheduleappointment.html', schedule_appointment_form=schedule_appointment_form)
 
 
 @bp.route('/view_appointments', methods=['GET', 'POST'])
