@@ -81,5 +81,5 @@ def list_attachments(note_id):
 
 @bp.route('/download_attachment/<filepath>', methods=['GET'])
 def download_attachment(filepath):
-    directory = os.path.join(current_app.config['ATTACHMENTS_FOLDER'], filepath)
+    directory = os.path.join(current_app.config['ATTACHMENTS_FOLDER'])
     return send_from_directory(directory, filepath, as_attachment=True)
