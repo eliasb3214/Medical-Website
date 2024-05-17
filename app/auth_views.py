@@ -16,14 +16,13 @@ def requires_api_token(func):
             token = token.replace('Bearer ', '', 1)
             user = get_db().get_user_by_api_token(token)
             if user:
-                login_user(user)
                 return func(*args, **kwargs)
             else:
-                return jsonify({"error": "Invalid or expired API token"}), 401
+                return jsonify({"error": "Invalid API token"}), 401
         else:
             return jsonify({"error": "API token is missing"}), 401
-
     return wrapper
+
 
 @bp.route('signup', methods=['GET', 'POST'])
 def signup():
