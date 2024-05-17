@@ -1,6 +1,5 @@
 {% extends "base.html" %} {% block title %} Add Notes {% endblock title %} {% block content %}
 <div class="container">
-  <h1>Add Notes</h1>
   <form method="post">
     {{ form.hidden_tag() }}
     {{ form.patient_name.label }} {{ form.patient_name() }}

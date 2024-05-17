@@ -1,6 +1,5 @@
-{% extends "base.html" %} {% block title %} Add Allergy {% endblock title %} {% block content %}
+{% extends "base.html" %} {% block title %} Add a new Allergy to your list {% endblock title %} {% block content %}
 <div class="container">
-  <h1>Add a new Allergy to Your List</h1>
   <form method="post">
     {{ form.allergy.label }} {{ form.allergy() }}
     <input class="submit" type="submit" value="Submit" />

@@ -1,6 +1,5 @@
-{% extends "base.html" %} {% block title %} Add Notes {% endblock title %} {% block content %}
+{% extends "base.html" %} {% block title %} Request Appointment {% endblock title %} {% block content %}
 <div class="container">
-  <h1>Request Appointment</h1>
   <form method="post">
     {{ appointment_form.hidden_tag() }}
     {{ appointment_form.doctor_name.label }} {{ appointment_form.doctor_name() }}
