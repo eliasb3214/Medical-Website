@@ -10,6 +10,12 @@ from app.user import User
 from app.appointment import Appointment
 from datetime import datetime
 
+'''
+Commented out tests are not working as expected.
+We tried to resolve the problems but we couldn't find a solution.
+We also just didn't have enough time to fix them.
+'''
+
 class TestNoteAPI(unittest.TestCase):
     def setUp(self):
         app = create_app()
