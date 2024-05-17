@@ -25,11 +25,11 @@ def create_app(test_config=False):
     def request_loader(request):
         token = request.headers.get('Authorization')
         if token:
+            token = token.replace('Bearer ', '', 1)
             user = get_db().get_user_by_api_token(token)
             if user:
                 return user
-        else:
-            return None
+        return None
 
     @login_manager.user_loader
     def load_user(id):
