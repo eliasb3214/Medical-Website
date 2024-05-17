@@ -3,10 +3,20 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
 {% endblock style %}
 {% block title %}
-Notes
+<a href="{{ url_for('note.view_medical_notes') }}">Notes</a>
 {% endblock title %}
 {% block content %}
 <table>
+    {% if current_user.user_group != "Patient" %}
+    <div class="notes_option">
+        <li class="options"><a href="{{ url_for('note.add_medical_notes') }}">Add Notes</a></li>
+        <li class="options"><a href="{{ url_for('note.view_medical_notes_specify') }}">Specify User</a></li>
+        <li class="options"><a href="{{ url_for('note.view_medical_notes_specify_date') }}">Specify Date</a></li>
+    </div>
+    {% endif %}
+    {% if notes|length == 0 %}
+    <h2>No Notes found</h2>
+    {% else %}
     <thead>
         {% if current_user.user_group == "Patient" %}
         <tr>
@@ -16,7 +26,6 @@ Notes
             <th>Date</th>
         </tr>
         {% else %}
-        <li id="create"><a href="{{ url_for('note.add_medical_notes') }}">Add Notes</a></li>
         <tr>
             <th>Note Taker</th>
             <th>Patient</th>
@@ -62,5 +71,6 @@ Notes
         {% endfor %}
         {% endif %}
     </tbody>
+    {% endif %}
 </table>
 {% endblock content %}

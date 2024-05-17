@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block title %} Schedule Appointment for a Patient {% endblock title %} {% block content %}
+<div class="container">
+  <form method="post">
+    {{ schedule_appointment_form.hidden_tag() }}
+    {{ schedule_appointment_form.patient_name.label }} {{ schedule_appointment_form.patient_name() }}
+    {{ schedule_appointment_form.appointment_date.label }} {{ schedule_appointment_form.appointment_date() }}
+    {{ schedule_appointment_form.appointment_time.label }} {{ schedule_appointment_form.appointment_time() }}
+    {{ schedule_appointment_form.location.label }} {{ schedule_appointment_form.location() }}
+    {{ schedule_appointment_form.description.label }} {{ schedule_appointment_form.description() }}
+    <button class="submit" type="submit" value="Schedule Appointment">Schedule Appointment</button>
+  </form>
+</div>
+{% endblock content %}

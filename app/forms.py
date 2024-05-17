@@ -65,6 +65,10 @@ class AddMedicalNoteForm(FlaskForm):
     note = StringField('Note', validators=[DataRequired()])
 
 
+class SpecificDateForNotesForm(FlaskForm):
+    date = DateField('Date', validators=[DataRequired()])
+
+
 class UpdateProfileForm(FlaskForm):
     email = EmailField('Email')
     first_name = StringField('First Name')
@@ -74,6 +78,16 @@ class UpdateProfileForm(FlaskForm):
 
 class AddAppointmentForm(FlaskForm):
     doctor_name = SelectField('Doctor Name', validators=[DataRequired()])
+    appointment_date = DateField(
+        'Appointment Date', validators=[DataRequired()])
+    appointment_time = TimeField(
+        'Appointment Time', validators=[DataRequired()])
+    location = SelectField('Location', validators=[DataRequired()])
+    description = StringField('Description', validators=[DataRequired()])
+
+
+class ScheduleAppointmentForm(FlaskForm):
+    patient_name = SelectField('Patient Name', validators=[DataRequired()])
     appointment_date = DateField(
         'Appointment Date', validators=[DataRequired()])
     appointment_time = TimeField(

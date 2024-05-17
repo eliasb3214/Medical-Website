@@ -1,0 +1,9 @@
+{% extends "base.html" %} {% block title %} Specify Date {% endblock title %} {% block content %}
+<div class="container">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.date.label }} {{ form.date() }}
+    <button class="submit" type="submit" value="Specify Date">Specify Date</button>
+  </form>
+</div>
+{% endblock content %}

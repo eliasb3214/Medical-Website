@@ -279,11 +279,38 @@ class Database:
             notes.append(row)
         return notes
 
+    def get_all_notes_on_date(self, note_date):
+        notes = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE TO_CHAR(note_date, 'YYYY-MM-DD')=:note_date ORDER BY note_date DESC",
+            note_date=note_date
+        )
+        for row in results:
+            notes.append(row)
+        return notes
+
     def get_notes_by_user_id(self, user_id):
         cursor = self.__get_cursor()
         results = cursor.execute(
             'SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
         return results.fetchall()
+
+    def get_all_notes_of_patient(self, patient_id):
+        notes = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE patient_id=:patient_id ORDER BY note_date DESC', patient_id=patient_id)
+        for row in results:
+            note = Note(
+                patient_id=row[1],
+                note_taker_id=row[2],
+                note_date=row[3],
+                note=row[4]
+            )
+            note.id = row[0]
+            notes.append(note)
+        return notes
 
     def get_note_by_id(self, id):
         with self.__get_cursor() as cursor:
@@ -512,7 +539,7 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'SELECT u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.user_group, u.is_blocked FROM medical_users u JOIN medical_api_tokens t ON u.id = t.user_id WHERE t.token = :token', token=token
-            )
+        )
         row = cursor.fetchone()
         if row:
             user = User(row[1], row[2], row[3], row[4], row[5])
