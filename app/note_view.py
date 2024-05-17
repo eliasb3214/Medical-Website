@@ -27,7 +27,7 @@ def add_medical_notes():
         note = request.form['note']
         note_taker_id = current_user.user_id
         db.add_medical_notes(patient_id, note_taker_id, note)
-        return redirect(url_for('note.add_medical_notes'))
+        return redirect(url_for('note.view_medical_notes'))
     return render_template('addnotes.html', patients=patients, form=form)
 
 
