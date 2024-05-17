@@ -136,3 +136,27 @@ li:hover {
     background-color: rgb(192, 180, 238);
     cursor: auto;
 }
+
+#attachment_container {
+    display: flex;
+    flex-direction: column;
+}
+
+.attachments {
+    margin: 10px;
+    border: 2px solid black;
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+.attachmenet_names {
+    padding: 10px;
+}
+
+.attachment_files {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

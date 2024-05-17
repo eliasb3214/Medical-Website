@@ -61,14 +61,14 @@ def view_medical_notes():
             note_id = request.form['note_id']
             file = request.files['attachment']
             if file:
-                filename = secure_filename(file.filename)
+                filename = file.filename
                 folder = os.path.join(
                     current_app.config['ATTACHMENTS_FOLDER'], filename)
                 if not os.path.exists(folder):
                     os.makedirs(folder)
                 attachment_path = os.path.join(folder, filename)
                 file.save(attachment_path)
-                db.add_medical_attachment(note_id, attachment_path)
+                db.add_medical_attachment(note_id, filename)
             return redirect(url_for('note.view_medical_notes'))
     return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
 
@@ -79,7 +79,12 @@ def list_attachments(note_id):
     attachments = db.get_all_attachments(note_id)
     return render_template('all_attachments.html', attachments=attachments)
 
-@bp.route('/download_attachment/<filepath>', methods=['GET'])
-def download_attachment(filepath):
-    directory = os.path.join(current_app.config['ATTACHMENTS_FOLDER'])
-    return send_from_directory(directory, filepath, as_attachment=True)
+@bp.route('/download_attachment/<filename>', methods=['GET'])
+def download_attachment(filename):
+    directory = os.path.join(current_app.config['ATTACHMENTS_FOLDER'], filename)
+    return send_from_directory(directory, filename, as_attachment=True)
+
+@bp.route('/display_attachment/<filename>', methods=['GET'])
+def display_attachment(filename):
+    directory = os.path.join(current_app.config['ATTACHMENTS_FOLDER'], filename)
+    return send_from_directory(directory, filename)

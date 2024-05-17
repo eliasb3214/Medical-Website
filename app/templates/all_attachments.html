@@ -1,12 +1,22 @@
 {% extends "base.html" %}
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='adminlist.css') }}" />
+{% endblock style %}
 {% block title %} All Attachments {% endblock title %}
 {% block content %}
-<ul>
+<ul id="attachment_container">
+    {% if attachments|length == 0 %}
+    <h2>No Attachments found</h2>
+    {% endif %}
     {% for attachment in attachments %}
-    <li>
-        <a href="{{ url_for('note.download_attachment', filepath=attachment) }}">{{ attachment.split('\\')[-1] }}</a>
-    </li>
-    <img src="{{ url_for('note.download_attachment', filepath=attachment) }}" alt="attachment" width="200" height="200">
+    <div class="attachments option">
+        <div class="attachment_names">
+            <a href="{{ url_for('note.download_attachment', filename=attachment) }}">Click to download "{{ attachment }}"</a>
+        </div>
+        <div class="attachment_files">
+            <embed src="{{ url_for('note.display_attachment', filename=attachment) }}" width="200px" height="200px"/>
+        </div>
+    </div>
     {% endfor %}
 </ul>
 {% endblock content %}
