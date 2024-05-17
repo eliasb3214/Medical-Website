@@ -141,7 +141,7 @@ def view_medical_notes_specify_date():
     if request.method == 'POST':
         date = request.form['date']
         return redirect(url_for('note.view_notes_by_date', date=date))
-    
+
     return render_template('note_specify_date.html', form=form)
 
 

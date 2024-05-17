@@ -160,3 +160,12 @@ li:hover {
     justify-content: center;
     align-items: center;
 }
+
+.notes_option {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: #c1d8f0;
+    width: 50%;
+}

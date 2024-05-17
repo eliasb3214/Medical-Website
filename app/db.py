@@ -278,14 +278,14 @@ class Database:
         for row in results:
             notes.append(row)
         return notes
-    
+
     def get_all_notes_on_date(self, note_date):
         notes = []
         cursor = self.__get_cursor()
         results = cursor.execute(
-            "SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE TO_CHAR(note_date, 'YYYY-MM-DD')=:note_date ORDER BY note_date DESC", 
+            "SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE TO_CHAR(note_date, 'YYYY-MM-DD')=:note_date ORDER BY note_date DESC",
             note_date=note_date
-            )
+        )
         for row in results:
             notes.append(row)
         return notes
@@ -295,7 +295,7 @@ class Database:
         results = cursor.execute(
             'SELECT * FROM notes WHERE note_taker_id=:user_id ORDER BY note_date DESC', user_id=user_id)
         return results.fetchall()
-    
+
     def get_all_notes_of_patient(self, patient_id):
         notes = []
         cursor = self.__get_cursor()
@@ -539,7 +539,7 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'SELECT u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.user_group, u.is_blocked FROM medical_users u JOIN medical_api_tokens t ON u.id = t.user_id WHERE t.token = :token', token=token
-            )
+        )
         row = cursor.fetchone()
         if row:
             user = User(row[1], row[2], row[3], row[4], row[5])
