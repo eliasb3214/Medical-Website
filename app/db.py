@@ -279,13 +279,12 @@ class Database:
             notes.append(row)
         return notes
     
-    def get_all_notes_on_date(self, date):
+    def get_all_notes_on_date(self, note_date):
         notes = []
         cursor = self.__get_cursor()
-        date_str = date.strftime('%Y-%m-%d') # convert date to string
         results = cursor.execute(
-            "SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE TO_CHAR(note_date, 'YYYY-MM-DD')=:date ORDER BY note_date DESC", 
-            date=date_str
+            "SELECT id, patient_id, note_taker_id, note_date, note FROM medical_notes WHERE TO_CHAR(note_date, 'YYYY-MM-DD')=:note_date ORDER BY note_date DESC", 
+            note_date=note_date
             )
         for row in results:
             notes.append(row)

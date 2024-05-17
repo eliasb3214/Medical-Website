@@ -65,6 +65,10 @@ class AddMedicalNoteForm(FlaskForm):
     note = StringField('Note', validators=[DataRequired()])
 
 
+class SpecificDateForNotesForm(FlaskForm):
+    date = DateField('Date', validators=[DataRequired()])
+
+
 class UpdateProfileForm(FlaskForm):
     email = EmailField('Email')
     first_name = StringField('First Name')

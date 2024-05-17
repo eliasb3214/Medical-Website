@@ -8,8 +8,9 @@
 {% block content %}
 <table>
     {% if current_user.user_group != "Patient" %}
-    <li id="create"><a href="{{ url_for('note.add_medical_notes') }}">Add Notes</a></li>
-    <li id="create"><a href="{{ url_for('note.view_medical_notes_specify') }}">Specify User</a></li>
+        <li id="create"><a href="{{ url_for('note.add_medical_notes') }}">Add Notes</a></li>
+        <li id="create"><a href="{{ url_for('note.view_medical_notes_specify') }}">Specify User</a></li>
+        <li id="create"><a href="{{ url_for('note.view_medical_notes_specify_date') }}">Specify Date</a></li>
     {% endif %}
     {% if notes|length == 0 %}
     <h2>No Notes found</h2>
