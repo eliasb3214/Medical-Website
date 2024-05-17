@@ -1,19 +1,21 @@
 import os
+import secrets
 from flask import Blueprint, current_app, render_template, redirect, url_for, flash, request
 from .dbmanager import get_db
 from flask_login import login_user, logout_user, login_required, current_user
 from .forms import UpdateProfileForm, AllergyForm, AddAllergyForm
 from .allergy import Allergy, PatientAllergy
+from .user import User, API_Token
 bp = Blueprint('profile_view', __name__, url_prefix='/profile/')
 
 
 @bp.route('<int:id>')
 @login_required
 def profile(id):
-    db = get_db()
-    user = db.get_user_by_id(id)
+    user = get_db().get_user_by_id(id)
+    tokens = get_db().get_api_tokens(id)
     if user:
-        return render_template('profile.html', user=user)
+        return render_template('profile.html', tokens=tokens)
     else:
         return 'User not found'
 
@@ -27,11 +29,11 @@ def update_profile():
             if update_profile_form.email.data == user.email:
                 flash("Email already exists")
                 return redirect(url_for('profile_view.update_profile'))
-        if update_profile_form.email.data is not '':
+        if update_profile_form.email.data != '':
             current_user.email = update_profile_form.email.data
-        if update_profile_form.first_name.data is not '':
+        if update_profile_form.first_name.data != '':
             current_user.first_name = update_profile_form.first_name.data
-        if update_profile_form.last_name.data is not '':
+        if update_profile_form.last_name.data != '':
             current_user.last_name = update_profile_form.last_name.data
         file = update_profile_form.avatar.data
         filename = file.filename
@@ -92,3 +94,13 @@ def new_allergy():
         flash('Allergy added succesfully!')
         return redirect(url_for('profile_view.allergy'))
     return render_template('add_allergy.html', form=add_allergy_form)
+
+
+@bp.route('generate', methods=['GET', 'POST'])
+@login_required
+def generate_token():
+    token = secrets.token_urlsafe(32)
+    new_token = API_Token(current_user.user_id, token)
+    get_db().add_api_token(new_token)
+    flash('API Token created successfully')
+    return redirect(url_for('profile_view.profile', id=current_user.user_id))

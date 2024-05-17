@@ -29,9 +29,9 @@ class User(UserMixin):
 
 class API_Token():
     def __init__(self, user_id, token):
-        if not isinstance(int, user_id):
+        if not isinstance(user_id, int):
             raise TypeError()
-        if not isinstance(str, token):
+        if not isinstance(token, str):
             raise TypeError()
         self.user_id = user_id
         self.token = token

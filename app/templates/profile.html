@@ -11,6 +11,15 @@
   {{ current_user.email }}
   <br>
   <li><a href="{{ url_for('profile_view.update_profile') }}">Update Profile</a></li>
-  <li> <a href="{{ url_for('profile_view.allergies') }}">View Allergies</a></li>
+  <li><a href="{{ url_for('profile_view.allergies') }}">View Allergies</a></li>
+
+  <h2>Generated Tokens</h2>
+    {% if tokens|length == 0 %}
+        <p>No tokens found</p>
+    {% endif %}
+    {% for token in tokens %}
+        <p>{{ token.token }}</p>
+    {% endfor %}
+  <li><a href="{{ url_for('profile_view.generate_token') }}">Generate a new Token</a></li>
 </div>
 {% endblock content %}
