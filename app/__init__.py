@@ -13,9 +13,11 @@ def create_app(test_config=False):
     )
     app.config.update({"TESTING": False})
     app.config['IMAGES'] = os.path.join(app.instance_path, "IMAGES")
+    app.config['ATTACHMENTS_FOLDER'] = os.path.join(app.instance_path, "attachments")
 
     os.makedirs(app.instance_path, exist_ok=True)
     os.makedirs(app.config['IMAGES'], exist_ok=True)
+    os.makedirs(app.config['ATTACHMENTS_FOLDER'], exist_ok=True)
 
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login'
