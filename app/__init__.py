@@ -23,15 +23,14 @@ def create_app(test_config=False):
 
     @login_manager.request_loader
     def request_loader(request):
-        api_key = request.headers.get('Authorization')
-        if api_key:
-            if api_key == 'Bearer toto':
-                user = get_db().get_user_by_id(1)
-                if user:
-                    return user
-            else:
-                abort(401)
-        return None
+        token = request.headers.get('Authorization')
+        if token:
+            user = get_db().get_user_by_api_token(token)
+            if user:
+                return user
+        else:
+            abort(401)
+                
 
     @login_manager.user_loader
     def load_user(id):
