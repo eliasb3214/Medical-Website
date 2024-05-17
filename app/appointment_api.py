@@ -46,7 +46,7 @@ def get_appointments():
                 "description": str(apt[6])
             } for apt in appointments]
             return jsonify(json_apts)
-    
+
     if request.method == 'PUT':
         if current_user.user_group != 'Administrator' or current_user.user_group != 'Medical Staff':
             abort(403)
@@ -70,7 +70,7 @@ def get_appointments():
                 abort(404)
         else:
             abort(400)
-    
+
     if request.method == 'DELETE':
         if current_user.user_group != 'Administrator':
             abort(403)
@@ -84,6 +84,6 @@ def get_appointments():
                 abort(404)
         else:
             abort(400)
-    
+
     else:
-        abort(405) 
+        abort(405)

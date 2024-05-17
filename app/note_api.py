@@ -5,6 +5,7 @@ from .note import Note
 
 bp = Blueprint('note_api', __name__, url_prefix='/api/note/')
 
+
 @bp.route('', methods=['GET', 'POST', 'PUT', 'DELETE'])
 @login_required
 def get_notes():

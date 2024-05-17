@@ -8,7 +8,7 @@ User List
 
 {% block content %}
 <table>
-    {% if current_user.user_group == "Administrator" %}
+    {% if current_user.user_group == "Administrator" or current_user.user_group == "User Admin" %}
     <li id="create"><a href="{{ url_for('users.create_user') }}">Create New User</a></li>
     {% endif %}
     <tr>
@@ -61,6 +61,7 @@ User List
                 <a href="{{ url_for('users.unblock_user', user_id=user.user_id) }}">Unblock</a>
                 {% endif %}
                 <a href="{{ url_for('users.delete_user', user_id=user.user_id) }}">Delete</a>
+                <a href="{{ url_for('users.update_user', user_id=user.user_id) }}">Update User Info</a>
             </div>
             {% endif %}
         </td>

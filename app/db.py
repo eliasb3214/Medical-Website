@@ -44,7 +44,7 @@ class Database:
                 patient = Patient(
                     user, row[0], row[7], row[8], row[9], row[10])
         return patient
-    
+
     def update_patient(self, patient):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -55,13 +55,13 @@ class Database:
                 weight=patient.weight,
                 id=patient.id
             )
-    
+
     def delete_patient(self, id):
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'DELETE FROM medical_patients WHERE id = :id', id=id
             )
-    
+
     def get_all_users(self):
         users = []
         cursor = self.__get_cursor()
@@ -141,6 +141,17 @@ class Database:
                 avatar_path=user.avatar_path,
                 user_group=user.user_group,
                 is_blocked=0
+            )
+
+    def admin_update_user(self, user_id, first_name, last_name, email, password):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'update medical_users set first_name=:first_name, last_name=:last_name, email=:email, password=:password where id=:id',
+                first_name=first_name,
+                last_name=last_name,
+                email=email,
+                password=password,
+                id=user_id
             )
 
     def delete_user(self, user):
@@ -246,7 +257,7 @@ class Database:
                 note=note,
                 note_date=datetime.now()
             )
-            
+
     def add_medical_notes_api(self, note):
         with self.__get_cursor() as cursor:
             cursor.execute(
@@ -290,7 +301,7 @@ class Database:
                 return note
             else:
                 return None
-    
+
     def update_user(self, user_id, email, first_name, last_name, avatar_path):
         cursor = self.__get_cursor()
         cursor.execute(
@@ -317,7 +328,7 @@ class Database:
         cursor = self.__get_cursor()
         cursor.execute(
             'UPDATE medical_notes SET note=:note WHERE id=:id', note=note.note, id=note.id)
-    
+
     def get_all_allergies_of_user(self, id):
         allergies = []
         cursor = self.__get_cursor()
@@ -414,13 +425,13 @@ class Database:
                 appointment_id=appointment_id,
                 status=status
             )
-    
+
     def delete_appointment(self, id):
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'DELETE FROM MEDICAL_APPOINTMENTS WHERE id = :id', id=id
             )
-    
+
     def delete_note(self, id):
         with self.__get_cursor() as cursor:
             cursor.execute(

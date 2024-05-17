@@ -22,7 +22,7 @@ def add_room():
                 return redirect(url_for('room.add_room'))
         room = Room(room_number, description)
         db.add_room(room_number, description)
-        return redirect(url_for('room.add_room'))
+        return redirect(url_for('room.view_rooms'))
 
     return render_template('addroom.html', room_form=room_form)
 

@@ -28,6 +28,7 @@ class Note:
             raise TypeError()
         return Note(data['patient_id'], data['note_taker_id'], data['note_date'], data['note'])
 
+
 class Attachment:
     def __init__(self, note_id, attachment_path):
         if not isinstance(str, attachment_path):

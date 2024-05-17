@@ -92,6 +92,7 @@ def new_allergy():
         get_db().add_new_allergy_for_user(current_user.user_id,
                                           get_db().get_allergy_by_name(allergy.name).id)
         flash('Allergy added succesfully!')
+        return redirect(url_for('profile_view.allergy'))
     return render_template('add_allergy.html', form=add_allergy_form)
 
 
