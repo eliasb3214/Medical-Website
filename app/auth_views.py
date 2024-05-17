@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, render_template, request, send_from_directory, url_for, flash, current_app
+from flask import Blueprint, jsonify, redirect, render_template, request, send_from_directory, url_for, flash, current_app, abort
 from werkzeug.security import check_password_hash, generate_password_hash
 import os
 from app.patient import Patient
@@ -11,10 +11,18 @@ bp = Blueprint('auth', __name__, url_prefix='/auth/')
 
 def requires_api_token(func):
     def wrapper(*args, **kwargs):
-        print('Call before')
-        func(*args, **kwargs)
-        print('Call after')
-        return func(*args, **kwargs)
+        token = request.headers.get('Authorization')
+        if token:
+            token = token.replace('Bearer ', '', 1)
+            user = get_db().get_user_by_api_token(token)
+            if user:
+                login_user(user)
+                return func(*args, **kwargs)
+            else:
+                return jsonify({"error": "Invalid or expired API token"}), 401
+        else:
+            return jsonify({"error": "API token is missing"}), 401
+
     return wrapper
 
 @bp.route('signup', methods=['GET', 'POST'])

@@ -458,6 +458,21 @@ class Database:
             token = API_Token(row[0], row[1])
             tokens.append(token)
         return tokens
+    
+    def get_user_by_api_token(self, token):
+        user = None
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'SELECT u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.user_group, u.is_blocked FROM medical_users u JOIN api_tokens t ON u.id = t.user_id WHERE t.token = :token', 
+                token=token
+            )
+            row = cursor.fetchone()
+            if row:
+                user = User(row[1], row[2], row[3], row[4], row[5])
+                user.user_id = row[0]
+                user.user_group = row[6]
+                user.is_blocked = row[7]
+        return user
         
 
     def close(self):
