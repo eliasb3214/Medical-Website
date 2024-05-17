@@ -61,10 +61,7 @@ class DeleteForm(FlaskForm):
 
 
 class AddMedicalNoteForm(FlaskForm):
-    db = Database()
-    patients = db.get_all_patients_name()
-    patient_name = SelectField('Patient Name', choices=[(
-        user) for user in patients], validators=[DataRequired()])
+    patient_name = SelectField('Patient Name', validators=[DataRequired()])
     note = StringField('Note', validators=[DataRequired()])
 
 
