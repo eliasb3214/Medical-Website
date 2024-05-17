@@ -13,7 +13,7 @@ def create_app(test_config=False):
     )
     app.config.update({"TESTING": False})
     app.config['IMAGES'] = os.path.join(app.instance_path, "IMAGES")
-    app.config['ATTACHMENTS_FOLDER'] = os.path.join(app.instance_path, "attachments")
+    app.config['ATTACHMENTS_FOLDER'] = os.path.join(app.instance_path, "ATTACHMENTS_FOLDER")
 
     os.makedirs(app.instance_path, exist_ok=True)
     os.makedirs(app.config['IMAGES'], exist_ok=True)
