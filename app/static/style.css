@@ -7,7 +7,7 @@
     background-color: #c1d8f0;
     border-radius: 10px;
     padding: 20px;
-    width: 40%;
+    width: 100%;
     max-width: 300px;
 }
 
@@ -29,11 +29,15 @@ h1, h2 {
     align-items: center;
     border: 2px solid black;
     border-radius: 5px;
+    background-color: #c1d8f0;
+    flex: 3;
 }
 
 body {
     background-image: url('https://static.vecteezy.com/system/resources/previews/029/265/738/original/medical-background-concept-medical-equipment-icons-on-a-turquoise-background-ideas-for-book-covers-website-banners-free-vector.jpg');
     height: 100%;
+    margin: 10px;
+    padding: 10px;
 }
 
 footer {
@@ -49,33 +53,31 @@ footer {
     border-radius: 5px;
     padding: 10px;
     border: 2px solid black;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
 }
 
 nav {
     border: 2px solid black;
-}
-
-nav li {
-    border: 2px solid black;
-}
-
-#body {
-    margin-top: 20px;
-    margin-bottom: 20px;
-    margin-left: 5%;
-    margin-right: 5%;
-}
-
-#menu {
+    margin-bottom: 0px;
     display: flex;
+    flex-wrap: wrap;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     background-color: #c1d8f0;
     border-radius: 10px;
     padding: 20px;
-    width: 97.3%;
-    margin-bottom: 3%;
+    width: 95%;
+}
+
+nav li {
+    border: 2px solid black;
+    flex-wrap: wrap;
 }
 
 ul {
@@ -128,4 +130,9 @@ button:hover {
 
 li:hover {
     background-color: rgb(118, 96, 206);
+}
+
+.flashes li:hover {
+    background-color: rgb(192, 180, 238);
+    cursor: auto;
 }

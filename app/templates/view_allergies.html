@@ -9,10 +9,9 @@ Allergies
 {% endblock title %}
 
 {% block content %}
-<nav class="tablecontainer">
     <table>
         <thead>
-            <li><a href="{{ url_for('profile_view.allergy') }}"> Add a new Allergy </a></li>
+            <li id="create"><a href="{{ url_for('profile_view.allergy') }}"> Add a new Allergy </a></li>
             <tr>
                 <th>Name</th>
                 <th>Description</th>
@@ -27,5 +26,4 @@ Allergies
                 {% endfor %}
         </tbody>
     </table>
-</nav>
 {% endblock content %}
