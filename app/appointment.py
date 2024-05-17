@@ -4,17 +4,17 @@ import datetime
 class Appointment:
     def __init__(self, patient_id, doctor_id, apt_time, status, location, description):
         if not isinstance(patient_id, int) or patient_id is None:
-            raise ValueError()
+            raise ValueError("Patient ID must be an integer")
         if not isinstance(doctor_id, int) or doctor_id is None:
-            raise ValueError()
+            raise ValueError("Doctor ID must be an integer")
         if not isinstance(apt_time, datetime.datetime):
-            raise ValueError()
+            raise ValueError("Appointment time must be a datetime object")
         if not isinstance(status, int) or status > 1 or status < -1:
-            raise ValueError()
+            raise ValueError("Status must be an integer between -1 and 1")
         if not isinstance(location, str):
-            raise ValueError()
+            raise ValueError("Location must be a string")
         if not isinstance(description, str):
-            raise ValueError()
+            raise ValueError("Description must be a string")
         self.apt_time = apt_time
         self.status = status
         self.location = location

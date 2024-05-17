@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block title %} Updating Appointment {% endblock title %} {% block content %}
+<div class="container">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.doctor_name.label }} {{ form.doctor_name() }}
+    {{ form.appointment_date.label }} {{ form.appointment_date() }}
+    {{ form.appointment_time.label }} {{ form.appointment_time() }}
+    {{ form.location.label }} {{ form.location() }}
+    {{ form.description.label }} {{ form.description() }}
+    <button class="submit" type="submit" value="Request Appointment">Update Appointment</button>
+  </form>
+</div>
+{% endblock content %}

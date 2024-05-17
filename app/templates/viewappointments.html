@@ -29,7 +29,13 @@ Appointments
             <td>{{ appointment.patient }}</td>
             <td>{{ appointment.doctor }}</td>
             <td>{{ appointment.datetime }}</td>
-            <td>{{ appointment.status }}
+            <td>
+                {{ appointment.status }}
+                {% if current_user.user_group == "Patient" %}
+                    {% if appointment.status == "Pending" %}
+                        <a href="{{ url_for('appointment.update_appointment', appointment_id=appointment.appointment_id) }}">Update</a>
+                    {% endif %}
+                {% endif %}
             </td>
             <td>{{ appointment.location }}</td>
             <td>{{ appointment.description }}</td>
