@@ -7,10 +7,17 @@ Appointments
 {% endblock title %}
 {% block content %}
 <table>
-    <thead>
-        {% if current_user.user_group != "Medical Staff" %}
-        <li id="create"><a href="{{ url_for('appointment.add_appointment') }}">Add Appointment</a></li>
+    {% if current_user.user_group != "Medical Staff" %}
+    <li id="create"><a href="{{ url_for('appointment.add_appointment') }}">Add Appointment</a></li>
+    {% endif %}
+    {% if appointments|length == 0 %}
+        {% if current_user.user_group == "Patient" %}
+            <h2>No Appointments found, Please click "Add Appointment" to schedule an appointment</h2>
+        {% elif current_user.user_group == "Medical Staff" %}
+            <h2>No Appointments found</h2>
         {% endif %}
+    {% else %}
+    <thead>
         <tr>
             <th>Patient</th>
             <th>Doctor</th>
@@ -56,5 +63,6 @@ Appointments
         </tr>
         {% endfor %}
     </tbody>
+    {% endif %}
 </table>
 {% endblock content %}

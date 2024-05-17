@@ -6,8 +6,12 @@ Home
 
 {% block content %}
 <h2>Welcome, {% if current_user.is_authenticated %}{{ current_user.first_name }}! {% else %} Visitor! {% endif %}</h2>
-{% if current_user.is_authenticated %}
+{% if current_user.is_authenticated and current_user.user_group == "Patient" %}
 <h3>Please click "View Appointments" to see your current appointments and their status</h3>
+{% elif current_user.is_authenticated and current_user.user_group == "Medical Staff" %}
+<h3>Please click "View Appointments" to see appointments that are directed to you</h3>
+{% elif current_user.is_authenticated and current_user.user_group == "Administrator" or current_user.user_group == "User Administrator" %}
+<h3>Hello Admin, click "User List" to view all of our current users.</h3>
 {% else %}
 <h3>Please Log in or Sign up to access the Website!</h3>
 {% endif %}
