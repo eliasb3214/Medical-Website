@@ -30,7 +30,6 @@ def create_app(test_config=False):
                 return user
         else:
             return None
-                
 
     @login_manager.user_loader
     def load_user(id):
