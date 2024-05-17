@@ -7,6 +7,7 @@ from .user import User, API_Token
 from datetime import datetime
 from .allergy import Allergy
 from .note import Note
+from flask import current_app
 
 
 class Database:
@@ -464,6 +465,16 @@ class Database:
                 'delete from medical_notes where id = :id',
                 id=id
             )
+
+    def get_all_attachments(self, note_id):
+        attachments = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            'SELECT attachment_path FROM medical_note_attachments WHERE note_id=:note_id', note_id=note_id)
+        for row in results:
+            attachment_path = row[0]
+            attachments.append(attachment_path)
+        return attachments
 
     def add_room(self, room_number, description):
         with self.__get_cursor() as cursor:

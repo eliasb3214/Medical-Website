@@ -47,12 +47,15 @@ Notes
             <td>{{ note.date }}</td>
             {% if current_user.user_group != "Patient" %}
             <td>
-                <form method="post">
-                    {{ attachment_form.hidden_tag() }}
-                    {{ attachment_form.attachment.label }} {{ attachment_form.attachment() }}
-                    <input type="hidden" name="note_id" value="{{ note.note_id }}">
-                    <button class="submit" type="submit" value="Add Attachment">Add Attachment</button>
-                </form>
+                <div class="option">
+                    <form method="post" enctype="multipart/form-data">
+                        {{ attachment_form.hidden_tag() }}
+                        {{ attachment_form.attachment.label }} {{ attachment_form.attachment() }}
+                        <input type="hidden" name="note_id" value="{{ note.note_id }}">
+                        <button class="submit" type="submit" value="Add Attachment">Add Attachment</button>
+                    </form>
+                    <a href="{{ url_for('note.list_attachments', note_id=note.note_id) }}">View All Attachments</a>
+                </div>
             </td>
             {% endif %}
         </tr>

@@ -1,10 +1,11 @@
 from datetime import date
-from flask import Blueprint, render_template, flash, redirect, url_for, request
+from flask import Blueprint, render_template, flash, redirect, url_for, request, current_app, send_from_directory
 from flask_login import current_user
 from .dbmanager import get_db
 from .forms import AddMedicalNoteForm, AddNoteAttachementForm
 from .note import Note
-
+import os
+from werkzeug.utils import secure_filename
 
 bp = Blueprint('note', __name__, url_prefix='/note/')
 
@@ -29,7 +30,8 @@ def add_medical_notes():
         note = request.form['note']
         note_taker_id = current_user.user_id
         db.add_medical_notes(patient_id, note_taker_id, note)
-        return redirect(url_for('note.add_medical_notes'))
+        flash('Note added successfully.')
+        return redirect(url_for('note.view_medical_notes'))
     return render_template('addnotes.html', patients=patients, form=form)
 
 
@@ -39,7 +41,6 @@ def view_medical_notes():
     notes = db.get_all_notes()
     if current_user.user_group == "Patient":
         notes = [note for note in notes if note[1] == current_user.user_id]
-    attachment_form = AddNoteAttachementForm()
     formatted_notes = []
     for note in notes:
         note_taker_id = note[2]
@@ -57,10 +58,30 @@ def view_medical_notes():
                 'date': note[3],
                 'note': note[4]
             })
-    if request.method == 'POST' and attachment_form.validate_on_submit():
-        db = get_db()
-        note_id = request.form['note_id']
-        attachment_path = attachment_form.attachment.data
-        db.add_medical_attachment(note_id, attachment_path)
-        return redirect(url_for('note.view_medical_notes'))
+        attachment_form = AddNoteAttachementForm()
+        if request.method == 'POST' and attachment_form.validate_on_submit():
+            note_id = request.form['note_id']
+            file = request.files['attachment']
+            if file:
+                filename = secure_filename(file.filename)
+                folder = os.path.join(
+                    current_app.config['ATTACHMENTS_FOLDER'], filename)
+                if not os.path.exists(folder):
+                    os.makedirs(folder)
+                attachment_path = os.path.join(folder, filename)
+                file.save(attachment_path)
+                db.add_medical_attachment(note_id, attachment_path)
+            return redirect(url_for('note.view_medical_notes'))
     return render_template('viewnotes.html', notes=formatted_notes, attachment_form=attachment_form)
+
+
+@bp.route('/attachments/<int:note_id>', methods=['GET'])
+def list_attachments(note_id):
+    db = get_db()
+    attachments = db.get_all_attachments(note_id)
+    return render_template('all_attachments.html', attachments=attachments)
+
+@bp.route('/download_attachment/<filepath>', methods=['GET'])
+def download_attachment(filepath):
+    directory = os.path.join(current_app.config['ATTACHMENTS_FOLDER'])
+    return send_from_directory(directory, filepath, as_attachment=True)
