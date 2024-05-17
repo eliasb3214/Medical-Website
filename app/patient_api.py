@@ -1,5 +1,5 @@
 from flask import Blueprint, abort, jsonify, request
-from flask_login import login_required
+from flask_login import login_required, current_user
 from .dbmanager import get_db
 from .patient import Patient
 
@@ -9,6 +9,8 @@ bp = Blueprint('patient_api', __name__, url_prefix='/api/patient/')
 @login_required
 def handle_patients():
     if request.method == 'POST':
+        if current_user.user_group != 'Administrator' or current_user.user_group != 'User Administrator':
+            abort(403)
         data = request.json
         patient = Patient.from_json(data)
         get_db().add_patient(patient)
@@ -43,6 +45,8 @@ def handle_patients():
             return jsonify(json_patients)
 
     if request.method == 'PUT':
+        if current_user.user_group != 'Administrator' or current_user.user_group != 'User Administrator':
+            abort(403)
         if 'id' in request.args:
             id = request.args['id']
             data = request.json
@@ -58,6 +62,8 @@ def handle_patients():
             abort(400)
 
     if request.method == 'DELETE':
+        if current_user.user_group != 'Administrator' or current_user.user_group != 'User Administrator':
+            abort(403)
         if 'id' in request.args:
             id = request.args['id']
             patient = get_db().get_patient_by_id(id)

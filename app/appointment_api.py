@@ -1,5 +1,5 @@
 from flask import Blueprint, abort, jsonify, request
-from flask_login import login_required
+from flask_login import login_required, current_user
 from .dbmanager import get_db
 from .appointment import Appointment
 
@@ -48,6 +48,8 @@ def get_appointments():
             return jsonify(json_apts)
     
     if request.method == 'PUT':
+        if current_user.user_group != 'Administrator' or current_user.user_group != 'Medical Staff':
+            abort(403)
         if 'id' in request.args:
             id = request.args['id']
             data = request.json
@@ -70,6 +72,8 @@ def get_appointments():
             abort(400)
     
     if request.method == 'DELETE':
+        if current_user.user_group != 'Administrator':
+            abort(403)
         if 'id' in request.args:
             id = request.args['id']
             appointment = get_db().get_appointment_by_id(id)
