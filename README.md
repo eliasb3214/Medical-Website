@@ -51,4 +51,4 @@ To deploy the Application, please follow the steps below:
 
 ## Demo Application
 
-The demo application is deployed at [Link to the location where the demo application is deployed].
+The demo application is deployed at 10.172.17.147:5040.
