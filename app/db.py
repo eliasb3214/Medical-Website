@@ -227,7 +227,7 @@ class Database:
         patients = []
         with self.__get_cursor() as cursor:
             results = cursor.execute(
-                'select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.is_blocked, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id order by u.id asc'
+                "select u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.is_blocked, p.dob, p.blood_type, p.height, p.weight from medical_users u join medical_patients p on u.id = p.id where u.user_group = 'Patient' order by u.id asc"
             )
             for row in results:
                 user = User(row[1], row[2], row[3], row[4], row[5])
