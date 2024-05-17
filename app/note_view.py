@@ -12,6 +12,8 @@ bp = Blueprint('note', __name__, url_prefix='/note/')
 @bp.route('/add_medical_notes', methods=['GET', 'POST'])
 def add_medical_notes():
     form = AddMedicalNoteForm()
+    form.patient_name.choices = [(patient.first_name + ' ' + patient.last_name, patient.first_name + ' ' + patient.last_name)
+                    for patient in get_db().get_all_patients()]
     db = get_db()
     patients = db.get_all_patients()
     if request.method == 'POST':
