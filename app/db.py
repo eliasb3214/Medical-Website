@@ -383,7 +383,11 @@ class Database:
         return doctors
 
     def get_all_doctors(self):
-        doctors = []
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select id, first_name, last_name from medical_users where user_group='Medical Staff'"
+        )
+        return results.fetchall()
 
     def get_all_rooms_numbers(self):
         rooms = []
