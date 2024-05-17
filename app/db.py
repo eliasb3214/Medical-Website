@@ -1,6 +1,7 @@
 import oracledb
 import os
 
+from .appointment import Appointment
 from app.patient import Patient
 from .user import User, API_Token
 from datetime import datetime
@@ -381,6 +382,13 @@ class Database:
             doctors.append(row[0] + ' ' + row[1])
         return doctors
 
+    def get_all_doctors(self):
+        cursor = self.__get_cursor()
+        results = cursor.execute(
+            "select id, first_name, last_name from medical_users where user_group='Medical Staff'"
+        )
+        return results.fetchall()
+
     def get_all_rooms_numbers(self):
         rooms = []
         cursor = self.__get_cursor()
@@ -413,10 +421,16 @@ class Database:
 
     def get_appointment_by_id(self, id):
         cursor = self.__get_cursor()
-        results = cursor.execute(
-            "select * from medical_appointments where id=:id", id=id
+        cursor.execute(
+            "select id, patient_id, doctor_id, appointment_time, status, location, description from medical_appointments where id=:id",
+            id=id
         )
-        return results.fetchone()
+        row = cursor.fetchone()
+        if row:
+            appointment = Appointment(
+                row[1], row[2], row[3], row[4], row[5], str(row[6]))
+            appointment.id = row[0]
+        return appointment
 
     def update_appointment(self, appointment_id, status):
         with self.__get_cursor() as cursor:
@@ -430,6 +444,18 @@ class Database:
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'DELETE FROM MEDICAL_APPOINTMENTS WHERE id = :id', id=id
+            )
+
+    def update_appointment_info(self, patient_id, doctor_id, apt_time, location, description, id):
+        with self.__get_cursor() as cursor:
+            cursor.execute(
+                'UPDATE medical_appointments SET patient_id = :patient_id, doctor_id = :doctor_id, appointment_time = :apt_time, location = :location, description = :description WHERE id = :id',
+                patient_id=patient_id,
+                doctor_id=doctor_id,
+                apt_time=apt_time,
+                location=location,
+                description=description,
+                id=id
             )
 
     def delete_note(self, id):
@@ -446,19 +472,19 @@ class Database:
                 room_number=room_number,
                 description=description
             )
-            
+
     def add_api_token(self, api_token):
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'INSERT INTO MEDICAL_API_TOKENS (USER_ID, TOKEN) VALUES (:user_id, :token)', user_id=api_token.user_id, token=api_token.token
             )
-    
+
     def delete_api_token(self, api_token):
         with self.__get_cursor() as cursor:
             cursor.execute(
                 'DELETE FROM MEDICAL_API_TOKENS WHERE token=:token', token=api_token.token
             )
-    
+
     def get_api_tokens(self, user_id):
         tokens = []
         cursor = self.__get_cursor()
@@ -469,12 +495,12 @@ class Database:
             token = API_Token(row[0], row[1])
             tokens.append(token)
         return tokens
-    
+
     def get_user_by_api_token(self, token):
         user = None
         with self.__get_cursor() as cursor:
             cursor.execute(
-                'SELECT u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.user_group, u.is_blocked FROM medical_users u JOIN medical_api_tokens t ON u.id = t.user_id WHERE t.token = :token', 
+                'SELECT u.id, u.email, u.password, u.first_name, u.last_name, u.avatar_path, u.user_group, u.is_blocked FROM medical_users u JOIN medical_api_tokens t ON u.id = t.user_id WHERE t.token = :token',
                 token=token
             )
             row = cursor.fetchone()
@@ -484,7 +510,6 @@ class Database:
                 user.user_group = row[6]
                 user.is_blocked = row[7]
         return user
-        
 
     def close(self):
         '''Closes the connection'''

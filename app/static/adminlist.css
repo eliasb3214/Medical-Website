@@ -63,7 +63,8 @@ a {
 
 .option a {
     padding: 10px;
-    margin: 10px;
+    margin: 0;
+    margin-left: 10px;
     background-color: rgb(192, 180, 238);
     border-radius: 5px;
     cursor: pointer;

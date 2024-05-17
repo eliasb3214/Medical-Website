@@ -5,13 +5,10 @@ Home
 {% endblock title %}
 
 {% block content %}
-
-    <h1>Home</h1>
-    <h2>Welcome, {% if current_user.is_authenticated %}{{ current_user.first_name }}! {% else %} Visitor! {% endif %}</h2>
-    {% if current_user.is_authenticated %}
-    <h3>You are currently Logged In</h3>
-    {% else %}
-    <h3>Please Log in or Sign up to access the Website!</h3>
-    {% endif %}
-
+<h2>Welcome, {% if current_user.is_authenticated %}{{ current_user.first_name }}! {% else %} Visitor! {% endif %}</h2>
+{% if current_user.is_authenticated %}
+<h3>Please click "View Appointments" to see your current appointments and their status</h3>
+{% else %}
+<h3>Please Log in or Sign up to access the Website!</h3>
+{% endif %}
 {% endblock content %}

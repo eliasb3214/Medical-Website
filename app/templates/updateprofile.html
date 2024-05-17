@@ -1,6 +1,5 @@
 {% extends "base.html" %} {% block title %} Update Profile {% endblock title %} {% block content %}
 <div class="container">
-  <h1>Update Profile</h1>
   <form method="post" enctype="multipart/form-data">
     {{ form.hidden_tag() }} {{ form.email.label }} {{ form.email() }} {{
     form.first_name.label }} {{ form.first_name() }} {{ form.last_name.label }}

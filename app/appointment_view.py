@@ -87,3 +87,38 @@ def format_appointments(appointments, db):
                 'status': 'Pending' if appointment[4] == 0 else 'Accepted' if appointment[4] == 1 else 'Declined'
             })
     return formatted_appointments
+
+
+@bp.route('view_appointments/update/<int:appointment_id>', methods=['GET', 'POST'])
+def update_appointment(appointment_id):
+    db = get_db()
+    appointment = db.get_appointment_by_id(appointment_id)
+    form = AddAppointmentForm()
+    doctor_names = db.get_all_doctors_name()
+    rooms = db.get_all_rooms_numbers()
+    form.doctor_name.choices = [(doctor, doctor)
+                                for doctor in doctor_names]
+    form.location.choices = [(room, room) for room in rooms]
+
+    if request.method == 'GET':
+        for doctor in db.get_all_doctors():
+            if doctor[0] == appointment.doctor_id:
+                form.doctor_name.data = doctor[1] + ' ' + doctor[2]
+        form.appointment_date.data = appointment.apt_time.date()
+        form.appointment_time.data = appointment.apt_time.time()
+        form.location.data = appointment.location
+        form.description.data = appointment.description
+
+    if request.method == 'POST' and form.validate_on_submit():
+        for doctor in db.get_all_users():
+            if form.doctor_name.data == doctor.first_name + ' ' + doctor.last_name:
+                doctor_id = doctor.user_id
+        apt_time = datetime.combine(
+            form.appointment_date.data, form.appointment_time.data)
+        location = form.location.data
+        description = form.description.data
+        db.update_appointment_info(
+            appointment.patient_id, doctor_id, apt_time, location, description, appointment_id)
+        return redirect(url_for('appointment.view_appointments'))
+
+    return render_template('editappointment.html', form=form)

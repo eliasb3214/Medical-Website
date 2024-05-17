@@ -106,3 +106,13 @@ class DecideAppointmentForm(FlaskForm):
 class AddRoomForm(FlaskForm):
     room_number = StringField('Room Number', validators=[DataRequired()])
     description = StringField('Description', validators=[DataRequired()])
+
+
+class UpdateAppointmentInfo(FlaskForm):
+    doctor_name = SelectField('Doctor Name', validators=[DataRequired()])
+    appointment_date = DateField(
+        'Appointment Date', validators=[DataRequired()])
+    appointment_time = TimeField(
+        'Appointment Time', validators=[DataRequired()])
+    location = SelectField('Location', validators=[DataRequired()])
+    description = StringField('Description', validators=[DataRequired()])
