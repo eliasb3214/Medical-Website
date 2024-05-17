@@ -23,11 +23,11 @@ def get_notes():
                 note = get_db().get_note_by_id(id)
                 if note:
                     note_dict = {
-                        "note_id": note[0],
-                        "patient_id": note[1],
-                        "note_taker_id": note[2],
-                        "note_date": note[3],
-                        "note": str(note[4])
+                        "note_id": note.id,
+                        "patient_id": note.patient_id,
+                        "note_taker_id": note.note_taker_id,
+                        "note_date": note.note_date,
+                        "note": note.note
                     }
                     return jsonify(note_dict)
                 else:

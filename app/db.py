@@ -324,7 +324,7 @@ class Database:
                     patient_id=row[1],
                     note_taker_id=row[2],
                     note_date=row[3],
-                    note=row[4]
+                    note=str(row[4])
                 )
                 note.id = row[0]
                 return note

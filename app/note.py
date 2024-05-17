@@ -3,13 +3,13 @@ import datetime
 
 class Note:
     def __init__(self, patient_id, note_taker_id, note_date, note):
-        if not isinstance(datetime, note_date):
+        if not isinstance(note_date, datetime.datetime):
             raise ValueError()
-        if not isinstance(str, note):
+        if not isinstance(note, str):
             raise ValueError()
-        if not isinstance(int, patient_id):
+        if not isinstance(patient_id, int):
             raise ValueError()
-        if not isinstance(int, note_taker_id):
+        if not isinstance(note_taker_id, int):
             raise ValueError()
         self.note_date = note_date
         self.note = note
