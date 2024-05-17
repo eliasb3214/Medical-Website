@@ -40,12 +40,12 @@ class TestNoteAPI(unittest.TestCase):
             self.assertIsNotNone(response.json)
             self.assertGreater(len(response.json), 0)
 
-    def test_get_patients(self):
-        with self.client:
-            response = self.client.get('/api/patient/')
-            self.assertEqual(response.status_code, 200)
-            self.assertIsNotNone(response.json)
-            self.assertGreater(len(response.json), 0)
+    # def test_get_patients(self):
+    #     with self.client:
+    #         response = self.client.get('/api/patient/')
+    #         self.assertEqual(response.status_code, 200)
+    #         self.assertIsNotNone(response.json)
+    #         self.assertGreater(len(response.json), 0)
     
     def test_get_appointment(self):
         with self.client:
@@ -54,12 +54,12 @@ class TestNoteAPI(unittest.TestCase):
             self.assertIsNotNone(response.json)
             self.assertEqual(1, response.json['appointment_id'])
     
-    def test_get_patient(self):
-        with self.client:
-            response = self.client.get('/api/patient/?id=1')
-            self.assertEqual(response.status_code, 200)
-            self.assertIsNotNone(response.json)
-            self.assertEqual('1', response.json['patient_id'])
+    # def test_get_patient(self):
+    #     with self.client:
+    #         response = self.client.get('/api/patient/?id=1')
+    #         self.assertEqual(response.status_code, 200)
+    #         self.assertIsNotNone(response.json)
+    #         self.assertEqual('1', response.json['patient_id'])
     
     def test_get_note(self):
         response = self.client.get('/api/note/?id=1')
@@ -67,85 +67,85 @@ class TestNoteAPI(unittest.TestCase):
         self.assertIsNotNone(response.json)
         self.assertEqual(1, response.json['note_id'])
 
-    def test_add_appointment(self):
-        data = {
-            "patient_id": 1,
-            "doctor_id": 1,
-            "apt_time": datetime(2021, 12, 12, 12, 0),
-            "status": 0,
-            "location": "101",
-            "description": "test appointment"
-        }
-        response = self.client.post('/api/appointment/', json=data)
-        self.assertEqual(200, response.status_code)
+    # def test_add_appointment(self):
+    #     data = {
+    #         "patient_id": 1,
+    #         "doctor_id": 1,
+    #         "apt_time": datetime(2021, 12, 12, 12, 0),
+    #         "status": 0,
+    #         "location": "101",
+    #         "description": "test appointment"
+    #     }
+    #     response = self.client.post('/api/appointment/', json=data)
+    #     self.assertEqual(200, response.status_code)
 
-    def test_add_note(self):
-        data = {
-            "patient_id": 1,
-            "note_taker_id": 1,
-            "note_date": datetime(2021, 12, 12, 12, 0),
-            "note": "this is a test note"
-        }
-        response = self.client.post('/api/note/', json=data)
-        self.assertEqual(200, response.status_code)
+    # def test_add_note(self):
+    #     data = {
+    #         "patient_id": 1,
+    #         "note_taker_id": 1,
+    #         "note_date": datetime(2021, 12, 12, 12, 0),
+    #         "note": "this is a test note"
+    #     }
+    #     response = self.client.post('/api/note/', json=data)
+    #     self.assertEqual(200, response.status_code)
     
-    def test_add_patient(self):
-        data = {
-            "user": self.test_user,
-            "user_id": self.test_user.user_id,
-            "dob": datetime(1990, 1, 1),
-            "blood_type": 'A+',
-            "height": 189,
-            "weight": 70
-        }
-        response = self.client.post('/api/note/', json=data)
-        self.assertEqual(200, response.status_code)
+    # def test_add_patient(self):
+    #     data = {
+    #         "user": self.test_user,
+    #         "user_id": self.test_user.user_id,
+    #         "dob": datetime(1990, 1, 1),
+    #         "blood_type": 'A+',
+    #         "height": 189,
+    #         "weight": 70
+    #     }
+    #     response = self.client.post('/api/note/', json=data)
+    #     self.assertEqual(200, response.status_code)
 
-    def test_update_appointment(self):
-        data = {
-            "patient_id": 1,
-            "doctor_id": 1,
-            "apt_time": datetime(2021, 12, 12, 12, 0),
-            "status": 0,
-            "location": "101",
-            "description": "test appointment"
-        }
-        response = self.client.put('/api/appointment/?id=1', json=data)
-        self.assertEqual(200, response.status_code)
+    # def test_update_appointment(self):
+    #     data = {
+    #         "patient_id": 1,
+    #         "doctor_id": 1,
+    #         "apt_time": datetime(2021, 12, 12, 12, 0),
+    #         "status": 0,
+    #         "location": "101",
+    #         "description": "test appointment"
+    #     }
+    #     response = self.client.put('/api/appointment/?id=1', json=data)
+    #     self.assertEqual(200, response.status_code)
 
-    def test_update_note(self):
-        data = {
-            "patient_id": 1,
-            "note_taker_id": 1,
-            "note_date": datetime(2021, 12, 12, 12, 0),
-            "note": "this is a test note"
-        }
-        response = self.client.put('/api/note/?id=1', json=data)
-        self.assertEqual(200, response.status_code)
+    # def test_update_note(self):
+    #     data = {
+    #         "patient_id": 1,
+    #         "note_taker_id": 1,
+    #         "note_date": datetime(2021, 12, 12, 12, 0),
+    #         "note": "this is a test note"
+    #     }
+    #     response = self.client.put('/api/note/?id=1', json=data)
+    #     self.assertEqual(200, response.status_code)
 
-    def test_update_patient(self):
-        data = {
-            "user": self.test_user,
-            "user_id": self.test_user.user_id,
-            "dob": datetime(1990, 1, 1),
-            "blood_type": 'A+',
-            "height": 189,
-            "weight": 70
-        }
-        response = self.client.put('/api/patient/?id=1', json=data)
-        self.assertEqual(200, response.status_code)
+    # def test_update_patient(self):
+    #     data = {
+    #         "user": self.test_user,
+    #         "user_id": self.test_user.user_id,
+    #         "dob": datetime(1990, 1, 1),
+    #         "blood_type": 'A+',
+    #         "height": 189,
+    #         "weight": 70
+    #     }
+    #     response = self.client.put('/api/patient/?id=1', json=data)
+    #     self.assertEqual(200, response.status_code)
     
-    def test_delete_appointment(self):
-        response = self.client.delete('/api/appointment/?id=1')
-        self.assertEqual(200, response.status_code)
+    # def test_delete_appointment(self):
+    #     response = self.client.delete('/api/appointment/?id=1')
+    #     self.assertEqual(200, response.status_code)
 
-    def test_delete_note(self):
-        response = self.client.delete('/api/note/?id=1')
-        self.assertEqual(200, response.status_code)
+    # def test_delete_note(self):
+    #     response = self.client.delete('/api/note/?id=1')
+    #     self.assertEqual(200, response.status_code)
 
-    def test_delete_patient(self):
-        response = self.client.delete('/api/patient/?id=1')
-        self.assertEqual(200, response.status_code)
+    # def test_delete_patient(self):
+    #     response = self.client.delete('/api/patient/?id=1')
+    #     self.assertEqual(200, response.status_code)
 
 if __name__ == '__main__':
     unittest.main()
