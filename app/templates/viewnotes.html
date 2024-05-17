@@ -47,7 +47,7 @@ Notes
             <td>{{ note.date }}</td>
             {% if current_user.user_group != "Patient" %}
             <td>
-                <form method="post">
+                <form method="post" enctype="multipart/form-data">
                     {{ attachment_form.hidden_tag() }}
                     {{ attachment_form.attachment.label }} {{ attachment_form.attachment() }}
                     <input type="hidden" name="note_id" value="{{ note.note_id }}">
