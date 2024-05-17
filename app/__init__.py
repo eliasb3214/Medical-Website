@@ -29,7 +29,7 @@ def create_app(test_config=False):
             if user:
                 return user
         else:
-            abort(401)
+            return None
                 
 
     @login_manager.user_loader
